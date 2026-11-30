@@ -4,6 +4,7 @@ import { GPUS_DATA, GPUS_UPDATED_AT } from '../data/gpus.js';
 import { formatAffiliateUrl, AFFILIATE_LINK_REL } from '../config/affiliates.js';
 import { fillMonthGaps, historyGapBetween } from '../utils/priceHistory.js';
 import { trendBadgeHtml } from '../utils/priceTrends.js';
+import { formatBuyTimingVerdict } from '../utils/buyTimingVerdict.js';
 import { gpuSummary } from '../utils/siteFacts.js';
 import { gpuPath, shortGpuName } from '../routes.js';
 import { getComparisonsForGpu, comparePath } from '../data/comparisons.js';
@@ -35,6 +36,7 @@ function renderGpuComparisonsSection(gpu) {
 
 export function renderGpuDetailHtml(gpu) {
   const { missingMonths } = fillMonthGaps(gpu.history);
+  const verdict = formatBuyTimingVerdict(gpu);
   const historyRows = [...gpu.history].reverse().map((h, i, rows) => {
     const prev = rows[i + 1];
     const change = prev ? h.price - prev.price : null;
@@ -102,6 +104,7 @@ export function renderGpuDetailHtml(gpu) {
           <div class="kpi-sub">${trendBadgeHtml(gpu.trend30d)} 30d</div>
         </div>
       </div>
+      ${verdict ? `<p class="gpu-price-verdict">${verdict}</p>` : ''}
 
       <p class="gpu-detail-summary">${gpuSummary(gpu)}</p>
 

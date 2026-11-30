@@ -2265,6 +2265,14 @@ input[type="range"]::-moz-range-thumb {
   margin-top: 4px;
 }
 
+.gpu-price-verdict {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 900px;
+  margin-bottom: 0.75rem;
+}
+
 .gpu-detail-summary {
   font-size: 0.92rem;
   color: var(--text-main);
