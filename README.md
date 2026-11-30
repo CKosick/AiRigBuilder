@@ -22,12 +22,12 @@ npm run build
 
 ## 🌟 Core Modules
 
-1. **Model Picker → 3-Tier Build Sheets (`src/components/modelPicker.js`)**
-   - 5 flagship models: Llama 3.3 70B, DeepSeek-R1-Distill-70B, Qwen 2.5 72B, Mistral NeMo 12B/24B, Llama 3.1 8B.
-   - 3 verified tiers per model:
-     - **Budget Used** (Dual used RTX 3090 24GB @ ~$695 each, AM4 platform → ~$2,270 total build)
-     - **Balanced New/Used Mix** (AM5 Ryzen 7000, ASUS ProArt X670E, DDR5-6000 → ~$2,850 total)
-     - **Best New / Turnkey** (Apple Mac Studio M2 Ultra Unified Memory or Blackwell single GPU)
+1. **Model Picker → Hardware Build Sheets (`src/components/modelPicker.js`)**
+   - 70 local AI models mapped across hardware tiers tailored to their VRAM needs.
+   - Example 70B tiers (`llama-3.3-70b`):
+     - **Budget Used** (Dual used RTX 3090 24GB @ $910 each, AM4 platform → ~$3,310 total build)
+     - **Balanced Mix** (AM5 Ryzen 7700X, ASUS ProArt X870E-CREATOR WiFi, DDR5-6000 → ~$4,833 total)
+     - **Best New / Turnkey** (Apple Mac Studio M2 Ultra 64GB, M3 Ultra 96GB, M5 Ultra 256/512GB, or Blackwell single GPU)
    - Real-time **True 1st-Year Total Cost** engine factoring in user-customized sales tax and daily electricity draw ($/kWh).
    - One-click copy for Reddit r/LocalLLaMA markdown formatting.
 
@@ -83,10 +83,16 @@ npm run prices:apply
 - Does **not** send price-drop alert emails: prices aren't live until reviewed, merged and deployed. The daily Vercel Cron sends them after deploy (or run `npm run alerts:check` by hand).
 - Applies approved updates to [`src/data/gpus.js`](file:///c:/Users/Cliff/Documents/AiRigBuilder/src/data/gpus.js).
 - Recalculates `pricePerGb` ($/GB VRAM) and appends to the historical price-trajectory data.
-- Automatically syncs dependent GPU parts in [`src/data/builds.js`](file:///c:/Users/Cliff/Documents/AiRigBuilder/src/data/builds.js) (e.g. dual-3090 rig totals).
+- Automatically syncs all dependent GPU and Compute Unit parts in [`src/data/builds.js`](file:///c:/Users/Cliff/Documents/AiRigBuilder/src/data/builds.js) (including `rtx-3090`, `rtx-4090`, `rtx-4060-ti-16gb`, `mac-studio-m2-ultra`, `mac-studio-m3-ultra`, `rtx-5090`, `rtx-pro-6000-blackwell`, `strix-halo-128gb`).
 - Records an audit log entry in [`data/price_history_log.json`](file:///c:/Users/Cliff/Documents/AiRigBuilder/data/price_history_log.json) and recomputes each GPU's 7d/30d trend from it: the % change since the price applied about 7 (5-10) or 30 (25-40) days before the latest run, or `null` (shown as "n/a") when the log has no price that old. A later run on the same UTC day replaces earlier ones, so a same-day correction is never used as a baseline. With weekly runs, 7d appears on the next run and 30d on the fourth.
 - Price-dependent copy (GPU summaries via `{price}`/`{dualPrice}`, model descriptions via `{price:<gpu-id>}`, hardware guide, home FAQ) is generated at build time by `src/utils/siteFacts.js`, so the rebuild updates it too. The visible home FAQ and its FAQPage JSON-LD come from the same `homeFaq()` entries.
 - Runs `npm run build` to guarantee zero production syntax or bundler errors.
+
+### Standing Check: Non-GPU Parts Pass
+Every price run also includes a parts pass across every unique non-GPU part in [`src/data/builds.js`](file:///c:/Users/Cliff/Documents/AiRigBuilder/src/data/builds.js) (including `TIER_*` templates):
+- Measure the current price and stock status at the linked merchant for the exact named product (or flag `SCARCE` when only third-party New offers remain, and flag `UNAVAILABLE` with a candidate equivalent when discontinued or Used-only).
+- Report any part whose price moved more than **15%** or whose availability changed (`IN_STOCK`, `SCARCE`, `UNAVAILABLE`) since the previous run in [`data/part_price_log.json`](file:///c:/Users/Cliff/Documents/AiRigBuilder/data/part_price_log.json).
+- On approval, apply updated prices to every occurrence of each part, update `PART_PRICES_AS_OF` and `PART_PRICES_AS_OF_DATE` in `src/data/builds.js`, append a new snapshot to `data/part_price_log.json`, and rebuild/verify the test suite.
 
 ### Step 4: Commit & Deploy
 ```bash

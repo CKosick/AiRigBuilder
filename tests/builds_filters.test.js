@@ -80,7 +80,7 @@ describe('Model useCases data and /builds preset filters', () => {
     assert.equal(filterBuildsIndexModels([]).length, 70);
     assert.equal(filterBuildsIndexModels(['vram-16']).length, 18);
     assert.equal(filterBuildsIndexModels(['vram-24']).length, 35);
-    assert.equal(filterBuildsIndexModels(['under-1500']).length, 36);
+    assert.equal(filterBuildsIndexModels(['under-1500']).length, 10);
     assert.equal(filterBuildsIndexModels(['moe']).length, 35);
     assert.equal(filterBuildsIndexModels(['coding']).length, 10);
     assert.equal(filterBuildsIndexModels(['reasoning']).length, 8);

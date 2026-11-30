@@ -17,7 +17,7 @@ import {
 import { renderModelPickerHtml } from '../src/components/modelPicker.js';
 
 describe('Cloud rental callout on tier cards', () => {
-  it('classifies every tier in BUILDS_DATA: 140 of 282 matched, all 70 sheets have >= 1 match, and offload/Mac/Strix/5090/PRO6000/4060Ti are unmatched', () => {
+  it('classifies every tier in BUILDS_DATA: 140 of 284 matched, all 70 sheets have >= 1 match, and offload/Mac/Strix/5090/PRO6000/4060Ti are unmatched', () => {
     let totalTiers = 0;
     let matchedTiers = 0;
     let unmatchedTiers = 0;
@@ -51,11 +51,11 @@ describe('Cloud rental callout on tier cards', () => {
       if (sheetMatches >= 1) sheetsWithMatch++;
     }
 
-    assert.equal(totalTiers, 282);
+    assert.equal(totalTiers, 284);
     assert.equal(matchedTiers, 140);
-    assert.equal(unmatchedTiers, 142);
+    assert.equal(unmatchedTiers, 144);
     assert.equal(sheetsWithMatch, 70);
-    assert.equal(offloadTiers, 9);
+    assert.equal(offloadTiers, 14);
 
     assert.equal(byConfig.get('dual-rtx-3090'), 68);
     assert.equal(byConfig.get('single-rtx-3090'), 26);
@@ -84,16 +84,23 @@ describe('Cloud rental callout on tier cards', () => {
   });
 
   it('formats rental-fees equivalence across <12m (1 decimal), 12-60m (whole months), and >60m (more than 5 years)', () => {
-    // Golden Llama 3.3 70B budget dual-3090 tier ($2,654 at $0.42/hr)
+    // Golden Llama 3.3 70B budget dual-3090 tier ($3,310 at $0.42/hr -> > 60 months)
     const llamaBudget = BUILDS_DATA['llama-3.3-70b'].tiers.find(t => t.id === 'tier-budget-used');
     const llamaCallout = getTierCloudCallout(llamaBudget);
-    assert.equal(llamaCallout.tierTotal, 2654);
-    assert.equal(Math.round(llamaCallout.rawMonths), 52);
+    assert.equal(llamaCallout.tierTotal, 3310);
+    assert.equal(Math.round(llamaCallout.rawMonths), 65);
     assert.equal(
       llamaCallout.line,
-      "Rent the same GPUs instead: this rig's price equals about 52 months of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
+      "Rent the same GPUs instead: this rig's price equals more than 5 years of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
     );
     assert.equal(llamaCallout.subLine, `Cloud rates checked ${CLOUD_RATES_AS_OF}`);
+
+    // Bounded 12-60 months wording ("about 39 months of rental fees")
+    const midRange = computeCloudRentalCallout(2000, 0.42, 'Vast.ai 2x RTX 3090');
+    assert.equal(
+      midRange.line,
+      "Rent the same GPUs instead: this rig's price equals about 39 months of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
+    );
 
     // Under 12 months: one decimal ("about 8.4 months of rental fees")
     const under12 = computeCloudRentalCallout(430, 0.42, 'Vast.ai 2x RTX 3090');
@@ -115,7 +122,7 @@ describe('Cloud rental callout on tier cards', () => {
     assert.ok(llamaDefaultHtml.includes('class="tier-cloud-callout"'));
     assert.ok(
       llamaDefaultHtml.includes(
-        "Rent the same GPUs instead: this rig's price equals about 52 months of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
+        "Rent the same GPUs instead: this rig's price equals more than 5 years of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
       )
     );
     assert.ok(llamaDefaultHtml.includes(`Cloud rates checked ${CLOUD_RATES_AS_OF}`));

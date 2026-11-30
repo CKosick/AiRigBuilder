@@ -26,24 +26,11 @@ import { parseRoute } from '../src/routes.js';
 // Explicit exception list for Amazon parts that intentionally remain /s?k= search URLs:
 // - Multi-item bundles (no single retail ASIN)
 // - Generic GPU chip rows sold across rotating AIB partner listings
-// - Dual-option ("X or Y" / "X / Y") rows naming multiple products
-// - Discontinued SKUs whose original Amazon ASIN now 404s or redirects to a different variation/capacity
 export const AMAZON_SEARCH_LINK_EXCEPTIONS = new Map([
-  ['EVGA SuperNOVA 1000 G6 (or Corsair RM1000e 1000W 80+ Gold)', 'Dual-option PSU row (EVGA or Corsair)'],
-  ['Fractal Design Meshify 2 or Phanteks Enthoo Pro 2', 'Dual-option Case row (Fractal or Phanteks)'],
   ['Thermalright Peerless Assassin 120 SE + PCIe 4.0 Riser cable', 'Multi-item bundle (CPU cooler + PCIe 4.0 riser cable)'],
   ['Arctic Liquid Freezer III 360 AIO + 3x P12 PWM Max Fans', 'Multi-item bundle (360mm AIO + 3x P12 PWM Max fans)'],
-  ['Teamgroup T-Create Expert 64GB (2x32GB) DDR4-3600', 'Discontinued variation: original ASIN B091FLPCTM now redirects on Amazon to the 16GB DDR4-3200 kit'],
-  ['Montech TITAN GOLD 1000W 80+ Gold (ATX 3.0)', 'Discontinued SKU: original ASIN B0BPXQZJV4 was repurposed on Amazon into Montech APX 550W'],
-  ['DeepCool CC560 V2 / Montech X3 Mesh', 'Dual-option Case row (DeepCool or Montech)'],
   ['NVIDIA GeForce RTX 4060 Ti 16GB', 'Generic GPU chip row across rotating AIB partner listings'],
-  ['NVIDIA GeForce RTX 4090 24GB', 'Generic GPU chip row across rotating AIB partner listings'],
-  ['AMD Ryzen 5 3600 / 5500 (6C / 12T)', 'Dual-option CPU row (Ryzen 5 3600 or 5500)'],
-  ['Gigabyte A520M S2H / B450M', 'Dual-option Motherboard row (A520M or B450M)'],
-  ['Apevia Prestige 600W 80+ Gold (or EVGA 500W)', 'Dual-option PSU row (Apevia or EVGA)'],
-  ['Zalman T6 or Cooler Master Q300L', 'Dual-option Case row (Zalman or Cooler Master)'],
-  ['Thermaltake Toughpower GX2 700W 80+ Gold', 'No 700W GX2 SKU exists on Amazon (B087CDR14Z is the 600W GX2 model)'],
-  ['Montech AIR 100 Lite', 'Discontinued SKU: original ASIN B094C2M45H returns HTTP 404 on US Amazon']
+  ['NVIDIA GeForce RTX 4090 24GB', 'Generic GPU chip row across rotating AIB partner listings']
 ]);
 
 describe('Affiliate Configuration & Attribution System', () => {

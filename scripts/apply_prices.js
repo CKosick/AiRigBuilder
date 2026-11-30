@@ -17,7 +17,60 @@ const GPUS_FILE = path.join(ROOT_DIR, 'src', 'data', 'gpus.js');
 const BUILDS_FILE = path.join(ROOT_DIR, 'src', 'data', 'builds.js');
 const AUDIT_LOG_FILE = path.join(ROOT_DIR, 'data', 'price_history_log.json');
 
-async function applyPrices() {
+/**
+ * Syncs dependent GPU and Compute Unit price literals in src/data/builds.js
+ * against the approved GPU price updates. Exported so tests can verify every
+ * tracked GPU row matches and stays in sync.
+ */
+export function syncBuildsGpuPrices(buildsContent, approvedCards) {
+  const byId = new Map(approvedCards.map(c => [c.id, c]));
+  let content = buildsContent;
+  let updated = false;
+
+  const rtx3090 = byId.get('rtx-3090');
+  if (rtx3090) {
+    // Dual 3090 price = 2x single price
+    const dual3090Price = rtx3090.proposedPrice * 2;
+    // Replace dual 3090 prices and update comment in builds
+    content = content.replace(
+      /(name:\s*'2x NVIDIA GeForce RTX 3090 24GB'[\s\S]*?price:\s*)\d+(\s*,\s*\/\/\s*2x\s*\$)\d+/g,
+      `$1${dual3090Price}$2${rtx3090.proposedPrice}`
+    );
+    content = content.replace(
+      /(name:\s*'2x NVIDIA GeForce RTX 3090 24GB(?:\s*\(or 2x RTX A5000\))?'[\s\S]*?price:\s*)\d+/g,
+      `$1${dual3090Price}`
+    );
+    // Replace single 3090 price
+    content = content.replace(
+      /(name:\s*'1x NVIDIA GeForce RTX 3090 24GB'[\s\S]*?price:\s*)\d+/g,
+      `$1${rtx3090.proposedPrice}`
+    );
+    updated = true;
+  }
+
+  const singlePartRules = [
+    ['rtx-4090', /(name:\s*'NVIDIA GeForce RTX 4090 24GB'[\s\S]*?price:\s*)\d+/g],
+    ['rtx-4060-ti-16gb', /(name:\s*'NVIDIA GeForce RTX 4060 Ti 16GB'[\s\S]*?price:\s*)\d+/g],
+    ['rtx-3060-12gb', /(name:\s*'NVIDIA GeForce RTX 3060 12GB'[\s\S]*?price:\s*)\d+/g],
+    ['rtx-3080-10gb', /(name:\s*'NVIDIA GeForce RTX 3080 10GB'[\s\S]*?price:\s*)\d+/g],
+    ['rtx-5090', /(name:\s*'NVIDIA GeForce RTX 5090 32GB'[\s\S]*?price:\s*)\d+/g],
+    ['rtx-pro-6000-blackwell', /(name:\s*'NVIDIA RTX PRO 6000 Blackwell \(96GB\)'[\s\S]*?price:\s*)\d+/g],
+    ['strix-halo-128gb', /(name:\s*'AMD Ryzen AI Max\+ 395 Mini PC \(128GB\)'[\s\S]*?price:\s*)\d+/g],
+    ['mac-studio-m2-ultra', /(name:\s*'Apple Mac Studio M2 Ultra \(24-Core CPU, 60-Core GPU\)'[\s\S]*?price:\s*)\d+/g],
+    ['mac-studio-m3-ultra', /(name:\s*'Apple Mac Studio M3 Ultra \(96GB\)'[\s\S]*?price:\s*)\d+/g],
+  ];
+
+  for (const [id, pattern] of singlePartRules) {
+    const card = byId.get(id);
+    if (!card) continue;
+    content = content.replace(pattern, `$1${card.proposedPrice}`);
+    updated = true;
+  }
+
+  return { content, updated };
+}
+
+export async function applyPrices() {
   console.log('====================================================');
   console.log('🚀 AI RIG BUILDER — APPLYING REVIEWED GPU PRICES');
   console.log('====================================================');
@@ -98,86 +151,10 @@ async function applyPrices() {
   console.log(`✓ Updated: ${GPUS_FILE}`);
 
   // 2. Update builds.js if GPU prices changed
-  const rtx3090 = approvedCards.find(c => c.id === 'rtx-3090');
-  const rtx4090 = approvedCards.find(c => c.id === 'rtx-4090');
-  const rtx3060 = approvedCards.find(c => c.id === 'rtx-3060-12gb');
-  const rtx3080 = approvedCards.find(c => c.id === 'rtx-3080-10gb');
-  const rtx4060ti = approvedCards.find(c => c.id === 'rtx-4060-ti-16gb');
-  const rtx5090 = approvedCards.find(c => c.id === 'rtx-5090');
-  const rtxPro6000 = approvedCards.find(c => c.id === 'rtx-pro-6000-blackwell');
-  const strixHalo = approvedCards.find(c => c.id === 'strix-halo-128gb');
-  const m3Ultra = approvedCards.find(c => c.id === 'mac-studio-m3-ultra');
-
-  let buildsContent = fs.readFileSync(BUILDS_FILE, 'utf-8');
-  let buildsUpdated = false;
-
-  if (rtx3090) {
-    // Dual 3090 price = 2x single price
-    const dual3090Price = rtx3090.proposedPrice * 2;
-    // Replace dual 3090 prices and update comment in builds
-    buildsContent = buildsContent.replace(
-      /(name:\s*'2x NVIDIA GeForce RTX 3090 24GB'[\s\S]*?price:\s*)\d+(\s*,\s*\/\/\s*2x\s*\$)\d+/g,
-      `$1${dual3090Price}$2${rtx3090.proposedPrice}`
-    );
-    buildsContent = buildsContent.replace(
-      /(name:\s*'2x NVIDIA GeForce RTX 3090 24GB(?:\s*\(or 2x RTX A5000\))?'[\s\S]*?price:\s*)\d+/g,
-      `$1${dual3090Price}`
-    );
-    // Replace single 3090 price
-    buildsContent = buildsContent.replace(
-      /(name:\s*'1x NVIDIA GeForce RTX 3090 24GB'[\s\S]*?price:\s*)\d+/g,
-      `$1${rtx3090.proposedPrice}`
-    );
-    buildsUpdated = true;
-  }
-
-  if (rtx3060) {
-    buildsContent = buildsContent.replace(
-      /(name:\s*'NVIDIA GeForce RTX 3060 12GB'[\s\S]*?price:\s*)\d+/g,
-      `$1${rtx3060.proposedPrice}`
-    );
-    buildsUpdated = true;
-  }
-
-  if (rtx3080) {
-    buildsContent = buildsContent.replace(
-      /(name:\s*'NVIDIA GeForce RTX 3080 10GB'[\s\S]*?price:\s*)\d+/g,
-      `$1${rtx3080.proposedPrice}`
-    );
-    buildsUpdated = true;
-  }
-
-  if (rtx5090) {
-    buildsContent = buildsContent.replace(
-      /(name:\s*'NVIDIA GeForce RTX 5090 32GB'[\s\S]*?price:\s*)\d+/g,
-      `$1${rtx5090.proposedPrice}`
-    );
-    buildsUpdated = true;
-  }
-
-  if (rtxPro6000) {
-    buildsContent = buildsContent.replace(
-      /(name:\s*'NVIDIA RTX PRO 6000 Blackwell \(96GB\)'[\s\S]*?price:\s*)\d+/g,
-      `$1${rtxPro6000.proposedPrice}`
-    );
-    buildsUpdated = true;
-  }
-
-  if (strixHalo) {
-    buildsContent = buildsContent.replace(
-      /(name:\s*'AMD Ryzen AI Max\+ 395 Mini PC \(128GB\)'[\s\S]*?price:\s*)\d+/g,
-      `$1${strixHalo.proposedPrice}`
-    );
-    buildsUpdated = true;
-  }
-
-  if (m3Ultra) {
-    buildsContent = buildsContent.replace(
-      /(name:\s*'Apple Mac Studio M3 Ultra \(96GB\)'[\s\S]*?price:\s*)\d+/g,
-      `$1${m3Ultra.proposedPrice}`
-    );
-    buildsUpdated = true;
-  }
+  const { content: buildsContent, updated: buildsUpdated } = syncBuildsGpuPrices(
+    fs.readFileSync(BUILDS_FILE, 'utf-8'),
+    approvedCards
+  );
 
   if (buildsUpdated) {
     fs.writeFileSync(BUILDS_FILE, buildsContent, 'utf-8');
@@ -233,4 +210,6 @@ async function applyPrices() {
   console.log('git add . && git commit -m "chore: weekly used GPU price update" && git push\n');
 }
 
-applyPrices();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  applyPrices();
+}

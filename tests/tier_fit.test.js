@@ -112,18 +112,17 @@ describe('Generated build sheets', () => {
 });
 
 describe('New hardware tiers fit outcomes and price-sync', () => {
-  it('Llama 4 Scout offers Strix Halo, PRO 6000, and M3 Ultra as fits alongside M2 128GB Mac, with Strix cheapest at $3,200', () => {
+  it('Llama 4 Scout offers M3 Ultra 96GB, Strix Halo, and PRO 6000 as fits, with Strix cheapest at $3,200', () => {
     const scout = BUILDS_DATA['llama-4-scout'];
     assert.ok(scout, 'Scout build sheet exists');
     const strixHalo = scout.tiers.find(t => t.id === 'tier-strix-halo');
     const pro6000 = scout.tiers.find(t => t.id === 'tier-rtx-pro-6000');
-    const m3Ultra = scout.tiers.find(t => t.id === 'tier-mac-m3-ultra');
-    const m2Ultra = scout.tiers.find(t => t.id === 'tier-best-new');
+    const m3Ultra = scout.tiers.find(t => t.id === 'tier-best-new');
 
     assert.ok(strixHalo, 'Strix Halo tier exists on Scout');
     assert.ok(pro6000, 'PRO 6000 tier exists on Scout');
-    assert.ok(m3Ultra, 'M3 Ultra tier exists on Scout');
-    assert.ok(m2Ultra, 'M2 Ultra tier exists on Scout');
+    assert.ok(m3Ultra, 'M3 Ultra 96GB tier exists on Scout');
+    assert.equal(scout.tiers.some(t => t.id === 'tier-mac-m3-ultra'), false, 'No duplicate M3 Ultra tier');
 
     assert.equal(strixHalo.fit.status, 'fits');
     assert.equal(strixHalo.fit.quant, 'Q4_K_M');
@@ -131,26 +130,23 @@ describe('New hardware tiers fit outcomes and price-sync', () => {
     assert.equal(pro6000.fit.quant, 'Q4_K_M');
     assert.equal(m3Ultra.fit.status, 'fits');
     assert.equal(m3Ultra.fit.quant, 'Q4_K_M');
-    assert.equal(m2Ultra.fit.status, 'fits');
-    assert.equal(m2Ultra.fit.quant, 'Q4_K_M');
 
     const fittingTiers = scout.tiers.filter(t => t.fit && t.fit.status !== 'none');
-    assert.equal(fittingTiers.length, 4, 'Scout has 4 fitting tiers (M2, Strix Halo, M3, PRO 6000)');
+    assert.equal(fittingTiers.length, 3, 'Scout has 3 fitting tiers (M3 Ultra, Strix Halo, PRO 6000)');
     assert.equal(cheapestFittingTotal(scout), 3200, 'Cheapest fitting total on Scout is Strix Halo ($3,200)');
   });
 
-  it('gpt-oss-120b offers Strix Halo, PRO 6000, and M3 Ultra as fits alongside M2 128GB Mac, with Strix cheapest at $3,200', () => {
+  it('gpt-oss-120b offers M3 Ultra 96GB, Strix Halo, and PRO 6000 as fits, with Strix cheapest at $3,200', () => {
     const gpt120 = BUILDS_DATA['gpt-oss-120b'];
     assert.ok(gpt120, 'gpt-oss-120b build sheet exists');
     const strixHalo = gpt120.tiers.find(t => t.id === 'tier-strix-halo');
     const pro6000 = gpt120.tiers.find(t => t.id === 'tier-rtx-pro-6000');
-    const m3Ultra = gpt120.tiers.find(t => t.id === 'tier-mac-m3-ultra');
-    const m2Ultra = gpt120.tiers.find(t => t.id === 'tier-best-new');
+    const m3Ultra = gpt120.tiers.find(t => t.id === 'tier-best-new');
 
     assert.ok(strixHalo, 'Strix Halo tier exists on gpt-oss-120b');
     assert.ok(pro6000, 'PRO 6000 tier exists on gpt-oss-120b');
-    assert.ok(m3Ultra, 'M3 Ultra tier exists on gpt-oss-120b');
-    assert.ok(m2Ultra, 'M2 Ultra tier exists on gpt-oss-120b');
+    assert.ok(m3Ultra, 'M3 Ultra 96GB tier exists on gpt-oss-120b');
+    assert.equal(gpt120.tiers.some(t => t.id === 'tier-mac-m3-ultra'), false, 'No duplicate M3 Ultra tier');
 
     assert.equal(strixHalo.fit.status, 'fits');
     assert.equal(strixHalo.fit.quant, 'MXFP4');
@@ -158,11 +154,9 @@ describe('New hardware tiers fit outcomes and price-sync', () => {
     assert.equal(pro6000.fit.quant, 'MXFP4');
     assert.equal(m3Ultra.fit.status, 'fits');
     assert.equal(m3Ultra.fit.quant, 'MXFP4');
-    assert.equal(m2Ultra.fit.status, 'fits');
-    assert.equal(m2Ultra.fit.quant, 'MXFP4');
 
     const fittingTiers = gpt120.tiers.filter(t => t.fit && t.fit.status !== 'none');
-    assert.equal(fittingTiers.length, 4, 'gpt-oss-120b has 4 fitting tiers (M2, Strix Halo, M3, PRO 6000)');
+    assert.equal(fittingTiers.length, 3, 'gpt-oss-120b has 3 fitting tiers (M3 Ultra, Strix Halo, PRO 6000)');
     assert.equal(cheapestFittingTotal(gpt120), 3200, 'Cheapest fitting total on gpt-oss-120b is Strix Halo ($3,200)');
   });
 
@@ -206,7 +200,7 @@ describe('New hardware tiers fit outcomes and price-sync', () => {
       assert.equal(offload.fit.quantVram, expectedVram);
       assert.equal(offload.fit.contextLabel, '32K+');
       const offloadTotal = offload.parts.reduce((sum, p) => sum + (p.price || 0), 0);
-      assert.equal(offloadTotal, 5474, `${id} tier-ram-offload parts total is $5,474`);
+      assert.equal(offloadTotal, 7900, `${id} tier-ram-offload parts total is $7,900`);
       assert.equal(cheapestFittingTotal(sheet), offloadTotal, `${id} cheapestFittingTotal equals tier-ram-offload parts total ($${offloadTotal})`);
 
       // Verify M5 Ultra tiers fit as well
@@ -268,7 +262,7 @@ describe('New hardware tiers fit outcomes and price-sync', () => {
         assert.equal(t512.fit.status, 'fits', `${id} M5 Ultra 512GB fits recommended quant`);
 
         // RAM offload remains the cheapest fitting rig
-        assert.equal(cheapestFittingTotal(sheet), 5474, `${id} cheapest fitting tier is RAM offload at $5,474`);
+        assert.equal(cheapestFittingTotal(sheet), 7900, `${id} cheapest fitting tier is RAM offload at $7,900`);
       }
     }
 
@@ -293,11 +287,16 @@ describe('New hardware tiers fit outcomes and price-sync', () => {
       'deepseek-r1-full',
       'deepseek-v3-moe',
       'deepseek-v3.2',
+      'deepseek-v4-flash',
+      'glm-5.3-flash',
+      'inkling-small',
+      'k2-horizon-375b-a23b',
       'llama-4-maverick',
       'minimax-m3',
       'muse-spark-open-816b-a42b',
       'qwen-3-coder-480b-a35b',
-      'qwen-3.5-397b-a17b'
+      'qwen-3.5-397b-a17b',
+      'qwen-3.8-flash-next'
     ]);
   });
 
@@ -311,7 +310,10 @@ describe('New hardware tiers fit outcomes and price-sync', () => {
       { id: 'rtx-pro-6000-blackwell', partName: 'NVIDIA RTX PRO 6000 Blackwell (96GB)' },
       { id: 'strix-halo-128gb', partName: 'AMD Ryzen AI Max+ 395 Mini PC (128GB)' },
       { id: 'mac-studio-m3-ultra', partName: 'Apple Mac Studio M3 Ultra (96GB)' },
+      { id: 'mac-studio-m2-ultra', partName: 'Apple Mac Studio M2 Ultra (24-Core CPU, 60-Core GPU)' },
       { id: 'rtx-5090', partName: 'NVIDIA GeForce RTX 5090 32GB' },
+      { id: 'rtx-4090', partName: 'NVIDIA GeForce RTX 4090 24GB' },
+      { id: 'rtx-4060-ti-16gb', partName: 'NVIDIA GeForce RTX 4060 Ti 16GB' },
       { id: 'rtx-3090', partName: '1x NVIDIA GeForce RTX 3090 24GB' },
       { id: 'rtx-3080-10gb', partName: 'NVIDIA GeForce RTX 3080 10GB' }
     ];

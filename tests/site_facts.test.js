@@ -119,8 +119,8 @@ describe('Price-derived copy is generated from the data files', () => {
     assert.equal(tier.name, 'Best New / Turnkey Unified (Mac Studio M2 Ultra)');
     assert.equal(tier.headline, 'Turnkey Apple Mac Studio M2 Ultra (64GB Unified Memory)');
     assert.ok(!/5090|Ada\/Blackwell|32GB\+|CPU offload/i.test(`${tier.name} ${tier.headline} ${tier.rigSummary}`));
-    assert.equal(tier.parts[0].price, 2899);
-    assert.equal(tier.parts.reduce((s, p) => s + p.price, 0), 3118);
+    assert.equal(tier.parts[0].price, 3149);
+    assert.equal(tier.parts.reduce((s, p) => s + p.price, 0), 3804);
   });
 
   it('the prerendered home JSON-LD FAQ follows a price change', () => {

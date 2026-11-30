@@ -1,6 +1,6 @@
 // Model Picker & Build Sheet Component
 import { MODELS_DATA } from '../data/models.js';
-import { BUILDS_DATA } from '../data/builds.js';
+import { BUILDS_DATA, PART_PRICES_AS_OF } from '../data/builds.js';
 import { isBestGpuModel, bestGpuPath } from '../data/comparisons.js';
 import { CLOUD_RATES, CLOUD_RATES_AS_OF } from '../data/providers.js';
 import { formatAffiliateUrl, AFFILIATE_LINK_REL, getCloudReferralUrl } from '../config/affiliates.js';
@@ -143,6 +143,7 @@ function totalHtml(c) {
           <div class="total-equity-label">True 1st-Year Total Cost</div>
           <div class="total-equity-number">$${c.firstYearTrueTotal.toLocaleString()}</div>
           <div class="total-equity-sub">Parts ($${c.partsSubtotal}) + Tax ($${c.taxAmount}) + 1-Yr Power ($${c.firstYearPowerCost})</div>
+          <div class="part-prices-as-of">Part prices checked ${PART_PRICES_AS_OF}</div>
   `;
 }
 

@@ -1167,6 +1167,12 @@ input[type="range"]::-moz-range-thumb {
   color: var(--text-dim);
 }
 
+.part-prices-as-of {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 0.35rem;
+}
+
 .tier-cloud-callout {
   grid-column: 1 / -1;
   border-top: 1px solid var(--border-subtle);

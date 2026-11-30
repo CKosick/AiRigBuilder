@@ -37,7 +37,7 @@ export function renderHardwareGuideHtml() {
           Most RTX 3090 cards are <strong>2.7 to 3 slots thick</strong> (55mm to 62mm). If your motherboard places the two PCIe x16 slots only 2 slots apart, the top card will be completely smothered and overheat to 95°C.
         </p>
         <ul>
-          <li><strong>Ideal Motherboard:</strong> The <strong>ASUS ProArt X670E-Creator WiFi</strong> or <strong>ASRock Creator</strong> feature a 3-slot gap between PCIe slots (slot 1 and slot 5), allowing both thick cards to breathe.</li>
+          <li><strong>Ideal Motherboard:</strong> The <strong>ASUS ProArt X870E-CREATOR WiFi</strong> or <strong>ASRock Creator</strong> feature a 3-slot gap between PCIe slots (slot 1 and slot 5), allowing both thick cards to breathe.</li>
           <li><strong>Alternative on Budget Boards:</strong> Use a <strong>shielded PCIe 4.0 x16 riser cable</strong> ($25) and vertically mount or bottom-bracket mount the secondary card in a spacious full-tower case.</li>
         </ul>
       </div>

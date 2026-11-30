@@ -4,6 +4,9 @@ import { MODELS_DATA } from './models.js';
 import { tierFit, fitHeadline, fitDetail } from '../utils/tierFit.js';
 import { estimateSpeedToks, formatTierSpeedLine } from '../utils/speedEstimate.js';
 
+export const PART_PRICES_AS_OF = 'November 2026';
+export const PART_PRICES_AS_OF_DATE = '2026-11-30';
+
 // Speed is stored once, on the model (models.js typicalSpeedDual3090); build sheets read it
 const speedOf = (modelId) => MODELS_DATA.find(m => m.id === modelId).typicalSpeedDual3090;
 
@@ -46,7 +49,7 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 7 5700X (8C / 16T)',
             spec: '65W TDP, 3.4GHz base / 4.6GHz boost, PCIe 4.0',
             condition: 'New (Amazon)',
-            price: 155,
+            price: 196,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B09VCHQHZ6',
             notes: 'Low power draw leaves maximum PSU headroom for GPU transient power spikes.'
@@ -63,12 +66,12 @@ export const BUILDS_DATA = {
           },
           {
             category: 'RAM',
-            name: 'Corsair Vengeance LPX 64GB (2x32GB) DDR4-3200',
-            spec: '64GB DDR4 dual channel',
+            name: 'Patriot Viper Steel 64GB (2x32GB) DDR4-3200',
+            spec: '64GB DDR4-3200 CL16 dual channel',
             condition: 'New (Amazon)',
-            price: 98,
+            price: 455,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B07Y4ZZ7LQ',
+            url: 'https://www.amazon.com/dp/B08689HC45',
             notes: '64GB system RAM allows full model loading into system memory before GPU allocation without crashing.'
           },
           {
@@ -76,9 +79,9 @@ export const BUILDS_DATA = {
             name: 'EVGA SuperNOVA 1000 G6 (or Corsair RM1000e 1000W 80+ Gold)',
             spec: '1000W 80+ Gold, 4-6 dedicated 8-pin PCIe cables',
             condition: 'New (Amazon / B&H)',
-            price: 159,
+            price: 122,
             merchant: 'Amazon / B&H',
-            url: 'https://www.amazon.com/s?k=1000W+power+supply+80+gold',
+            url: 'https://www.amazon.com/dp/B0DPR5RZ1T',
             notes: 'CRITICAL: Do NOT daisy-chain PCIe cables. Use 4 discrete 8-pin power cables to avoid 3090 transient cutoffs.'
           },
           {
@@ -86,7 +89,7 @@ export const BUILDS_DATA = {
             name: 'Crucial P3 Plus 2TB NVMe M.2 SSD',
             spec: 'Up to 5000 MB/s read, PCIe 4.0',
             condition: 'New (Amazon)',
-            price: 115,
+            price: 419,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0B25ML2FH',
             notes: '70B model files are 40GB-45GB each. 2TB holds OS + 20+ quantized models and weights.'
@@ -96,9 +99,9 @@ export const BUILDS_DATA = {
             name: 'Fractal Design Meshify 2 or Phanteks Enthoo Pro 2',
             spec: 'Spacious full tower, support for multi-GPU & 3-slot cards',
             condition: 'New (Amazon)',
-            price: 139,
+            price: 131,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/s?k=Fractal+Design+Meshify+2',
+            url: 'https://www.amazon.com/dp/B0822ZD9NP',
             notes: 'High airflow mesh front panel keeps both 3090s below 74°C during sustained generation.'
           },
           {
@@ -106,7 +109,7 @@ export const BUILDS_DATA = {
             name: 'Thermalright Peerless Assassin 120 SE + PCIe 4.0 Riser cable',
             spec: 'Dual-tower CPU cooler + 20cm x16 shielded riser',
             condition: 'New (Amazon)',
-            price: 58,
+            price: 57,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/s?k=Thermalright+Peerless+Assassin+120',
             notes: 'Riser allows vertical or lower offset mounting for card 2 if slot spacing on motherboard is tight.'
@@ -141,19 +144,19 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 7 7700X (8C / 16T, AM5)',
             spec: '105W TDP, 4.5GHz base / 5.4GHz boost, PCIe 5.0 lanes',
             condition: 'New (Amazon)',
-            price: 289,
+            price: 235,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BBHHT8LY',
             notes: 'Fast prompt ingestion and tensor preparation.'
           },
           {
             category: 'Motherboard',
-            name: 'ASUS ProArt X670E-Creator WiFi',
+            name: 'ASUS ProArt X870E-CREATOR WiFi',
             spec: 'Dual PCIe 5.0 x16 slots supporting x8/x8 bifurcation with 3-slot gap',
-            condition: 'New (Amazon / B&H)',
-            price: 439,
-            merchant: 'B&H / Amazon',
-            url: 'https://www.amazon.com/dp/B0BDTM7VP5',
+            condition: 'New (Amazon)',
+            price: 550,
+            merchant: 'Amazon',
+            url: 'https://www.amazon.com/dp/B0DF123GCV',
             notes: 'The holy grail dual-GPU motherboard. Has perfect 3-slot spacing so both thick cards click directly into the board without risers.'
           },
           {
@@ -161,19 +164,19 @@ export const BUILDS_DATA = {
             name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
             spec: 'DDR5-6000 low latency',
             condition: 'New (Amazon)',
-            price: 189,
+            price: 1285,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
             notes: 'Fast memory bandwidth speeds up CPU-offloaded layers if testing 120B+ models.'
           },
           {
             category: 'Power Supply (PSU)',
-            name: 'Corsair RM1200x Shift 1200W 80+ Gold (ATX 3.0)',
-            spec: '1200W ATX 3.0 / PCIe 5.0 compliant, side modular ports',
-            condition: 'New (Amazon / B&H)',
-            price: 219,
-            merchant: 'Amazon / B&H',
-            url: 'https://www.amazon.com/dp/B0BP88MYM4',
+            name: 'Corsair RM1200e (2025) 1200W 80+ Gold (ATX 3.1)',
+            spec: '1200W ATX 3.1 / PCIe 5.1 compliant, fully modular with 12V-2x6 cable',
+            condition: 'New (Amazon)',
+            price: 228,
+            merchant: 'Amazon',
+            url: 'https://www.amazon.com/dp/B0F1N7B8PC',
             notes: 'Handles 1500W transient spikes effortlessly with ATX 3.0 certified voltage smoothing.'
           },
           {
@@ -181,7 +184,7 @@ export const BUILDS_DATA = {
             name: 'Samsung 990 Pro 2TB NVMe PCIe 4.0',
             spec: 'Up to 7450 MB/s read speed',
             condition: 'New (Amazon)',
-            price: 169,
+            price: 385,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BHJJ9Y77',
             notes: 'Lightning-fast weights load time: loads 42GB model into VRAM in ~8 seconds.'
@@ -191,7 +194,7 @@ export const BUILDS_DATA = {
             name: 'Lian Li O11 Dynamic EVO XL',
             spec: 'Massive dual-chamber airflow chassis with multi-GPU clearance',
             condition: 'New (Amazon)',
-            price: 229,
+            price: 245,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CHM7L2V7',
             notes: 'Houses two triple-slot cards with bottom intake fans blowing cool room air directly onto GPU intakes.'
@@ -201,7 +204,7 @@ export const BUILDS_DATA = {
             name: 'Arctic Liquid Freezer III 360 AIO + 3x P12 PWM Max Fans',
             spec: '360mm AIO water cooler + high static pressure fans',
             condition: 'New (Amazon)',
-            price: 119,
+            price: 85,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/s?k=Arctic+Liquid+Freezer+III+360',
             notes: 'Keeps CPU whisper silent while leaving full airflow channel open for GPUs.'
@@ -226,7 +229,7 @@ export const BUILDS_DATA = {
             name: 'Apple Mac Studio M2 Ultra (24-Core CPU, 60-Core GPU)',
             spec: '64GB Unified Memory (800 GB/s bandwidth) or 128GB option',
             condition: 'Certified Refurbished / New (Apple / B&H)',
-            price: 2899,
+            price: 3149,
             merchant: 'B&H / Apple',
             url: 'https://www.bhphotovideo.com/c/product/1770945-REG/apple_mqh63ll_a_mac_studio_with_m2.html',
             notes: 'Unified memory allows allocating 56GB+ directly to Metal/MLX. Fits 70B at Q4_K_M or Q5_K_M completely in VRAM.'
@@ -243,10 +246,10 @@ export const BUILDS_DATA = {
           },
           {
             category: 'External Fast Model Storage',
-            name: 'SanDisk Professional PRO-BLADE 2TB NVMe Thunderbolt 3 (40Gbps)',
-            spec: 'Up to 2800 MB/s sustained external model storage',
+            name: 'SanDisk Professional PRO-BLADE Transport 2TB NVMe USB 3.2 Gen 2x2 (20Gbps)',
+            spec: 'Up to 2,000 MB/s sustained external model storage (USB 3.2 Gen 2x2)',
             condition: 'New (Amazon / B&H)',
-            price: 219,
+            price: 655,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/dp/B0B3RMCFTG',
             notes: 'Store your entire HuggingFace / GGUF model library without filling internal storage.'
@@ -304,19 +307,19 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 7 5700X (8C / 16T)',
             spec: '3.4GHz base / 4.6GHz boost, 65W TDP',
             condition: 'New (Amazon)',
-            price: 155,
+            price: 196,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B09VCHQHZ6',
             notes: 'Solid baseline CPU for batch scheduling.'
           },
           {
             category: 'Motherboard',
-            name: 'MSI MPG B550 Gaming Plus',
-            spec: 'Dual x16 PCIe physical slots, 3-slot spacing',
+            name: 'ASUS TUF Gaming B550-PLUS (WiFi II)',
+            spec: 'AM4 ATX, dual full-length PCIe x16 slots, WiFi 6',
             condition: 'New (Amazon)',
-            price: 129,
+            price: 120,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B089CRF5XV',
+            url: 'https://www.amazon.com/dp/B09K4QMPL9',
             notes: 'Good VRM cooling and plenty of physical clearance between PCIe slots.'
           },
           {
@@ -324,19 +327,19 @@ export const BUILDS_DATA = {
             name: 'Teamgroup T-Create Expert 64GB (2x32GB) DDR4-3600',
             spec: '64GB DDR4 dual channel kit',
             condition: 'New (Amazon)',
-            price: 105,
+            price: 625,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/s?k=64GB+DDR4+3600',
+            url: 'https://www.amazon.com/dp/B091FLPCTM',
             notes: 'High reliability RAM for long-running batch benchmarks.'
           },
           {
             category: 'Power Supply (PSU)',
-            name: 'Montech TITAN GOLD 1000W 80+ Gold (ATX 3.0)',
-            spec: '1000W fully modular ATX 3.0 with Japanese caps',
+            name: 'Montech Century II 1050W 80+ Gold (ATX 3.1)',
+            spec: '1050W fully modular ATX 3.1 / PCIe 5.1 with Japanese caps',
             condition: 'New (Amazon)',
-            price: 139,
+            price: 90,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/s?k=Montech+TITAN+GOLD+1000W',
+            url: 'https://www.amazon.com/dp/B0F3XRMZBM',
             notes: 'Tier A rated on Cultists PSU tier list, suppresses 3090 transient surges.'
           },
           {
@@ -344,7 +347,7 @@ export const BUILDS_DATA = {
             name: 'Crucial T500 2TB NVMe M.2 SSD',
             spec: 'Up to 7400 MB/s read speed',
             condition: 'New (Amazon)',
-            price: 139,
+            price: 490,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CK2TC9XQ',
             notes: 'Loads DeepSeek R1 43GB weights into dual VRAM in under 10 seconds.'
@@ -354,7 +357,7 @@ export const BUILDS_DATA = {
             name: 'Montech Air 903 Max',
             spec: 'High-airflow mesh front with 4x 140mm fans included',
             condition: 'New (Amazon)',
-            price: 75,
+            price: 118,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CB26ZFKV',
             notes: 'Unbeatable budget airflow case. Plenty of depth for 330mm long RTX 3090s.'
@@ -399,19 +402,19 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 7 7700X (8C / 16T)',
             spec: '5.4GHz boost, DDR5 support, PCIe 5.0',
             condition: 'New (Amazon)',
-            price: 289,
+            price: 235,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BBHHT8LY',
             notes: 'Fast prompt evaluation and tool-calling execution.'
           },
           {
             category: 'Motherboard',
-            name: 'ASUS ProArt X670E-Creator WiFi',
+            name: 'ASUS ProArt X870E-CREATOR WiFi',
             spec: 'x8/x8 PCIe 5.0 bifurcation with 3-slot spacing',
-            condition: 'New (Amazon / B&H)',
-            price: 439,
-            merchant: 'B&H / Amazon',
-            url: 'https://www.amazon.com/dp/B0BDTM7VP5',
+            condition: 'New (Amazon)',
+            price: 550,
+            merchant: 'Amazon',
+            url: 'https://www.amazon.com/dp/B0DF123GCV',
             notes: 'No risers required; cards mount directly with ample breathing gap.'
           },
           {
@@ -419,39 +422,39 @@ export const BUILDS_DATA = {
             name: 'Corsair Vengeance 64GB (2x32GB) DDR5-6000',
             spec: '64GB DDR5 CL30',
             condition: 'New (Amazon)',
-            price: 185,
+            price: 1400,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0C5M7J967',
             notes: 'High speed DDR5.'
           },
           {
             category: 'Power Supply (PSU)',
-            name: 'be quiet! Dark Power 13 1000W 80+ Titanium (ATX 3.0)',
-            spec: '1000W 80+ Titanium efficiency, ultra quiet',
-            condition: 'New (Amazon / B&H)',
-            price: 239,
-            merchant: 'Amazon / B&H',
-            url: 'https://www.amazon.com/dp/B0BV6CWS2Z',
-            notes: 'Titanium efficiency saves ~5% power on long inference runs.'
+            name: 'be quiet! Pure Power 13 M 1000W 80+ Gold',
+            spec: '1000W ATX 3.1 / PCIe 5.1, Cybenetics Platinum rated',
+            condition: 'New (Amazon)',
+            price: 112,
+            merchant: 'Amazon',
+            url: 'https://www.amazon.com/dp/B0FBXX1D17',
+            notes: 'Cybenetics Platinum / 80+ Gold efficiency keeps heat and noise low on long inference runs.'
           },
           {
             category: 'Storage (SSD)',
             name: 'Samsung 990 Pro 2TB NVMe SSD',
             spec: '7450 MB/s read',
             condition: 'New (Amazon)',
-            price: 169,
+            price: 385,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BHJJ9Y77',
             notes: 'Rapid checkpoint swapping.'
           },
           {
             category: 'Case',
-            name: 'Fractal Torrent Black Solid',
-            spec: 'Dedicated bottom intake 140mm fans aimed directly at GPUs',
+            name: 'Fractal Design Meshify 2 Black',
+            spec: 'High-airflow ATX mid-tower, spacious multi-GPU clearance',
             condition: 'New (Amazon)',
-            price: 189,
+            price: 131,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B09BQLD8ZK',
+            url: 'https://www.amazon.com/dp/B0822ZD9NP',
             notes: 'The highest air-velocity case on the market for multi-GPU setups.'
           },
           {
@@ -459,7 +462,7 @@ export const BUILDS_DATA = {
             name: 'Thermalright Peerless Assassin 120 SE',
             spec: 'Dual tower air cooler',
             condition: 'New (Amazon)',
-            price: 36,
+            price: 35,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B09LGY38L4',
             notes: 'Leaves upper motherboard space open.'
@@ -468,26 +471,26 @@ export const BUILDS_DATA = {
       },
       {
         id: 'tier-best-new',
-        name: 'Apple Mac Studio M2 Ultra 128GB Unified',
-        badge: 'Massive Context / Pure Silence',
+        name: 'Apple Mac Studio M3 Ultra (96GB Unified)',
+        badge: '72GB Unified / Pure Silence',
         type: 'new',
         accentColor: '#8b5cf6',
-        headline: 'Run DeepSeek-R1 at Q8 with 64K+ context without memory limits',
-        rigSummary: 'Apple Mac Studio M2 Ultra with 128GB unified memory. Zero multi-GPU tensor-parallel sync latency, runs MLX natively with massive reasoning contexts.',
-        memoryGb: 96,
-        bandwidthGbs: 800,
+        headline: 'Turnkey M3 Ultra with 72GB usable memory at 819 GB/s in pure silence',
+        rigSummary: 'Apple Mac Studio M3 Ultra with 96GB unified memory (72GB usable). Zero multi-GPU tensor-parallel sync latency, runs MLX natively in pure silence.',
+        memoryGb: 72,
+        bandwidthGbs: 819,
 
-        estimatedTdpWatts: 150,
+        estimatedTdpWatts: 220,
         parts: [
           {
             category: 'Compute Unit',
-            name: 'Apple Mac Studio M2 Ultra (128GB Unified Memory)',
-            spec: '24-core CPU, 60-core GPU, 800 GB/s bandwidth',
-            condition: 'Refurbished / New (Apple / B&H)',
-            price: 3599,
-            merchant: 'B&H / Apple',
-            url: 'https://www.bhphotovideo.com/c/product/1771044-REG/apple_msm2max_24_mac_studio_128gb_1tb.html',
-            notes: 'Allocates ~100GB to GPU. Runs DeepSeek-R1 at Q8 (bit-exact math) with huge context.'
+            name: 'Apple Mac Studio M3 Ultra (96GB)',
+            spec: '28-core CPU, 76-core GPU, 96GB unified memory (72GB usable), 819 GB/s',
+            condition: 'Used / Refurbished',
+            price: 4420,
+            merchant: 'eBay / Apple',
+            url: 'https://www.ebay.com/sch/i.html?_nkw=Mac+Studio+M3+Ultra+96GB&LH_Sold=1&LH_Complete=1',
+            notes: '72GB usable unified memory with 819 GB/s bandwidth. Fits DeepSeek-R1 70B at Q4_K_M with large context.'
           },
           {
             category: 'Internal Storage',
@@ -552,7 +555,7 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 7 5700X (8C / 16T)',
             spec: '3.4GHz base / 4.6GHz boost, 65W TDP',
             condition: 'New (Amazon)',
-            price: 155,
+            price: 196,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B09VCHQHZ6',
             notes: 'Efficient host processor.'
@@ -562,19 +565,19 @@ export const BUILDS_DATA = {
             name: 'ASUS TUF Gaming B550-PLUS (WiFi II)',
             spec: '2x PCIe x16 slots, durable components',
             condition: 'New (Amazon)',
-            price: 149,
+            price: 120,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B09K4QMPL9',
             notes: 'Generous slot layout for multi-GPU airflow.'
           },
           {
             category: 'RAM',
-            name: 'Corsair Vengeance LPX 64GB (2x32GB) DDR4-3200',
-            spec: '64GB DDR4 dual channel',
+            name: 'Patriot Viper Steel 64GB (2x32GB) DDR4-3200',
+            spec: '64GB DDR4-3200 CL16 dual channel',
             condition: 'New (Amazon)',
-            price: 98,
+            price: 455,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B07Y4ZZ7LQ',
+            url: 'https://www.amazon.com/dp/B08689HC45',
             notes: 'Ample system memory for KV cache swapping.'
           },
           {
@@ -582,7 +585,7 @@ export const BUILDS_DATA = {
             name: 'Corsair RM1000e (2023) 1000W 80+ Gold (ATX 3.0)',
             spec: '1000W fully modular, PCIe 5.0 ready',
             condition: 'New (Amazon / B&H)',
-            price: 159,
+            price: 122,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/dp/B0DPR5RZ1T',
             notes: 'Compact length (140mm) leaves plenty of room for case cable routing.'
@@ -592,19 +595,19 @@ export const BUILDS_DATA = {
             name: 'Western Digital Black SN770 2TB NVMe M.2',
             spec: 'Up to 5150 MB/s read speed',
             condition: 'New (Amazon)',
-            price: 119,
+            price: 445,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B09QV5KJHV',
             notes: 'DRAM-less HMB tech offers fantastic price-to-performance for sequential weights.'
           },
           {
             category: 'Case',
-            name: 'Fractal Design Meshify 2 Lite',
-            spec: 'High-airflow open layout with mesh front',
+            name: 'Fractal Design Meshify 2 Black',
+            spec: 'High-airflow ATX mid-tower, spacious multi-GPU clearance',
             condition: 'New (Amazon)',
-            price: 109,
+            price: 131,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B093HKFXDV',
+            url: 'https://www.amazon.com/dp/B0822ZD9NP',
             notes: 'Accommodates two full-length 3090s with front intake clearance.'
           },
           {
@@ -612,7 +615,7 @@ export const BUILDS_DATA = {
             name: 'Thermalright Peerless Assassin 120 SE',
             spec: 'Dual-tower CPU cooler',
             condition: 'New (Amazon)',
-            price: 36,
+            price: 35,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B09LGY38L4',
             notes: 'Keeps CPU frosty.'
@@ -647,19 +650,19 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 9 7900X (12C / 24T)',
             spec: '12-core Zen 4, 4.7GHz base / 5.6GHz boost',
             condition: 'New (Amazon)',
-            price: 369,
+            price: 315,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BBJ59WJ4',
             notes: 'Extra CPU cores accelerate parallel compilation alongside local AI inference.'
           },
           {
             category: 'Motherboard',
-            name: 'ASUS ProArt X670E-Creator WiFi',
+            name: 'ASUS ProArt X870E-CREATOR WiFi',
             spec: 'Dual PCIe 5.0 x16 slots with x8/x8 bifurcation',
-            condition: 'New (Amazon / B&H)',
-            price: 439,
-            merchant: 'B&H / Amazon',
-            url: 'https://www.amazon.com/dp/B0BDTM7VP5',
+            condition: 'New (Amazon)',
+            price: 550,
+            merchant: 'Amazon',
+            url: 'https://www.amazon.com/dp/B0DF123GCV',
             notes: 'Direct 3-slot dual-GPU placement.'
           },
           {
@@ -667,7 +670,7 @@ export const BUILDS_DATA = {
             name: 'G.Skill Ripjaws S5 64GB (2x32GB) DDR5-6000',
             spec: '64GB DDR5 kit',
             condition: 'New (Amazon)',
-            price: 179,
+            price: 1250,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0B2X1QBYW',
             notes: 'Low profile heatspreaders ensure CPU cooler compatibility.'
@@ -677,7 +680,7 @@ export const BUILDS_DATA = {
             name: 'Seasonic FOCUS GX-1000 ATX 3.0 1000W 80+ Gold',
             spec: '1000W fully modular with 12V-2x6 cable',
             condition: 'New (Amazon / B&H)',
-            price: 179,
+            price: 199,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/dp/B0DLFKRJDC',
             notes: '10-year warranty, industrial grade Japanese capacitors.'
@@ -687,19 +690,19 @@ export const BUILDS_DATA = {
             name: 'Samsung 990 Pro 2TB NVMe SSD',
             spec: '7450 MB/s read speed',
             condition: 'New (Amazon)',
-            price: 169,
+            price: 385,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BHJJ9Y77',
             notes: 'Fast NVMe storage.'
           },
           {
             category: 'Case',
-            name: 'Lian Li LANCOOL III RGB',
-            spec: 'Full mesh chassis with hinged glass doors & 4x 140mm PWM fans',
+            name: 'Lian Li LANCOOL 217',
+            spec: 'High-airflow ATX mid-tower with 5 PWM fans',
             condition: 'New (Amazon)',
-            price: 149,
+            price: 120,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B0B469JRGC',
+            url: 'https://www.amazon.com/dp/B0DWF95QP7',
             notes: 'Side mesh shrouds vent GPU heat away immediately.'
           },
           {
@@ -716,25 +719,25 @@ export const BUILDS_DATA = {
       },
       {
         id: 'tier-best-new',
-        name: 'Mac Studio M2 Ultra (96GB / 128GB Unified)',
-        badge: 'Zero Setup / Unified Memory',
+        name: 'Apple Mac Studio M3 Ultra (96GB Unified)',
+        badge: '72GB Unified / Pure Silence',
         type: 'new',
         accentColor: '#8b5cf6',
-        headline: 'Run Qwen 2.5 72B with 64K+ coding context seamlessly',
-        rigSummary: 'Apple Mac Studio M2 Ultra with 96GB or 128GB unified memory. Zero multi-GPU cabling, 140W whisper-quiet power draw.',
+        headline: 'Run Qwen 2.5 72B on M3 Ultra with 72GB usable memory at 819 GB/s',
+        rigSummary: 'Apple Mac Studio M3 Ultra with 96GB unified memory (72GB usable). Zero multi-GPU cabling and 819 GB/s bandwidth.',
         memoryGb: 72,
-        bandwidthGbs: 800,
+        bandwidthGbs: 819,
 
-        estimatedTdpWatts: 150,
+        estimatedTdpWatts: 220,
         parts: [
           {
             category: 'Compute Unit',
-            name: 'Apple Mac Studio M2 Ultra (24-core CPU, 60-core GPU, 96GB/128GB)',
-            spec: 'Unified memory architecture, 800 GB/s bandwidth',
-            condition: 'Certified Refurbished / New (Apple / B&H)',
-            price: 3399,
-            merchant: 'B&H / Apple',
-            url: 'https://www.bhphotovideo.com/c/product/1771044-REG/apple_msm2max_24_mac_studio_128gb_1tb.html',
+            name: 'Apple Mac Studio M3 Ultra (96GB)',
+            spec: '28-core CPU, 76-core GPU, 96GB unified memory (72GB usable), 819 GB/s',
+            condition: 'Used / Refurbished',
+            price: 4420,
+            merchant: 'eBay / Apple',
+            url: 'https://www.ebay.com/sch/i.html?_nkw=Mac+Studio+M3+Ultra+96GB&LH_Sold=1&LH_Complete=1',
             notes: 'Fits Qwen 72B Q5_K_M or Q8 with gigantic context buffers.'
           },
           {
@@ -800,7 +803,7 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 5 5600 (6C / 12T)',
             spec: '65W TDP, 3.5GHz base / 4.4GHz boost',
             condition: 'New (Amazon)',
-            price: 125,
+            price: 139,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B09VCHR1VH',
             notes: 'Plenty of performance for single-GPU inference.'
@@ -810,7 +813,7 @@ export const BUILDS_DATA = {
             name: 'Gigabyte B550M DS3H AC',
             spec: 'Micro-ATX with WiFi & PCIe 4.0 x16',
             condition: 'New (Amazon)',
-            price: 89,
+            price: 130,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B08R5736B3',
             notes: 'Budget board with solid PCIe 4.0 slot support.'
@@ -820,7 +823,7 @@ export const BUILDS_DATA = {
             name: 'Silicon Power 32GB (2x16GB) DDR4-3200',
             spec: '32GB DDR4 kit',
             condition: 'New (Amazon)',
-            price: 49,
+            price: 250,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B092ZCVHS8',
             notes: '32GB system memory easily handles 12B-24B models.'
@@ -830,7 +833,7 @@ export const BUILDS_DATA = {
             name: 'Corsair RM750e 750W 80+ Gold (ATX 3.0)',
             spec: '750W fully modular ATX 3.0',
             condition: 'New (Amazon / B&H)',
-            price: 99,
+            price: 90,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/dp/B0DPR6X7JX',
             notes: 'Provides ample headroom for a single 3090 (350W TDP).'
@@ -840,7 +843,7 @@ export const BUILDS_DATA = {
             name: 'Teamgroup MP44L 1TB NVMe M.2 SSD',
             spec: 'Up to 5000 MB/s read speed',
             condition: 'New (Amazon)',
-            price: 59,
+            price: 165,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0B9Y3DB2K',
             notes: '1TB holds OS + dozens of 12B-24B model checkpoints.'
@@ -850,9 +853,9 @@ export const BUILDS_DATA = {
             name: 'DeepCool CC560 V2 / Montech X3 Mesh',
             spec: 'Mid-tower with pre-installed fans',
             condition: 'New (Amazon)',
-            price: 59,
+            price: 60,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/s?k=Montech+X3+Mesh',
+            url: 'https://www.amazon.com/dp/B09246FCTZ',
             notes: 'Good front mesh ventilation.'
           },
           {
@@ -885,7 +888,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 4060 Ti 16GB',
             spec: '16GB GDDR6, 165W TDP, Ada Lovelace',
             condition: 'New (Amazon / B&H)',
-            price: 449,
+            price: 499,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/s?k=RTX+4060+Ti+16GB',
             notes: '16GB runs Mistral NeMo at Q6_K (12 GB) with ~16K context, all under 165W. Q8_0 (15 GB) leaves almost no room for context on this card.'
@@ -895,7 +898,7 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 5 7600 (6C / 12T, AM5)',
             spec: '65W TDP, Zen 4, DDR5 support',
             condition: 'New (Amazon)',
-            price: 189,
+            price: 246,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BMQJWBDM',
             notes: 'Modern AM5 platform with long upgrade path.'
@@ -905,7 +908,7 @@ export const BUILDS_DATA = {
             name: 'ASRock B650M-HDV/M.2',
             spec: 'AM5 B650, PCIe 5.0 M.2 slot',
             condition: 'New (Amazon)',
-            price: 109,
+            price: 150,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BY6YRT41',
             notes: 'Award-winning budget AM5 motherboard with strong VRMs.'
@@ -915,19 +918,19 @@ export const BUILDS_DATA = {
             name: 'Crucial Pro 32GB (2x16GB) DDR5-5600',
             spec: '32GB DDR5 dual channel',
             condition: 'New (Amazon)',
-            price: 79,
+            price: 563,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0C2B7W1W4',
             notes: 'Fast DDR5 system memory.'
           },
           {
             category: 'Power Supply (PSU)',
-            name: 'Corsair CX650M 650W 80+ Bronze',
-            spec: '650W semi-modular',
+            name: 'MSI MAG A650BN 650W 80+ Bronze',
+            spec: '650W 80+ Bronze, compact ATX',
             condition: 'New (Amazon)',
-            price: 69,
+            price: 55,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B01B72W1VA',
+            url: 'https://www.amazon.com/dp/B0991TZ399',
             notes: 'Massive safety margin for 240W total system load.'
           },
           {
@@ -935,19 +938,19 @@ export const BUILDS_DATA = {
             name: 'Crucial P3 Plus 1TB NVMe M.2 SSD',
             spec: 'PCIe 4.0 up to 5000 MB/s',
             condition: 'New (Amazon)',
-            price: 65,
+            price: 270,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0B25NXWC7',
             notes: 'Fast boot and model storage.'
           },
           {
             category: 'Case',
-            name: 'Montech AIR 100 ARGB Micro-ATX',
-            spec: 'Mesh front with 4 fans included',
+            name: 'Cooler Master Elite 301 Lite Micro-ATX',
+            spec: 'High-airflow micro-ATX case, 365mm GPU clearance',
             condition: 'New (Amazon)',
-            price: 59,
+            price: 50,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B093S1H4G2',
+            url: 'https://www.amazon.com/dp/B0D7N5WPF3',
             notes: 'Compact desk footprint.'
           },
           {
@@ -980,7 +983,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 4090 24GB',
             spec: '24GB GDDR6X, 1008 GB/s bandwidth, Ada Lovelace',
             condition: 'New / Like-New',
-            price: 1749,
+            price: 1750,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/s?k=RTX+4090+24GB',
             notes: 'Blistering 90+ tokens/sec stream rate on Mistral NeMo.'
@@ -990,7 +993,7 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 7 7800X3D (8C / 16T)',
             spec: 'Zen 4 3D V-Cache',
             condition: 'New (Amazon)',
-            price: 449,
+            price: 339,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BTZB7F88',
             notes: 'Top tier single-core performance.'
@@ -1000,7 +1003,7 @@ export const BUILDS_DATA = {
             name: 'MSI MAG B650 Tomahawk WiFi',
             spec: 'ATX B650 with heavy heatsinks',
             condition: 'New (Amazon)',
-            price: 199,
+            price: 150,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BHCCNSRH',
             notes: 'Sturdy PCIe x16 slot with steel armor to support heavy 4090.'
@@ -1010,7 +1013,7 @@ export const BUILDS_DATA = {
             name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
             spec: '64GB DDR5 CL30',
             condition: 'New (Amazon)',
-            price: 189,
+            price: 1285,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
             notes: 'High speed low latency memory.'
@@ -1020,7 +1023,7 @@ export const BUILDS_DATA = {
             name: 'Corsair RM1000x 1000W 80+ Gold (ATX 3.0)',
             spec: '1000W with native 12V-2x6 cable',
             condition: 'New (Amazon / B&H)',
-            price: 169,
+            price: 160,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/dp/B0DJ1M9C62',
             notes: 'Direct 16-pin 12VHPWR cable prevents adapter melting issues.'
@@ -1030,19 +1033,19 @@ export const BUILDS_DATA = {
             name: 'Samsung 990 Pro 2TB NVMe SSD',
             spec: '7450 MB/s read speed',
             condition: 'New (Amazon)',
-            price: 169,
+            price: 385,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BHJJ9Y77',
             notes: 'Top tier NVMe.'
           },
           {
             category: 'Case',
-            name: 'Lian Li LANCOOL 216',
-            spec: 'Dual 160mm front fans with GPU anti-sag bracket included',
+            name: 'Lian Li LANCOOL 216 RGB',
+            spec: 'High-airflow ATX mid-tower with 2x 160mm ARGB fans & anti-sag clearance',
             condition: 'New (Amazon)',
-            price: 99,
+            price: 103,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B0BRP58KHT',
+            url: 'https://www.amazon.com/dp/B0BN3SY5XW',
             notes: 'Anti-sag bracket supports 2.2kg RTX 4090.'
           },
           {
@@ -1098,9 +1101,9 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 5 3600 / 5500 (6C / 12T)',
             spec: '6-core Zen 2/3, 65W TDP',
             condition: 'Used / New (Amazon)',
-            price: 79,
+            price: 93,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/s?k=Ryzen+5+5500',
+            url: 'https://www.amazon.com/dp/B09VCJ171S',
             notes: 'Plenty of power for lightweight agent tasks.'
           },
           {
@@ -1108,9 +1111,9 @@ export const BUILDS_DATA = {
             name: 'Gigabyte A520M S2H / B450M',
             spec: 'Micro-ATX AM4 with PCIe x16 slot',
             condition: 'New (Amazon)',
-            price: 65,
+            price: 78,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/s?k=A520M+motherboard',
+            url: 'https://www.amazon.com/dp/B08F7HPJ4F',
             notes: 'Basic, rock-solid budget board.'
           },
           {
@@ -1118,7 +1121,7 @@ export const BUILDS_DATA = {
             name: 'Silicon Power 16GB (2x8GB) DDR4-3200',
             spec: '16GB DDR4 dual channel',
             condition: 'New (Amazon)',
-            price: 29,
+            price: 135,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B08QV1V17R',
             notes: 'Sufficient for 8B models.'
@@ -1130,7 +1133,7 @@ export const BUILDS_DATA = {
             condition: 'New (Amazon)',
             price: 52,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/s?k=500W+80+power+supply',
+            url: 'https://www.amazon.com/dp/B07NWZQX1J',
             notes: 'More than enough for 280W system draw.'
           },
           {
@@ -1138,7 +1141,7 @@ export const BUILDS_DATA = {
             name: 'Kingston NV2 1TB NVMe M.2 SSD',
             spec: 'Up to 3500 MB/s read speed',
             condition: 'New (Amazon)',
-            price: 56,
+            price: 160,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BBWH1R8H',
             notes: 'Holds OS and several 8B models.'
@@ -1148,9 +1151,9 @@ export const BUILDS_DATA = {
             name: 'Zalman T6 or Cooler Master Q300L',
             spec: 'Compact micro-ATX case',
             condition: 'New (Amazon)',
-            price: 39,
+            price: 50,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/s?k=Cooler+Master+Q300L',
+            url: 'https://www.amazon.com/dp/B07R2JBTDR',
             notes: 'Compact budget chassis.'
           },
           {
@@ -1193,7 +1196,7 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 5 5600X (6C / 12T)',
             spec: '65W TDP, 3.7GHz base / 4.6GHz boost',
             condition: 'New (Amazon)',
-            price: 135,
+            price: 127,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B08166SLDF',
             notes: 'Solid gaming & AI CPU.'
@@ -1203,7 +1206,7 @@ export const BUILDS_DATA = {
             name: 'MSI B550M PRO-VDH WiFi',
             spec: 'Micro-ATX with WiFi & reinforced PCIe 4.0',
             condition: 'New (Amazon)',
-            price: 99,
+            price: 90,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B089D1YG11',
             notes: 'Durable motherboard.'
@@ -1213,19 +1216,19 @@ export const BUILDS_DATA = {
             name: 'Corsair Vengeance LPX 32GB (2x16GB) DDR4-3200',
             spec: '32GB DDR4 dual channel',
             condition: 'New (Amazon)',
-            price: 54,
+            price: 250,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B07RW6Z692',
             notes: '32GB system memory.'
           },
           {
             category: 'Power Supply (PSU)',
-            name: 'Thermaltake Toughpower GX2 700W 80+ Gold',
-            spec: '700W 80+ Gold certified',
+            name: 'Thermaltake Toughpower GT 750W 80+ Gold (ATX 3.1)',
+            spec: '750W 80+ Gold ATX 3.1 with native PCIe 5.1 connector',
             condition: 'New (Amazon)',
-            price: 69,
+            price: 70,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/s?k=700W+80+gold+power+supply',
+            url: 'https://www.amazon.com/dp/B0DJ6BM9X8',
             notes: 'Powers 320W RTX 3080 with ease.'
           },
           {
@@ -1233,29 +1236,29 @@ export const BUILDS_DATA = {
             name: 'Crucial P3 Plus 1TB NVMe M.2 SSD',
             spec: 'Up to 5000 MB/s',
             condition: 'New (Amazon)',
-            price: 65,
+            price: 270,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0B25NXWC7',
             notes: 'Fast storage.'
           },
           {
             category: 'Case',
-            name: 'Montech AIR 100 Lite',
-            spec: 'Mesh micro-ATX chassis',
+            name: 'Cooler Master Elite 301 Lite Micro-ATX',
+            spec: 'High-airflow micro-ATX case, 365mm GPU clearance',
             condition: 'New (Amazon)',
-            price: 49,
+            price: 50,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/s?k=Montech+AIR+100',
+            url: 'https://www.amazon.com/dp/B0D7N5WPF3',
             notes: 'Front mesh airflow.'
           },
           {
             category: 'Cooling',
-            name: 'Thermalright Assassin X 120 SE',
-            spec: 'Tower air cooler',
+            name: 'Thermalright Assassin X 120 Refined SE',
+            spec: '4-heatpipe single-tower CPU air cooler',
             condition: 'New (Amazon)',
             price: 18,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B09S38FD1J',
+            url: 'https://www.amazon.com/dp/B09LHBFPJ6',
             notes: 'Keeps CPU quiet.'
           }
         ]
@@ -1278,7 +1281,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 4060 Ti 16GB',
             spec: '16GB GDDR6, 165W TDP, Ada Lovelace architecture',
             condition: 'New (Amazon / B&H)',
-            price: 449,
+            price: 499,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/s?k=RTX+4060+Ti+16GB',
             notes: '16GB VRAM allows running Llama 8B unquantized FP16 with 64K context.'
@@ -1288,7 +1291,7 @@ export const BUILDS_DATA = {
             name: 'AMD Ryzen 5 7600 (6C / 12T, AM5)',
             spec: 'Zen 4, 65W TDP, PCIe 5.0',
             condition: 'New (Amazon)',
-            price: 189,
+            price: 246,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BMQJWBDM',
             notes: 'AM5 platform supported through 2027+.'
@@ -1298,7 +1301,7 @@ export const BUILDS_DATA = {
             name: 'MSI PRO B650M-A WiFi',
             spec: 'Micro-ATX AM5 with WiFi 6E & 2.5G LAN',
             condition: 'New (Amazon)',
-            price: 139,
+            price: 167,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BHBZRW66',
             notes: 'High quality power delivery.'
@@ -1308,19 +1311,19 @@ export const BUILDS_DATA = {
             name: 'Corsair Vengeance 32GB (2x16GB) DDR5-6000',
             spec: '32GB DDR5-6000 kit',
             condition: 'New (Amazon)',
-            price: 99,
+            price: 811,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0C3RYHZJQ',
             notes: 'Fast DDR5 memory.'
           },
           {
             category: 'Power Supply (PSU)',
-            name: 'Corsair RM650 650W 80+ Gold',
-            spec: '650W fully modular',
+            name: 'MSI MAG A650GLS 650W 80+ Gold (ATX 3.1)',
+            spec: '650W 80+ Gold fully modular ATX 3.1 / PCIe 5.1',
             condition: 'New (Amazon)',
-            price: 89,
+            price: 80,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B07RFZPN8G',
+            url: 'https://www.amazon.com/dp/B0FF7RW48D',
             notes: 'Silent zero-RPM fan mode under low loads.'
           },
           {
@@ -1328,7 +1331,7 @@ export const BUILDS_DATA = {
             name: 'Crucial T500 1TB NVMe M.2 SSD',
             spec: 'PCIe 4.0 up to 7300 MB/s',
             condition: 'New (Amazon)',
-            price: 89,
+            price: 299,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CK39YR9V',
             notes: 'Lightning fast model loading.'
@@ -1338,7 +1341,7 @@ export const BUILDS_DATA = {
             name: 'Lian Li LANCOOL 205M Mesh',
             spec: 'Compact micro-ATX chassis with mesh front',
             condition: 'New (Amazon)',
-            price: 69,
+            price: 95,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0B5TG9BP1',
             notes: 'Premium build quality and clean cable management.'
@@ -1348,7 +1351,7 @@ export const BUILDS_DATA = {
             name: 'Thermalright Assassin King 120 SE',
             spec: 'Single tower 5-heatpipe cooler',
             condition: 'New (Amazon)',
-            price: 21,
+            price: 18,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B09YY5LQV9',
             notes: 'Near silent operation.'
@@ -1411,19 +1414,19 @@ export const TIER_RTX_PRO_6000 = {
       name: 'AMD Ryzen 7 7700X (8C / 16T, AM5)',
       spec: '105W TDP, 4.5GHz base / 5.4GHz boost, PCIe 5.0 lanes',
       condition: 'New (Amazon)',
-      price: 289,
+      price: 235,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0BBHHT8LY',
       notes: 'Fast prompt ingestion and tensor preparation.'
     },
     {
       category: 'Motherboard',
-      name: 'ASUS ProArt X670E-Creator WiFi',
+      name: 'ASUS ProArt X870E-CREATOR WiFi',
       spec: 'PCIe 5.0 x16 slot with robust VRM and workstation connectivity',
-      condition: 'New (Amazon / B&H)',
-      price: 439,
-      merchant: 'B&H / Amazon',
-      url: 'https://www.amazon.com/dp/B0BDTM7VP5',
+      condition: 'New (Amazon)',
+      price: 550,
+      merchant: 'Amazon',
+      url: 'https://www.amazon.com/dp/B0DF123GCV',
       notes: 'Workstation motherboard with 10G LAN and heavy-duty PCIe slots for high-power GPUs.'
     },
     {
@@ -1431,19 +1434,19 @@ export const TIER_RTX_PRO_6000 = {
       name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
       spec: 'DDR5-6000 low latency',
       condition: 'New (Amazon)',
-      price: 189,
+      price: 1285,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
       notes: 'Fast 64GB DDR5 memory allows loading large models and managing system buffers.'
     },
     {
       category: 'Power Supply (PSU)',
-      name: 'Corsair RM1200x Shift 1200W 80+ Gold (ATX 3.0)',
-      spec: '1200W ATX 3.0 / PCIe 5.0 compliant, side modular ports',
-      condition: 'New (Amazon / B&H)',
-      price: 219,
-      merchant: 'Amazon / B&H',
-      url: 'https://www.amazon.com/dp/B0BP88MYM4',
+      name: 'Corsair RM1200e (2025) 1200W 80+ Gold (ATX 3.1)',
+      spec: '1200W ATX 3.1 / PCIe 5.1 compliant, fully modular with 12V-2x6 cable',
+      condition: 'New (Amazon)',
+      price: 228,
+      merchant: 'Amazon',
+      url: 'https://www.amazon.com/dp/B0F1N7B8PC',
       notes: '1200W ATX 3.0 power supply sized for the 600W card plus system transients.'
     },
     {
@@ -1451,7 +1454,7 @@ export const TIER_RTX_PRO_6000 = {
       name: 'Samsung 990 Pro 2TB NVMe PCIe 4.0',
       spec: 'Up to 7450 MB/s read speed',
       condition: 'New (Amazon)',
-      price: 169,
+      price: 385,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0BHJJ9Y77',
       notes: 'Rapid checkpoint swapping and weights load time.'
@@ -1461,7 +1464,7 @@ export const TIER_RTX_PRO_6000 = {
       name: 'Lian Li O11 Dynamic EVO XL',
       spec: 'Massive dual-chamber airflow chassis with multi-GPU clearance',
       condition: 'New (Amazon)',
-      price: 229,
+      price: 245,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0CHM7L2V7',
       notes: 'Spacious high-airflow chassis accommodates thick 600W workstation cards with direct fan cooling.'
@@ -1471,7 +1474,7 @@ export const TIER_RTX_PRO_6000 = {
       name: 'Arctic Liquid Freezer III 360 AIO + 3x P12 PWM Max Fans',
       spec: '360mm AIO water cooler + high static pressure fans',
       condition: 'New (Amazon)',
-      price: 119,
+      price: 85,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/s?k=Arctic+Liquid+Freezer+III+360',
       notes: 'Keeps CPU whisper silent while leaving full airflow channel open for the GPU.'
@@ -1691,7 +1694,7 @@ export const TIER_RTX_5090 = {
       name: 'AMD Ryzen 7 7800X3D (8C / 16T)',
       spec: 'Zen 4 3D V-Cache, 120W TDP',
       condition: 'New (Amazon)',
-      price: 449,
+      price: 339,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0BTZB7F88',
       notes: 'Top tier single-core performance.'
@@ -1701,7 +1704,7 @@ export const TIER_RTX_5090 = {
       name: 'MSI MAG B650 Tomahawk WiFi',
       spec: 'ATX B650 with heavy heatsinks and steel-reinforced PCIe slot',
       condition: 'New (Amazon)',
-      price: 199,
+      price: 150,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0BHCCNSRH',
       notes: 'Heavy-duty steel-armored PCIe slot supports thick, heavy modern flagship GPUs.'
@@ -1711,7 +1714,7 @@ export const TIER_RTX_5090 = {
       name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
       spec: '64GB DDR5 CL30',
       condition: 'New (Amazon)',
-      price: 189,
+      price: 1285,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
       notes: 'High speed low latency memory.'
@@ -1721,7 +1724,7 @@ export const TIER_RTX_5090 = {
       name: 'Corsair RM1000x 1000W 80+ Gold (ATX 3.0)',
       spec: '1000W with native 12V-2x6 cable, ATX 3.0',
       condition: 'New (Amazon / B&H)',
-      price: 169,
+      price: 160,
       merchant: 'Amazon / B&H',
       url: 'https://www.amazon.com/dp/B0DJ1M9C62',
       notes: '1000W ATX 3.0 PSU with native 12V-2x6 power cable sized for 575W card transients.'
@@ -1731,19 +1734,19 @@ export const TIER_RTX_5090 = {
       name: 'Samsung 990 Pro 2TB NVMe SSD',
       spec: '7450 MB/s read speed',
       condition: 'New (Amazon)',
-      price: 169,
+      price: 385,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0BHJJ9Y77',
       notes: 'Top tier NVMe.'
     },
     {
       category: 'Case',
-      name: 'Lian Li LANCOOL 216',
-      spec: 'High-airflow chassis with anti-sag bracket',
+      name: 'Lian Li LANCOOL 216 RGB',
+      spec: 'High-airflow ATX mid-tower with 2x 160mm ARGB fans & anti-sag clearance',
       condition: 'New (Amazon)',
-      price: 99,
+      price: 103,
       merchant: 'Amazon',
-      url: 'https://www.amazon.com/dp/B0BRP58KHT',
+      url: 'https://www.amazon.com/dp/B0BN3SY5XW',
       notes: 'Anti-sag bracket supports heavy flagship card.'
     },
     {
@@ -1787,39 +1790,39 @@ export const TIER_RAM_OFFLOAD = {
       name: 'AMD Ryzen 9 9950X (16C / 32T, AM5)',
       spec: '170W TDP, 4.3GHz base / 5.7GHz boost, 16 Zen 5 cores with AVX-512',
       condition: 'New (B&H / Amazon)',
-      price: 539,
+      price: 500,
       merchant: 'B&H / Amazon',
       url: 'https://www.bhphotovideo.com/c/product/1834127-REG/amd_100_100001277wof_ryzen_9_9950x.html',
       notes: '16 Zen 5 cores and dual-CCD memory bandwidth drive CPU-side MoE expert evaluation during llama.cpp system-RAM offload.'
     },
     {
       category: 'Motherboard',
-      name: 'ASUS ProArt X670E-Creator WiFi',
+      name: 'ASUS ProArt X870E-CREATOR WiFi',
       spec: '4x DDR5 DIMM slots supporting up to 192GB (4x48GB), PCIe 5.0 x16',
-      condition: 'New (Amazon / B&H)',
-      price: 439,
-      merchant: 'B&H / Amazon',
-      url: 'https://www.amazon.com/dp/B0BDTM7VP5',
+      condition: 'New (Amazon)',
+      price: 550,
+      merchant: 'Amazon',
+      url: 'https://www.amazon.com/dp/B0DF123GCV',
       notes: 'Workstation motherboard with 4 DDR5 DIMM slots supporting 192GB (4x48GB) non-binary memory configurations.'
     },
     {
       category: 'RAM',
-      name: 'Corsair Vengeance 192GB (4x48GB) DDR5-5200 CL38 (CMK192GX5M4B5200C38)',
-      spec: '192GB (4x48GB) DDR5-5200 UDIMM matched 4-DIMM kit',
-      condition: 'New (B&H / Amazon)',
-      price: 2850,
+      name: 'NEMIX RAM 192GB (4x48GB) DDR5-5200 CL44',
+      spec: '192GB (4x48GB) DDR5-5200 Non-ECC UDIMM matched 4-DIMM kit',
+      condition: 'New (Amazon)',
+      price: 4997,
       merchant: 'Amazon',
-      url: 'https://www.amazon.com/dp/B0BY6ZF5KF',
+      url: 'https://www.amazon.com/dp/B0GVPY34J5',
       notes: '192GB system RAM pool holds colossal MoE weights in memory (such as IQ1_S at ~184GB-186GB on 671B models, or Q2_K/Q3_K on 400B models) with room for OS and KV cache. DDR5 prices are highly volatile in late 2026 and this reflects the kit\'s current street price.'
     },
     {
       category: 'Power Supply (PSU)',
-      name: 'Corsair RM1200x Shift 1200W 80+ Gold (ATX 3.0)',
-      spec: '1200W ATX 3.0 / PCIe 5.0 compliant, side modular ports',
-      condition: 'New (Amazon / B&H)',
-      price: 219,
-      merchant: 'Amazon / B&H',
-      url: 'https://www.amazon.com/dp/B0BP88MYM4',
+      name: 'Corsair RM1200e (2025) 1200W 80+ Gold (ATX 3.1)',
+      spec: '1200W ATX 3.1 / PCIe 5.1 compliant, fully modular with 12V-2x6 cable',
+      condition: 'New (Amazon)',
+      price: 228,
+      merchant: 'Amazon',
+      url: 'https://www.amazon.com/dp/B0F1N7B8PC',
       notes: 'Ample headroom for 170W CPU + 350W RTX 3090 and future multi-GPU expansion.'
     },
     {
@@ -1827,7 +1830,7 @@ export const TIER_RAM_OFFLOAD = {
       name: 'Samsung 990 Pro 2TB NVMe PCIe 4.0',
       spec: 'Up to 7450 MB/s read speed',
       condition: 'New (Amazon)',
-      price: 169,
+      price: 385,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0BHJJ9Y77',
       notes: 'Fast sequential read speeds for loading 140GB+ GGUF shards into system RAM.'
@@ -1837,7 +1840,7 @@ export const TIER_RAM_OFFLOAD = {
       name: 'Lian Li O11 Dynamic EVO XL',
       spec: 'Massive dual-chamber airflow chassis with multi-GPU clearance',
       condition: 'New (Amazon)',
-      price: 229,
+      price: 245,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0CHM7L2V7',
       notes: 'Spacious high-airflow workstation chassis.'
@@ -1847,7 +1850,7 @@ export const TIER_RAM_OFFLOAD = {
       name: 'Arctic Liquid Freezer III 360 AIO + 3x P12 PWM Max Fans',
       spec: '360mm AIO water cooler + high static pressure fans',
       condition: 'New (Amazon)',
-      price: 119,
+      price: 85,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/s?k=Arctic+Liquid+Freezer+III+360',
       notes: '360mm liquid cooler keeps the 16-core Ryzen 9 under sustained all-core CPU inference loads.'
@@ -1892,9 +1895,9 @@ for (const model of MODELS_DATA) {
     if (recQuant.vram > 48 && recQuant.vram <= 95) {
       // Strix Halo tier (96GB unified, 75% of 128GB) - cheapest fitting rig for all four
       tiers.push(JSON.parse(JSON.stringify(TIER_STRIX_HALO)));
-      // Mac Studio M3 Ultra tier (72GB usable) alongside M2 template when it fits
+      // Mac Studio M3 Ultra tier (72GB usable) when it fits and the sheet does not already have one
       const perK = model.contextCostPer8k / 8;
-      if (recQuant.vram + perK * 8 <= 71) {
+      if (recQuant.vram + perK * 8 <= 71 && !tiers.some(t => t.parts?.[0]?.name === 'Apple Mac Studio M3 Ultra (96GB)')) {
         tiers.push(JSON.parse(JSON.stringify(TIER_MAC_M3_ULTRA)));
       }
       // RTX PRO 6000 workstation tier (96GB discrete)
