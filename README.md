@@ -88,11 +88,11 @@ npm run prices:apply
 - Price-dependent copy (GPU summaries via `{price}`/`{dualPrice}`, model descriptions via `{price:<gpu-id>}`, hardware guide, home FAQ) is generated at build time by `src/utils/siteFacts.js`, so the rebuild updates it too. The visible home FAQ and its FAQPage JSON-LD come from the same `homeFaq()` entries.
 - Runs `npm run build` to guarantee zero production syntax or bundler errors.
 
-### Standing Check: Non-GPU Parts Pass
-Every price run also includes a parts pass across every unique non-GPU part in [`src/data/builds.js`](file:///c:/Users/Cliff/Documents/AiRigBuilder/src/data/builds.js) (including `TIER_*` templates):
-- Measure the current price and stock status at the linked merchant for the exact named product (or flag `SCARCE` when only third-party New offers remain, and flag `UNAVAILABLE` with a candidate equivalent when discontinued or Used-only).
-- Report any part whose price moved more than **15%** or whose availability changed (`IN_STOCK`, `SCARCE`, `UNAVAILABLE`) since the previous run in [`data/part_price_log.json`](file:///c:/Users/Cliff/Documents/AiRigBuilder/data/part_price_log.json).
-- On approval, apply updated prices to every occurrence of each part, update `PART_PRICES_AS_OF` and `PART_PRICES_AS_OF_DATE` in `src/data/builds.js`, append a new snapshot to `data/part_price_log.json`, and rebuild/verify the test suite.
+### Standing Check & Daily Parts Pull
+- **Source registry (`data/part_sources.json`):** Maps every unique non-`Included` part in `src/data/builds.js` (currently 82 live parts covering the 88 Phase 1/2 entries) to its merchant, ASIN/SKU, price basis (`buybox_new_incl_shipping`, `lowest_credible_new` for `SCARCE`, `bundle_component_sum`, `apple_store_configurator`, `gpu_pipeline_divergence_only`, or `manual_no_data` for B&H/eBay), and `expectedTokens` variant guard.
+- **Collector (`scripts/parts_daily.mjs` & `scripts/parts_sources.mjs`):** Uses the **Amazon Creators API** (primary, via `AMAZON_CREATORS_CREDENTIAL_ID` / `AMAZON_CREATORS_CREDENTIAL_SECRET` / `AMAZON_PARTNER_TAG`) or **Keepa API** (fallback, via `KEEPA_API_KEY`), plus headless Apple Store reads and GPU-pipeline divergence checks against `gpus.js`. Mismatched titles are flagged `VARIANT_SUSPECT` and never applied.
+- **Daily cron (`.github/workflows/daily-parts-prices.yml`):** Runs daily at `11:00 UTC` (skips cleanly if no Amazon key is configured), appends a report-only snapshot to `data/part_price_log.json`, and opens a `parts/<date>-run<N>` PR with `PENDING_PARTS_REVIEW.md` while auto-closing superseded `parts/` PRs. Report-only for the initial 14-day soak (never touches `src/data/builds.js`); the build-sheet stamp stays `Part prices checked Month YYYY` until daily PRs begin merging.
+- Every weekly or manual reprice run reports any part moved more than **15%** or changed in availability (`IN_STOCK`, `SCARCE`, `UNAVAILABLE`, `VARIANT_SUSPECT`), and an approved apply updates `PART_PRICES_AS_OF` / `PART_PRICES_AS_OF_DATE` in `src/data/builds.js` plus `data/part_price_log.json`.
 
 ### Step 4: Commit & Deploy
 ```bash

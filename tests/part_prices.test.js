@@ -29,13 +29,22 @@ describe('Part prices stamp, audit log, and GPU sync parity', () => {
     const log = JSON.parse(fs.readFileSync(logPath, 'utf8'));
     assert.ok(Array.isArray(log) && log.length >= 1, 'part_price_log.json is a non-empty array');
 
-    const latest = log[log.length - 1];
-    assert.equal(latest.asOf, PART_PRICES_AS_OF);
-    assert.equal(latest.measuredDate, PART_PRICES_AS_OF_DATE);
-    assert.equal(latest.updates.length, 88, 'Latest log entry covers all 88 unique priced parts');
+    const latestApplied = [...log].reverse().find(e => !e.reportOnly);
+    assert.ok(latestApplied, 'part_price_log.json contains an applied baseline entry');
+    assert.equal(latestApplied.asOf, PART_PRICES_AS_OF);
+    assert.equal(latestApplied.measuredDate, PART_PRICES_AS_OF_DATE);
+    assert.equal(latestApplied.updates.length, 88, 'Latest applied log entry covers all 88 Phase 2 priced parts');
 
-    for (const u of latest.updates) {
+    for (const u of latestApplied.updates) {
       assert.ok(Number.isInteger(u.newPrice) && u.newPrice > 0, `${u.newName} has positive integer newPrice`);
+    }
+
+    const latest = log[log.length - 1];
+    if (latest.reportOnly) {
+      assert.ok(latest.updates.length >= 82, 'Daily report-only snapshot covers every live registry part');
+      for (const u of latest.updates) {
+        assert.ok(u.name && u.availability, 'Report-only entry records name and availability');
+      }
     }
   });
 

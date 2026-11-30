@@ -13,6 +13,8 @@
     "prices:experiment": "node scripts/price_experiment.js",
     "prices:login": "py scripts/ebay_login_helper.py",
     "prices:apply": "node --env-file-if-exists=.env scripts/apply_prices.js",
+    "parts:daily": "node --env-file-if-exists=.env scripts/parts_daily.mjs --write-log",
+    "parts:daily:dry": "node scripts/parts_daily.mjs --dry-run --baseline-dry-run",
     "alerts:check": "node --env-file-if-exists=.env scripts/check_alerts.js"
   },
   "devDependencies": {

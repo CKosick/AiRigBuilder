@@ -1,0 +1,98 @@
+# Daily non-GPU parts price pull (report-only for first 14 days).
+# Fetches prices from registered sources (Amazon Creators API primary, Keepa API fallback,
+# plus Apple Store headless check), checks GPU parts only for divergence against gpus.js,
+# and opens a dated PR with PENDING_PARTS_REVIEW.md. Never modifies src/data/builds.js.
+#
+# Needs AMAZON_CREATORS_CREDENTIAL_ID + AMAZON_CREATORS_CREDENTIAL_SECRET (optional AMAZON_PARTNER_TAG),
+# or KEEPA_API_KEY as fallback. Without either Amazon key it skips cleanly with exit 0.
+name: Daily parts price report
+
+on:
+  schedule:
+    - cron: '0 11 * * *' # Daily at 11:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-parts-prices
+  cancel-in-progress: false
+
+jobs:
+  parts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check for Amazon source keys
+        id: keys
+        env:
+          AMAZON_CREATORS_CREDENTIAL_ID: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_ID }}
+          AMAZON_CREATORS_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_SECRET }}
+          KEEPA_API_KEY: ${{ secrets.KEEPA_API_KEY }}
+        run: |
+          if { [ -n "$AMAZON_CREATORS_CREDENTIAL_ID" ] && [ -n "$AMAZON_CREATORS_CREDENTIAL_SECRET" ]; } || [ -n "$KEEPA_API_KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Amazon Creators API / Keepa keys not set, skipping daily parts pull"
+            echo "::notice title=Daily parts pull skipped::Amazon Creators API / Keepa keys not set"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.keys.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.keys.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        if: steps.keys.outputs.ready == 'true'
+
+      - name: Install Playwright Chromium for Apple Store check
+        if: steps.keys.outputs.ready == 'true'
+        run: npx playwright install chromium
+
+      - name: Run daily parts collector (report-only)
+        if: steps.keys.outputs.ready == 'true'
+        env:
+          AMAZON_CREATORS_CREDENTIAL_ID: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_ID }}
+          AMAZON_CREATORS_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_SECRET }}
+          AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG }}
+          KEEPA_API_KEY: ${{ secrets.KEEPA_API_KEY }}
+        run: node scripts/parts_daily.mjs --write-log
+
+      - name: Run tests
+        if: steps.keys.outputs.ready == 'true'
+        run: npm test
+
+      - name: Open daily parts report pull request
+        if: steps.keys.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          day="$(date -u +%Y-%m-%d)"
+          branch="parts/${day}-run${{ github.run_number }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          # Report-only: stage only review artifacts and audit log, never src/data/builds.js
+          git add PENDING_PARTS_REVIEW.md data/pending_parts_review.json data/part_price_log.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed today; no pull request."
+            exit 0
+          fi
+          git commit -m "chore(parts): daily report-only parts check ${day}"
+          git push -u origin "$branch"
+
+          gh pr create --base main --head "$branch" --title "Daily parts price report: ${day}" --body-file PENDING_PARTS_REVIEW.md
+
+          new_pr="$(gh pr view "$branch" --json number --jq .number)"
+          gh pr list --state open --json number,headRefName --jq '.[] | select(.headRefName | startswith("parts/")) | select(.headRefName != "'"$branch"'") | .number' |
+            while read -r old; do
+              gh pr close "$old" --delete-branch --comment "Superseded by #${new_pr}, the latest daily parts report."
+            done
