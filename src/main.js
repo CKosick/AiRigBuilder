@@ -15,6 +15,7 @@ import { createBuildsIndex } from './components/buildsIndex.js';
 import { createRigPlayground } from './components/rigPlayground.js';
 import { createGpuComparison } from './components/gpuComparison.js';
 import { createBestGpu } from './components/bestGpu.js';
+import { createVramGuide } from './components/vramGuide.js';
 import { createCommandPalette } from './components/commandPalette.js';
 import { renderHomeFaqHtml } from './components/homeFaq.js';
 import { renderHomeHeroHtml } from './components/homeHero.js';
@@ -49,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const homeHeroRoot = document.getElementById('home-hero-root');
   const compareRoot = document.getElementById('compare-root');
   const bestGpuRoot = document.getElementById('best-gpu-root');
+  const vramRoot = document.getElementById('vram-root');
 
   // Initialize Subcomponents
   let breakEvenController = null;
@@ -108,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const gpuDetailController = createGpuDetail(gpuDetailRoot);
   const compareController = createGpuComparison(compareRoot);
   const bestGpuController = createBestGpu(bestGpuRoot);
+  const vramGuideController = createVramGuide(vramRoot);
   const cmdkDialog = document.getElementById('cmdk-dialog');
   createCommandPalette(cmdkDialog);
 
@@ -160,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const isGpu = next.view === 'gpu';
     const isCompare = next.view === 'compare';
     const isBestGpu = next.view === 'best-gpu';
+    const isVram = next.view === 'vram';
     trackerRoot.hidden = isGpu || isCompare;
     gpuDetailRoot.hidden = !isGpu;
     compareRoot.hidden = !isCompare;
@@ -168,12 +172,14 @@ document.addEventListener('DOMContentLoaded', () => {
     buildsIndexRoot.hidden = !next.index;
     bestGpuRoot.hidden = !isBestGpu;
     if (isBestGpu) bestGpuController.show(next.modelId);
+    vramRoot.hidden = !isVram;
+    if (isVram) vramGuideController.show(next.vramGb);
     // The FAQ belongs to the home page only; pages entered elsewhere fill it on first visit home
     if (next.home && !homeFaqRoot.firstElementChild) homeFaqRoot.innerHTML = renderHomeFaqHtml();
     homeFaqRoot.hidden = !next.home;
     if (next.home && !homeHeroRoot.firstElementChild) homeHeroRoot.innerHTML = renderHomeHeroHtml();
     homeHeroRoot.hidden = !next.home;
-    modelPickerRoot.hidden = Boolean(next.index) || isBestGpu;
+    modelPickerRoot.hidden = Boolean(next.index) || isBestGpu || isVram;
     // The home page always shows the default model's build sheet
     if (next.view === 'builds' && !next.index) modelPickerController.selectModel(next.modelId || DEFAULT_MODEL_ID, { home: Boolean(next.home) });
 

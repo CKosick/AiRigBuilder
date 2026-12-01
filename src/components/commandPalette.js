@@ -3,6 +3,7 @@
 import { MODELS_DATA } from '../data/models.js';
 import { GPUS_DATA } from '../data/gpus.js';
 import { COMPARISON_PAIRS, BEST_GPU_MODELS, comparePath, bestGpuPath } from '../data/comparisons.js';
+import { VRAM_BUDGETS, getVramBudgetSpec, vramPath } from '../data/vramBudgets.js';
 import { SECTIONS, buildPath, gpuPath, shortGpuName } from '../routes.js';
 import { icon } from './icons.js';
 
@@ -68,7 +69,23 @@ export function buildSearchIndex() {
     });
   }
 
-  // 5. Sections
+  // 5. VRAM guide pages
+  for (const vramGb of VRAM_BUDGETS) {
+    const spec = getVramBudgetSpec(vramGb);
+    const gpu = spec ? GPUS_DATA.find(g => g.id === spec.gpuId) : null;
+    const refShort = gpu
+      ? (spec.cardCount > 1 ? `${spec.cardCount}x ${shortGpuName(gpu)}` : shortGpuName(gpu))
+      : `${vramGb}GB`;
+    entries.push({
+      id: `vram-${vramGb}gb`,
+      name: `What Can I Run on ${vramGb}GB VRAM?`,
+      fullName: `${vramGb}GB VRAM Models (${refShort})`,
+      path: vramPath(vramGb),
+      type: 'VRAM Guide'
+    });
+  }
+
+  // 6. Sections
   for (const section of SECTIONS) {
     entries.push({
       id: section.view,

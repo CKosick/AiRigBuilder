@@ -26,13 +26,16 @@ import {
   COMPARE_SPEC_VALUE_WIDTH,
   BEST_GPU_PRIMARY_INNER_WIDTH,
   BEST_GPU_SECONDARY_INNER_WIDTH,
-  BEST_GPU_FULL_INNER_WIDTH
+  BEST_GPU_FULL_INNER_WIDTH,
+  VRAM_CARD_INNER_WIDTH
 } from '../scripts/ogImageTemplates.js';
 import { GPUS_DATA } from '../src/data/gpus.js';
 import { MODELS_DATA } from '../src/data/models.js';
 import { BUILDS_DATA } from '../src/data/builds.js';
 import { COMPARISON_PAIRS, BEST_GPU_MODELS } from '../src/data/comparisons.js';
+import { VRAM_BUDGETS, vramPath } from '../src/data/vramBudgets.js';
 import { evaluateBestGpu } from '../src/components/bestGpu.js';
+import { evaluateVramBudget } from '../src/components/vramGuide.js';
 import { cheapestFittingTotal } from '../src/utils/tierFit.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -71,15 +74,16 @@ function extractRenderedVerdictLines(svg) {
 }
 
 describe('Dynamic Open Graph Images', () => {
-  it('identifies exactly 119 entity routes', () => {
+  it('identifies exactly 126 entity routes', () => {
     const routes = allRoutes();
     const entityRoutes = routes.filter(isEntityRoute);
-    assert.equal(entityRoutes.length, 119);
+    assert.equal(entityRoutes.length, 126);
     assert.equal(MODELS_DATA.length, 70);
     assert.equal(GPUS_DATA.length, 19);
     assert.equal(COMPARISON_PAIRS.length, 12);
     assert.equal(BEST_GPU_MODELS.length, 18);
-    assert.equal(70 + 19 + 12 + 18, 119);
+    assert.equal(VRAM_BUDGETS.length, 7);
+    assert.equal(70 + 19 + 12 + 18 + 7, 126);
   });
 
   describe('Pre-raster SVG figure assertions across page families', () => {
@@ -154,10 +158,22 @@ describe('Dynamic Open Graph Images', () => {
       assert.ok(llama70Svg.includes('BEST VALUE FULL FIT'));
       assert.ok(!llama70Svg.includes('UNIFIED-MEMORY PICK'));
     });
+
+    it('VRAM guide cards carry reference hardware, model fit count, and bandwidth-bound speed estimate', () => {
+      const vram24Svg = generateOgSvg({ view: 'vram', path: vramPath(24), vramGb: 24 });
+      assert.ok(vram24Svg.includes('What Can I Run on 24GB VRAM?'));
+      assert.ok(vram24Svg.includes('RTX 3090'));
+      assert.ok(vram24Svg.includes('936 GB/s'));
+      assert.ok(vram24Svg.includes('MODELS THAT FIT'));
+
+      const vram48Svg = generateOgSvg({ view: 'vram', path: vramPath(48), vramGb: 48 });
+      assert.ok(vram48Svg.includes('What Can I Run on 48GB VRAM?'));
+      assert.ok(vram48Svg.includes('2x RTX 3090'));
+    });
   });
 
   describe('Prerender meta wiring', () => {
-    it('sets dynamic OG and Twitter image meta tags on all 93 entity pages', () => {
+    it('sets dynamic OG and Twitter image meta tags on all 126 entity pages', () => {
       const routes = allRoutes().filter(isEntityRoute);
       for (const route of routes) {
         const html = renderPage(template, route);
@@ -353,6 +369,25 @@ describe('Dynamic Open Graph Images', () => {
           `${modelId} best-value pick "${bestName}" (${bestFit.width.toFixed(1)}px) fits secondary box (${BEST_GPU_SECONDARY_INNER_WIDTH}px)`
         );
       }
+
+      // VRAM budget guide pages (7 budgets)
+      for (const vramGb of VRAM_BUDGETS) {
+        const evalVram = evaluateVramBudget(vramGb);
+        const refFit = fitBoxText(evalVram.shortReferenceLabel, VRAM_CARD_INNER_WIDTH, {
+          maxFontSize: 28,
+          minSingleLineSize: 20,
+          maxTwoLineSize: 22,
+          minFontSize: 13
+        });
+        assert.ok(
+          refFit.width <= VRAM_CARD_INNER_WIDTH,
+          `${vramGb}GB ref label "${evalVram.shortReferenceLabel}" fits box`
+        );
+        if (evalVram.models[0]) {
+          const fastFit = fitSingleLineText(evalVram.models[0].speedStr, VRAM_CARD_INNER_WIDTH, 34, 16);
+          assert.ok(fastFit.width <= VRAM_CARD_INNER_WIDTH, `${vramGb}GB fastest speed fits box`);
+        }
+      }
     });
 
     it('handles longest model and GPU names without throwing and renders valid SVGs', () => {
@@ -373,10 +408,10 @@ describe('Dynamic Open Graph Images', () => {
     });
   });
 
-  describe('Rasterized PNG generation (all 119 images)', () => {
-    it('generates 119 cards with exact 1200x630 dimensions and under 200KB size', () => {
+  describe('Rasterized PNG generation (all 126 images)', () => {
+    it('generates 126 cards with exact 1200x630 dimensions and under 200KB size', () => {
       const allOg = renderAllOgImages();
-      assert.equal(allOg.length, 119);
+      assert.equal(allOg.length, 126);
 
       for (const img of allOg) {
         assert.ok(img.slug, 'Must have slug');

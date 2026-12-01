@@ -3,8 +3,9 @@
 import { GPUS_DATA } from './data/gpus.js';
 import { MODELS_DATA } from './data/models.js';
 import { BUILDS_DATA } from './data/builds.js';
-import { cheapestFittingTotal } from './utils/tierFit.js';
+import { cheapestFittingTotal, tierFit, MIN_CONTEXT_K } from './utils/tierFit.js';
 import { COMPARISON_PAIRS, BEST_GPU_MODELS, comparePath, bestGpuPath } from './data/comparisons.js';
+import { VRAM_BUDGETS, getVramBudgetSpec, vramPath } from './data/vramBudgets.js';
 
 export const SITE_URL = 'https://airigbuilder.com';
 export const SITE_NAME = 'AI Rig Builder';
@@ -25,11 +26,12 @@ export const SECTIONS = [
 export const buildPath = (modelId) => (modelId === DEFAULT_MODEL_ID ? '/' : `/builds/${modelId}`);
 export const gpuPath = (gpuId) => `/gpu/${gpuId}`;
 export { comparePath, bestGpuPath } from './data/comparisons.js';
+export { vramPath } from './data/vramBudgets.js';
 
 /** The tab a route belongs to ('gpu' pages sit under the tracker tab). */
 export const tabViewFor = (route) => {
   if (route.view === 'gpu' || route.view === 'compare') return 'tracker';
-  if (route.view === 'best-gpu') return 'builds';
+  if (route.view === 'best-gpu' || route.view === 'vram') return 'builds';
   return route.view;
 };
 
@@ -71,6 +73,15 @@ export function parseRoute(pathname) {
     return { view: 'best-gpu', path: p, modelId: m[1] };
   }
 
+  m = p.match(/^\/vram\/(\d+)gb$/i);
+  if (m) {
+    const vramGb = Number(m[1]);
+    if (VRAM_BUDGETS.includes(vramGb)) {
+      return { view: 'vram', path: vramPath(vramGb), vramGb };
+    }
+    return null;
+  }
+
   return null;
 }
 
@@ -88,7 +99,8 @@ export function allRoutes() {
     ...GPUS_DATA.map(g => parseRoute(gpuPath(g.id))),
     ...MODELS_DATA.filter(m => BUILDS_DATA[m.id]).map(m => parseRoute(`/builds/${m.id}`)),
     ...COMPARISON_PAIRS.map(([a, b]) => parseRoute(comparePath(a, b))),
-    ...BEST_GPU_MODELS.map(id => parseRoute(bestGpuPath(id)))
+    ...BEST_GPU_MODELS.map(id => parseRoute(bestGpuPath(id))),
+    ...VRAM_BUDGETS.map(gb => parseRoute(vramPath(gb)))
   ];
 }
 
@@ -190,6 +202,19 @@ export function pageMeta(route) {
       description: `Ranked GPU configurations for running ${model.name} locally. Compare single and dual GPU fits, VRAM headroom, speeds, and used market prices.`
     };
     crumbs.push({ name: 'Build Sheets', path: '/builds' }, { name: `Best GPU for ${model.name}`, path: route.path });
+  } else if (route.view === 'vram') {
+    const spec = getVramBudgetSpec(route.vramGb);
+    const gpu = GPUS_DATA.find(g => g.id === spec.gpuId);
+    const shortCard = shortGpuName(gpu);
+    const refLabel = spec.cardCount > 1 ? `${spec.cardCount}x ${shortCard}` : shortCard;
+    const fittingCount = MODELS_DATA.filter(
+      m => tierFit(m, { memoryGb: spec.vramGb }, { contextK: MIN_CONTEXT_K, kvScale: 1 }).status !== 'none'
+    ).length;
+    meta = {
+      title: formatPageTitle(`What Can I Run on ${spec.vramGb}GB VRAM?`),
+      description: `${fittingCount} of ${MODELS_DATA.length} local LLMs fit in ${spec.vramGb}GB VRAM (${refLabel}, ${gpu.bandwidth} GB/s). Largest fitting quants and bandwidth-bound speed estimates.`
+    };
+    crumbs.push({ name: 'Build Sheets', path: '/builds' }, { name: `${spec.vramGb}GB VRAM`, path: route.path });
   }
 
   return {

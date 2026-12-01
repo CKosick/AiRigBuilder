@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import { renderAllPages } from '../scripts/prerender.js';
 import { MODELS_DATA } from '../src/data/models.js';
 import { GPUS_DATA } from '../src/data/gpus.js';
+import { VRAM_BUDGETS, vramPath } from '../src/data/vramBudgets.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEMPLATE = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf-8');
@@ -30,6 +31,7 @@ describe('Page headings', () => {
     assert.equal(h1('/tracker'), 'Used GPU Price Tracker for Local AI');
     assert.equal(h1('/guide'), 'Local AI Hardware Guide & Crucial Gotchas');
     for (const gpu of GPUS_DATA) assert.equal(h1(`/gpu/${gpu.id}`), `${gpu.name} Used Price`);
+    for (const gb of VRAM_BUDGETS) assert.equal(h1(vramPath(gb)), `What Can I Run on ${gb}GB VRAM?`);
     for (const m of MODELS_DATA) {
       const page = pages.find(pg => pg.route.path === `/builds/${m.id}`);
       if (page) assert.equal(h1sOf(page.html)[0], m.name, `/builds/${m.id}`);

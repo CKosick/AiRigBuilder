@@ -12,6 +12,7 @@ import { defaultTierId } from '../src/utils/tierFit.js';
 import { BUILDS_DATA } from '../src/data/builds.js';
 import { fillGpuPrices } from '../src/utils/siteFacts.js';
 import { COMPARISON_PAIRS, BEST_GPU_MODELS, comparePath, bestGpuPath } from '../src/data/comparisons.js';
+import { VRAM_BUDGETS, vramPath } from '../src/data/vramBudgets.js';
 import { isEntityRoute, ogSlugForRoute } from '../scripts/generateOgImages.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,7 +42,8 @@ describe('URL structure', () => {
     for (const m of MODELS_DATA) assert.ok(paths.includes(`/builds/${m.id}`), m.id);
     for (const [a, b] of COMPARISON_PAIRS) assert.ok(paths.includes(comparePath(a, b)), `${a}-vs-${b}`);
     for (const m of BEST_GPU_MODELS) assert.ok(paths.includes(bestGpuPath(m)), m);
-    assert.equal(paths.length, 6 + GPUS_DATA.length + MODELS_DATA.length + COMPARISON_PAIRS.length + BEST_GPU_MODELS.length);
+    for (const gb of VRAM_BUDGETS) assert.ok(paths.includes(vramPath(gb)), `${gb}gb`);
+    assert.equal(paths.length, 6 + GPUS_DATA.length + MODELS_DATA.length + COMPARISON_PAIRS.length + BEST_GPU_MODELS.length + VRAM_BUDGETS.length);
     assert.equal(new Set(paths).size, paths.length, 'paths are unique');
   });
 
@@ -52,8 +54,11 @@ describe('URL structure', () => {
     assert.equal(parseRoute('/guide.html').path, '/guide');
     assert.equal(parseRoute('/gpu/rtx-3090').gpuId, 'rtx-3090');
     assert.equal(parseRoute('/builds/llama-3.3-70b').modelId, 'llama-3.3-70b');
+    assert.equal(parseRoute('/vram/24gb').vramGb, 24);
+    assert.equal(parseRoute('/vram/24gb/').path, '/vram/24gb');
     assert.equal(parseRoute('/gpu/not-a-gpu'), null);
     assert.equal(parseRoute('/builds/not-a-model'), null);
+    assert.equal(parseRoute('/vram/64gb'), null);
     assert.equal(parseRoute('/random'), null);
     assert.equal(parseRoute('/%E0%A4%A'), null, 'malformed escapes do not throw');
   });
@@ -351,6 +356,7 @@ describe('Generated page content without JavaScript', () => {
     const footerDir = html.slice(html.indexOf('<details class="footer-directory">'), html.indexOf('</details>', html.indexOf('<details class="footer-directory">')));
     for (const m of MODELS_DATA) assert.ok(footerDir.includes(`href="${buildPath(m.id)}"`), m.id);
     for (const g of GPUS_DATA) assert.ok(footerDir.includes(`href="/gpu/${g.id}"`), g.id);
+    for (const gb of VRAM_BUDGETS) assert.ok(footerDir.includes(`href="${vramPath(gb)}"`), `${gb}gb`);
     for (const [a, b] of COMPARISON_PAIRS) assert.ok(footerDir.includes(`href="${comparePath(a, b)}"`), `${a}-vs-${b}`);
     for (const id of BEST_GPU_MODELS) assert.ok(footerDir.includes(`href="${bestGpuPath(id)}"`), id);
     assert.ok(!/href="#(builds|playground|calculator|tracker|guide)"/.test(html), 'no #hash navigation links left');
@@ -378,7 +384,7 @@ describe('404, sitemap and hosting config', () => {
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     assert.deepEqual(locs, allRoutes().filter(isCanonical).map(r => `${SITE_URL}${r.path}`));
     assert.ok(!locs.includes(`${SITE_URL}/builds/${DEFAULT_MODEL_ID}`));
-    assert.equal(locs.length, 5 + GPUS_DATA.length + MODELS_DATA.length + COMPARISON_PAIRS.length + BEST_GPU_MODELS.length);
+    assert.equal(locs.length, 5 + GPUS_DATA.length + MODELS_DATA.length + COMPARISON_PAIRS.length + BEST_GPU_MODELS.length + VRAM_BUDGETS.length);
     assert.ok(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap));
   });
 

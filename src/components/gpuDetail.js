@@ -8,6 +8,7 @@ import { formatBuyTimingVerdict } from '../utils/buyTimingVerdict.js';
 import { gpuSummary } from '../utils/siteFacts.js';
 import { gpuPath, shortGpuName } from '../routes.js';
 import { getComparisonsForGpu, comparePath } from '../data/comparisons.js';
+import { getVramBudgetsForGpu, vramPath } from '../data/vramBudgets.js';
 import { drawPriceHistoryChart } from './priceHistoryChart.js';
 import { icon } from './icons.js';
 
@@ -27,6 +28,26 @@ function renderGpuComparisonsSection(gpu) {
   return `
       <section class="gpu-detail-card" aria-labelledby="gpu-comparisons-title">
         <h3 id="gpu-comparisons-title">Head-to-Head Comparisons</h3>
+        <ul class="gpu-detail-others">
+          ${links}
+        </ul>
+      </section>
+  `;
+}
+
+function renderGpuVramGuidesSection(gpu) {
+  const budgets = getVramBudgetsForGpu(gpu);
+  if (!budgets || budgets.length === 0) return '';
+  const gpuShort = shortGpuName(gpu);
+  const links = budgets.map(spec => {
+    const label = spec.cardCount > 1
+      ? `What Can I Run on ${spec.vramGb}GB VRAM? (${spec.cardCount}x ${gpuShort})`
+      : `What Can I Run on ${spec.vramGb}GB VRAM?`;
+    return `<li><a href="${vramPath(spec.vramGb)}">${label}</a> <span>${spec.vramGb} GB budget guide</span></li>`;
+  }).join('');
+  return `
+      <section class="gpu-detail-card" aria-labelledby="gpu-vram-guides-title">
+        <h3 id="gpu-vram-guides-title">What Can I Run on This VRAM?</h3>
         <ul class="gpu-detail-others">
           ${links}
         </ul>
@@ -157,6 +178,7 @@ export function renderGpuDetailHtml(gpu) {
       </section>
 
       ${renderGpuComparisonsSection(gpu)}
+      ${renderGpuVramGuidesSection(gpu)}
 
       <section class="gpu-detail-card" aria-labelledby="gpu-others-title">
         <h3 id="gpu-others-title">Other Tracked GPUs</h3>

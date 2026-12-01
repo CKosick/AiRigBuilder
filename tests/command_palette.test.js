@@ -10,15 +10,16 @@ import { renderShell } from '../src/components/shell.js';
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('Cmd+K Quick Switcher Index Integrity', () => {
-  it('builds exactly 124 entries across all 5 catalog types', () => {
+  it('builds exactly 131 entries across all 6 catalog types', () => {
     const index = buildSearchIndex();
-    assert.equal(index.length, 124, 'index length must be 70 + 19 + 12 + 18 + 5 = 124');
+    assert.equal(index.length, 131, 'index length must be 70 + 19 + 12 + 18 + 7 + 5 = 131');
 
     const counts = {
       Model: 0,
       GPU: 0,
       Comparison: 0,
       'Best GPU': 0,
+      'VRAM Guide': 0,
       Section: 0
     };
 
@@ -34,6 +35,7 @@ describe('Cmd+K Quick Switcher Index Integrity', () => {
     assert.equal(counts.GPU, 19, '19 GPUs');
     assert.equal(counts.Comparison, 12, '12 comparisons');
     assert.equal(counts['Best GPU'], 18, '18 best-GPU pages');
+    assert.equal(counts['VRAM Guide'], 7, '7 VRAM guide pages');
     assert.equal(counts.Section, 5, '5 sections');
   });
 
@@ -130,6 +132,15 @@ describe('Cmd+K Matching Known Answers & Ranking', () => {
     // Whitespace only also returns the 5 sections
     const whitespaceResults = searchEntries('   ', index);
     assert.equal(whitespaceResults.length, 5);
+  });
+
+  it('indexes VRAM guide pages for "24gb vram" and "what can i run" queries', () => {
+    const vram24 = searchEntries('24gb vram', index);
+    assert.ok(vram24.some(r => r.type === 'VRAM Guide' && r.path === '/vram/24gb'));
+
+    const whatCan = searchEntries('what can i run', index);
+    assert.ok(whatCan.some(r => r.type === 'VRAM Guide' && r.path === '/vram/12gb'));
+    assert.ok(whatCan.some(r => r.type === 'VRAM Guide' && r.path === '/vram/48gb'));
   });
 
   it('a nonsense query returns the no-results state', () => {
