@@ -450,8 +450,9 @@ export function renderModelPickerHtml(state = {}) {
                     ${part.url !== '#' ? (() => {
                       const urlLower = (part.url || '').toLowerCase();
                       const merchLower = (part.merchant || '').toLowerCase();
+                      const isEbay = urlLower.includes('ebay.') || (!urlLower.includes('amazon.') && merchLower.includes('ebay'));
                       let btnLabel = `${icon('cart')}Merchant Link`;
-                      if (urlLower.includes('ebay.') || (!urlLower.includes('amazon.') && merchLower.includes('ebay'))) {
+                      if (isEbay) {
                         btnLabel = `${icon('search')}Search eBay`;
                       } else if (urlLower.includes('amazon.') || merchLower.includes('amazon')) {
                         btnLabel = `${icon('cart')}Amazon`;
@@ -460,8 +461,12 @@ export function renderModelPickerHtml(state = {}) {
                       } else if (merchLower.includes('apple')) {
                         btnLabel = `${icon('cart')}Apple`;
                       }
+                      const customId = `build-${activeModelId}-${currentTier.id}`;
+                      const ebayAttrs = isEbay
+                        ? ` data-ebay-base-url="${escapeAttr(part.url)}" data-ebay-custom-id="${escapeAttr(customId)}"`
+                        : '';
                       return `
-                        <a href="${formatAffiliateUrl(part.url, part.merchant, `build-${activeModelId}-${currentTier.id}`)}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-merchant" data-click-merchant="${escapeAttr(part.merchant)}" data-click-id="${escapeAttr(`build:${activeModelId}:${currentTier.id}:${part.name}`)}" data-model-id="${escapeAttr(activeModelId)}" data-tier-id="${escapeAttr(currentTier.id)}" data-part-name="${escapeAttr(part.name)}">
+                        <a href="${formatAffiliateUrl(part.url, part.merchant, customId)}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-merchant" data-click-merchant="${escapeAttr(part.merchant)}" data-click-id="${escapeAttr(`build:${activeModelId}:${currentTier.id}:${part.name}`)}" data-model-id="${escapeAttr(activeModelId)}" data-tier-id="${escapeAttr(currentTier.id)}" data-part-name="${escapeAttr(part.name)}"${ebayAttrs}>
                           ${btnLabel}
                         </a>
                       `;
