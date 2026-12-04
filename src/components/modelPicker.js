@@ -54,7 +54,8 @@ export const MODEL_PICKER_DEFAULTS = {
   codingOnly: false,
   searchQuery: '',
   showAllModels: false,
-  isHome: false // the home hero is the page's h1, so the model name drops to h2 there
+  isHome: false, // the home hero is the page's h1, so the model name drops to h2 there
+  expandedMobileSections: []
 };
 
 // "Runs well in" choices, compared with each model's recommendedVram (its sweet-spot quant)
@@ -203,8 +204,11 @@ export function headlineSpeedLabel(speedStr = '') {
 
 export function renderModelPickerHtml(state = {}) {
   const {
-    activeModelId, activeTierId, contextK, kvPrecision, vramBudget, codingOnly, searchQuery, showAllModels, isHome, salesTaxRate, dailyUsageHours, kwhRate
+    activeModelId, activeTierId, contextK, kvPrecision, vramBudget, codingOnly, searchQuery, showAllModels, isHome, salesTaxRate, dailyUsageHours, kwhRate, expandedMobileSections
   } = { ...MODEL_PICKER_DEFAULTS, ...state };
+  const expandedSet = expandedMobileSections instanceof Set
+    ? expandedMobileSections
+    : new Set(Array.isArray(expandedMobileSections) ? expandedMobileSections : []);
   const isDefaultSettings = contextK === 8 && kvPrecision === 'FP16';
   const kvScale = KV_PRECISION_SCALES[kvPrecision] ?? 1.0;
   const titleTag = isHome ? 'h2' : 'h1';
@@ -215,10 +219,20 @@ export function renderModelPickerHtml(state = {}) {
   const cloud = cloudAlternative(currentModel);
   const smallestQuantName = currentModel.quants.reduce((a, b) => (b.vram < a.vram ? b : a), currentModel.quants[0]).name.split(' (')[0];
   const { buildSheet, currentTier } = findBuild(activeModelId, activeTierId);
+  const currentTierFit = isDefaultSettings ? currentTier.fit : tierFit(currentModel, currentTier, { contextK, kvScale });
+  const vramBreakdownHtml = renderVramBreakdownBarHtml(currentTierFit, currentTier);
   const filteredModels = filterModels({ vramBudget, codingOnly, searchQuery });
   const shownModels = visibleModels(filteredModels, activeModelId, showAllModels);
   const costs = computeTierCosts(currentTier, { salesTaxRate, dailyUsageHours, kwhRate });
   const { partsSubtotal, taxAmount, systemWatts } = costs;
+  const isQuantExpanded = expandedSet.has('quant-table');
+  const isContextExpanded = expandedSet.has('context-kv');
+  const isVramBarExpanded = expandedSet.has('vram-bar');
+  const vramBarLabel = currentTierFit
+    ? (currentTierFit.status === 'none'
+      ? `VRAM allocation (${currentTierFit.needsGb.toFixed(1)} GB needed vs ${currentTierFit.capacityGb.toFixed(1)} GB)`
+      : `VRAM allocation (${currentTierFit.needsGb.toFixed(1)} / ${currentTierFit.capacityGb.toFixed(1)} GB)`)
+    : 'VRAM allocation';
 
   return `
     <!-- Model chooser: VRAM and use filters, search, then the matching models by full name -->
@@ -298,32 +312,40 @@ export function renderModelPickerHtml(state = {}) {
 
     <!-- Model-specific quantization options -->
     ${currentModel.quants && currentModel.quants.length ? `
-    <div class="quant-options">
-      <div class="selector-label">
-        <span>${currentModel.name}: Quantization Options</span>
-        ${effectiveCostPer8k ? `<span class="context-cost-note">Context adds ~${effectiveCostPer8k} GB VRAM per 8K tokens</span>` : ''}
-      </div>
-      <div class="parts-table-wrap">
-        <table class="parts-table stack-table">
-          <thead>
-            <tr>
-              <th scope="col">Quant</th>
-              <th scope="col">VRAM for Weights</th>
-              <th scope="col">Bandwidth-Bound Speed Estimate</th>
-              <th scope="col">Quality Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${currentModel.quants.map(q => `
-              <tr>
-                <td class="stack-head"><strong>${q.name}</strong>${q.recommended ? ' <span class="condition-badge condition-new">Recommended</span>' : ''}</td>
-                <td class="part-price-cell" data-label="VRAM for weights">${q.vram} GB</td>
-                <td data-label="Bandwidth-bound estimate">${q.speed}</td>
-                <td class="stack-wide" data-label="Quality notes">${q.quality}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
+    <div class="mobile-collapsible${isQuantExpanded ? ' is-expanded' : ''}" data-collapsible="quant-table">
+      <button type="button" class="mobile-collapse-toggle" id="toggle-quant-table" data-collapse-target="quant-table" aria-expanded="${isQuantExpanded}" aria-controls="collapsible-quant-table">
+        <span>Quantization options (${currentModel.quants.length} · ${currentModel.sweetSpotQuant.split(' ')[0]} sweet spot)</span>
+        <span class="mobile-collapse-chevron" aria-hidden="true"></span>
+      </button>
+      <div class="mobile-collapsible-body" id="collapsible-quant-table">
+        <div class="quant-options">
+          <div class="selector-label">
+            <span>${currentModel.name}: Quantization Options</span>
+            ${effectiveCostPer8k ? `<span class="context-cost-note">Context adds ~${effectiveCostPer8k} GB VRAM per 8K tokens</span>` : ''}
+          </div>
+          <div class="parts-table-wrap">
+            <table class="parts-table stack-table">
+              <thead>
+                <tr>
+                  <th scope="col">Quant</th>
+                  <th scope="col">VRAM for Weights</th>
+                  <th scope="col">Bandwidth-Bound Speed Estimate</th>
+                  <th scope="col">Quality Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${currentModel.quants.map(q => `
+                  <tr>
+                    <td class="stack-head"><strong>${q.name}</strong>${q.recommended ? ' <span class="condition-badge condition-new">Recommended</span>' : ''}</td>
+                    <td class="part-price-cell" data-label="VRAM for weights">${q.vram} GB</td>
+                    <td data-label="Bandwidth-bound estimate">${q.speed}</td>
+                    <td class="stack-wide" data-label="Quality notes">${q.quality}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
     ` : ''}
@@ -334,17 +356,25 @@ export function renderModelPickerHtml(state = {}) {
       <span class="selector-note">All tiers verified for physical GPU clearance & power transients</span>
     </div>
 
-    <div class="context-kv-controls" role="group" aria-label="Fit-check context and KV precision">
-      <div class="context-filter" role="group" aria-label="Fit-check context length">
-        <span class="model-filter-label">Fit-check context</span>
-        ${CONTEXT_STEPS.map(c => `<button class="filter-btn context-btn ${contextK === c ? 'active' : ''}" data-context="${c}" aria-pressed="${contextK === c}">${c}K</button>`).join('')}
-      </div>
-      <div class="kv-precision-filter" role="group" aria-label="KV cache precision">
-        <span class="model-filter-label">KV cache precision</span>
-        ${KV_PRECISION_OPTIONS.map(opt => `<button class="filter-btn kv-btn ${kvPrecision === opt ? 'active' : ''}" data-kv="${opt}" aria-pressed="${kvPrecision === opt}">${opt}</button>`).join('')}
+    <div class="mobile-collapsible${isContextExpanded ? ' is-expanded' : ''}" data-collapsible="context-kv">
+      <button type="button" class="mobile-collapse-toggle" id="toggle-context-kv" data-collapse-target="context-kv" aria-expanded="${isContextExpanded}" aria-controls="collapsible-context-kv">
+        <span>Context &amp; KV precision (${contextK}K · ${kvPrecision})</span>
+        <span class="mobile-collapse-chevron" aria-hidden="true"></span>
+      </button>
+      <div class="mobile-collapsible-body" id="collapsible-context-kv">
+        <div class="context-kv-controls" role="group" aria-label="Fit-check context and KV precision">
+          <div class="context-filter" role="group" aria-label="Fit-check context length">
+            <span class="model-filter-label">Fit-check context</span>
+            ${CONTEXT_STEPS.map(c => `<button class="filter-btn context-btn ${contextK === c ? 'active' : ''}" data-context="${c}" aria-pressed="${contextK === c}">${c}K</button>`).join('')}
+          </div>
+          <div class="kv-precision-filter" role="group" aria-label="KV cache precision">
+            <span class="model-filter-label">KV cache precision</span>
+            ${KV_PRECISION_OPTIONS.map(opt => `<button class="filter-btn kv-btn ${kvPrecision === opt ? 'active' : ''}" data-kv="${opt}" aria-pressed="${kvPrecision === opt}">${opt}</button>`).join('')}
+          </div>
+        </div>
+        <p class="context-kv-helper">KV precision scales context memory (llama.cpp <code>--cache-type-k/v</code> f16, fp8, or q4_0).</p>
       </div>
     </div>
-    <p class="context-kv-helper">KV precision scales context memory (llama.cpp <code>--cache-type-k/v</code> f16, fp8, or q4_0).</p>
 
     <div class="tier-tabs-container">
       ${buildSheet.tiers.map((tier) => {
@@ -417,7 +447,16 @@ export function renderModelPickerHtml(state = {}) {
         </div>
       </div>
 
-      ${renderVramBreakdownBarHtml(tierFit(currentModel, currentTier, { contextK, kvScale }), currentTier)}
+      ${vramBreakdownHtml ? `
+      <div class="mobile-collapsible${isVramBarExpanded ? ' is-expanded' : ''}" data-collapsible="vram-bar">
+        <button type="button" class="mobile-collapse-toggle" id="toggle-vram-bar" data-collapse-target="vram-bar" aria-expanded="${isVramBarExpanded}" aria-controls="collapsible-vram-bar">
+          <span>${vramBarLabel}</span>
+          <span class="mobile-collapse-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="mobile-collapsible-body" id="collapsible-vram-bar">
+          ${vramBreakdownHtml}
+        </div>
+      </div>` : ''}
 
       <div class="parts-table-wrap">
         <table class="parts-table stack-table">
@@ -546,6 +585,7 @@ export function createModelPicker(
   let salesTaxRate = initialParsed.salesTaxRate;
   let dailyUsageHours = initialParsed.dailyUsageHours;
   let kwhRate = initialParsed.kwhRate;
+  const expandedMobileSections = new Set();
 
   const currentBuild = () => findBuild(activeModelId, activeTierId);
   const computeCosts = (tier) => computeTierCosts(tier, { salesTaxRate, dailyUsageHours, kwhRate });
@@ -604,7 +644,7 @@ export function createModelPicker(
   function render() {
     const restoreFocus = preserveFocus(container);
     container.innerHTML = renderModelPickerHtml({
-      activeModelId, activeTierId, contextK, kvPrecision, vramBudget, codingOnly, searchQuery, showAllModels, isHome, salesTaxRate, dailyUsageHours, kwhRate
+      activeModelId, activeTierId, contextK, kvPrecision, vramBudget, codingOnly, searchQuery, showAllModels, isHome, salesTaxRate, dailyUsageHours, kwhRate, expandedMobileSections
     });
 
     attachEvents();
@@ -612,6 +652,23 @@ export function createModelPicker(
   }
 
   function attachEvents() {
+    // Mobile-only collapsible toggles (hidden on desktop)
+    container.querySelectorAll('.mobile-collapse-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-collapse-target');
+        if (!key) return;
+        const wrapper = btn.closest('.mobile-collapsible');
+        const nextExpanded = !expandedMobileSections.has(key);
+        if (nextExpanded) {
+          expandedMobileSections.add(key);
+        } else {
+          expandedMobileSections.delete(key);
+        }
+        btn.setAttribute('aria-expanded', String(nextExpanded));
+        if (wrapper) wrapper.classList.toggle('is-expanded', nextExpanded);
+      });
+    });
+
     // Context length filter buttons
     container.querySelectorAll('.context-filter .context-btn').forEach(btn => {
       btn.addEventListener('click', () => {
