@@ -6,13 +6,16 @@ import { MODELS_DATA } from '../src/data/models.js';
 import { BUILDS_DATA } from '../src/data/builds.js';
 import { GPUS_DATA } from '../src/data/gpus.js';
 import { COMPARISON_PAIRS, BEST_GPU_MODELS } from '../src/data/comparisons.js';
+import { VRAM_BUDGETS, vramSlug, vramPath } from '../src/data/vramBudgets.js';
 import { evaluateBestGpu } from '../src/components/bestGpu.js';
+import { evaluateVramBudget } from '../src/components/vramGuide.js';
 import { shortGpuName } from '../src/routes.js';
 import {
   renderBuildSheetSvg,
   renderGpuPageSvg,
   renderComparisonSvg,
-  renderBestGpuSvg
+  renderBestGpuSvg,
+  renderVramGuideSvg
 } from './ogImageTemplates.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -32,7 +35,7 @@ function getFontBuffer() {
 }
 
 /**
- * Checks if a route represents one of the 93 entity pages.
+ * Checks if a route represents an entity page with a dynamic OG card.
  */
 export function isEntityRoute(route) {
   if (!route) return false;
@@ -40,6 +43,7 @@ export function isEntityRoute(route) {
   if (route.view === 'gpu' && route.gpuId) return true;
   if (route.view === 'compare' && route.gpuIdA && route.gpuIdB) return true;
   if (route.view === 'best-gpu' && route.modelId) return true;
+  if (route.view === 'vram' && route.vramGb) return true;
   return false;
 }
 
@@ -52,6 +56,7 @@ export function ogSlugForRoute(route) {
   if (route.view === 'gpu' && route.gpuId) return `gpu-${route.gpuId}`;
   if (route.view === 'compare') return `compare-${route.gpuIdA}-vs-${route.gpuIdB}`;
   if (route.view === 'best-gpu') return `best-gpu-${route.modelId}`;
+  if (route.view === 'vram') return `vram-${vramSlug(route.vramGb)}`;
   return null;
 }
 
@@ -78,6 +83,9 @@ export function ogAltForRoute(route) {
   if (route.view === 'best-gpu') {
     const model = MODELS_DATA.find(m => m.id === route.modelId);
     return `Best GPU configurations and price rankings for ${model?.name || route.modelId}`;
+  }
+  if (route.view === 'vram') {
+    return `Local AI models that fit in ${route.vramGb}GB VRAM with bandwidth-bound speed estimates`;
   }
   return null;
 }
@@ -113,6 +121,12 @@ export function generateOgSvg(route) {
     if (!model) return null;
     const bestGpuPick = evaluateBestGpu(route.modelId);
     return renderBestGpuSvg(model, bestGpuPick);
+  }
+
+  if (route.view === 'vram') {
+    const vramEval = evaluateVramBudget(route.vramGb);
+    if (!vramEval) return null;
+    return renderVramGuideSvg(vramEval);
   }
 
   return null;
@@ -173,9 +187,19 @@ export function generateAllOgImages() {
     list.push({ slug, fileName: `og/${slug}.png`, svg, buffer, route, alt });
   }
 
-  // 4. 8 best-GPU pages
+  // 4. 18 best-GPU pages
   for (const modelId of BEST_GPU_MODELS) {
     const route = { view: 'best-gpu', path: `/best-gpu/${modelId}`, modelId };
+    const slug = ogSlugForRoute(route);
+    const svg = generateOgSvg(route);
+    const buffer = renderSvgToPng(svg);
+    const alt = ogAltForRoute(route);
+    list.push({ slug, fileName: `og/${slug}.png`, svg, buffer, route, alt });
+  }
+
+  // 5. 7 VRAM budget guide pages
+  for (const vramGb of VRAM_BUDGETS) {
+    const route = { view: 'vram', path: vramPath(vramGb), vramGb };
     const slug = ogSlugForRoute(route);
     const svg = generateOgSvg(route);
     const buffer = renderSvgToPng(svg);

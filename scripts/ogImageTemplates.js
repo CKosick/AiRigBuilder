@@ -32,6 +32,7 @@ export const COMPARE_SPEC_VALUE_WIDTH = 286; // 426 - 140
 export const BEST_GPU_PRIMARY_INNER_WIDTH = 464; // 520 - 28*2
 export const BEST_GPU_SECONDARY_INNER_WIDTH = 424; // 480 - 28*2
 export const BEST_GPU_FULL_INNER_WIDTH = 984; // 1040 - 28*2
+export const VRAM_CARD_INNER_WIDTH = 272; // 320 - 24*2
 
 function escapeXml(str) {
   if (str === null || str === undefined) return '';
@@ -506,6 +507,86 @@ export function renderBestGpuSvg(model, bestGpuPick) {
 
   return svgShell({
     badgeText: 'BEST GPU RANKINGS',
+    title,
+    subtitle,
+    contentSvg: content
+  });
+}
+
+/**
+ * 5. VRAM Budget Guide Card (7 VRAM budgets)
+ */
+export function renderVramGuideSvg(vramEval) {
+  const {
+    vramGb,
+    shortReferenceLabel,
+    referencePrice,
+    bandwidthGbs,
+    models,
+    totalCatalogModels,
+    fullFitCount,
+    reducedFitCount
+  } = vramEval;
+
+  const title = `What Can I Run on ${vramGb}GB VRAM?`;
+  const subtitle = `Reference: ${shortReferenceLabel} (${bandwidthGbs.toLocaleString('en-US')} GB/s) · Bandwidth-bound estimates`;
+
+  const fitCountStr = `${models.length} / ${totalCatalogModels}`;
+  const fitSubStr = `${fullFitCount} full · ${reducedFitCount} reduced quant`;
+  const priceStr = `$${referencePrice.toLocaleString('en-US')}`;
+  const refSubStr = `${bandwidthGbs.toLocaleString('en-US')} GB/s bandwidth`;
+  const fastestRow = models[0] || null;
+  const fastestStr = fastestRow ? fastestRow.speedStr : 'N/A';
+  const fastestSubStr = fastestRow ? fastestRow.model.name : '';
+
+  const fitCountFit = fitSingleLineText(fitCountStr, VRAM_CARD_INNER_WIDTH, 48, 24);
+  const fitSubFit = fitSingleLineText(fitSubStr, VRAM_CARD_INNER_WIDTH, 15, 11);
+  const refNameFit = fitBoxText(shortReferenceLabel, VRAM_CARD_INNER_WIDTH, {
+    maxFontSize: 28,
+    minSingleLineSize: 20,
+    maxTwoLineSize: 22,
+    minFontSize: 13
+  });
+  const refNameSvg = refNameFit.lines.length === 1
+    ? `<text x="24" y="140" fill="#f8fafc" font-family="Inter, sans-serif" font-size="${refNameFit.fontSize}" font-weight="700">${escapeXml(refNameFit.lines[0])}</text>`
+    : `<text x="24" y="122" fill="#f8fafc" font-family="Inter, sans-serif" font-size="${refNameFit.fontSize}" font-weight="700">${escapeXml(refNameFit.lines[0])}</text>
+      <text x="24" y="${122 + Math.round(refNameFit.fontSize * 1.25)}" fill="#f8fafc" font-family="Inter, sans-serif" font-size="${refNameFit.fontSize}" font-weight="700">${escapeXml(refNameFit.lines[1])}</text>`;
+  const refSubFit = fitSingleLineText(`${priceStr} used · ${refSubStr}`, VRAM_CARD_INNER_WIDTH, 15, 10);
+  const fastestFit = fitSingleLineText(fastestStr, VRAM_CARD_INNER_WIDTH, 34, 16);
+  const fastestSubFit = fitSingleLineText(fastestSubStr, VRAM_CARD_INNER_WIDTH, 15, 11);
+
+  const content = `
+  <g transform="translate(80, 280)">
+    <!-- Card 1: Models That Fit -->
+    <g transform="translate(0, 0)">
+      <rect width="320" height="230" rx="20" fill="url(#cardGrad)" stroke="#10b981" stroke-width="2"/>
+      ${renderPill({ label: 'CATALOG FIT', maxWidth: VRAM_CARD_INNER_WIDTH, fill: '#064e3b', stroke: null, textColor: '#34d399' })}
+      <text x="24" y="85" fill="#94a3b8" font-family="Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="0.5">MODELS THAT FIT</text>
+      <text x="24" y="145" fill="#10b981" font-family="Inter, sans-serif" font-size="${fitCountFit.fontSize}" font-weight="700">${escapeXml(fitCountStr)}</text>
+      <text x="24" y="185" fill="#64748b" font-family="Inter, sans-serif" font-size="${fitSubFit.fontSize}" font-weight="500">${escapeXml(fitSubStr)}</text>
+    </g>
+
+    <!-- Card 2: Reference Card -->
+    <g transform="translate(360, 0)">
+      <rect width="320" height="230" rx="20" fill="url(#cardGrad)" stroke="#1e293b" stroke-width="1.5"/>
+      ${renderPill({ label: 'REFERENCE CARD', maxWidth: VRAM_CARD_INNER_WIDTH })}
+      <text x="24" y="85" fill="#94a3b8" font-family="Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="0.5">GROUNDED HARDWARE</text>
+      ${refNameSvg}
+      <text x="24" y="185" fill="#64748b" font-family="Inter, sans-serif" font-size="${refSubFit.fontSize}" font-weight="500">${escapeXml(`${priceStr} used · ${refSubStr}`)}</text>
+    </g>
+
+    <!-- Card 3: Fastest Bandwidth-Bound Estimate -->
+    <g transform="translate(720, 0)">
+      <rect width="320" height="230" rx="20" fill="url(#cardGrad)" stroke="#1e293b" stroke-width="1.5"/>
+      ${renderPill({ label: 'TOP EST. SPEED', maxWidth: VRAM_CARD_INNER_WIDTH })}
+      <text x="24" y="85" fill="#94a3b8" font-family="Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="0.5">BANDWIDTH-BOUND EST.</text>
+      <text x="24" y="142" fill="#f8fafc" font-family="Inter, sans-serif" font-size="${fastestFit.fontSize}" font-weight="700">${escapeXml(fastestStr)}</text>
+      <text x="24" y="185" fill="#64748b" font-family="Inter, sans-serif" font-size="${fastestSubFit.fontSize}" font-weight="500">${escapeXml(fastestSubStr)}</text>
+    </g>
+  </g>`;
+
+  return svgShell({
+    badgeText: `${vramGb}GB VRAM GUIDE`,
     title,
     subtitle,
     contentSvg: content

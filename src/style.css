@@ -3712,6 +3712,12 @@ input[type="range"]::-moz-range-thumb {
   border: 1px solid rgba(16, 185, 129, 0.35);
 }
 
+.cmdk-item-type.type-vram-guide {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
 .cmdk-item-type.type-section {
   background: var(--neutral-bg);
   color: var(--text-muted);
@@ -3786,4 +3792,45 @@ input[type="range"]::-moz-range-thumb {
   .cmdk-footer-hints span:not(:last-child) {
     display: none;
   }
+}
+
+/* What Can I Run (/vram/:gb) pages */
+.vram-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.vram-nav-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.vram-nav-pills .vram-pill {
+  text-decoration: none;
+}
+
+.vram-basis-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.15rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.vram-basis-note svg {
+  color: var(--accent-text);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.vram-basis-note strong {
+  color: var(--text-main);
 }
