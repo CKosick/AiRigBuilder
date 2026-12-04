@@ -29,6 +29,7 @@ describe('Page headings', () => {
     assert.equal(h1('/builds'), `Local AI Build Sheets for ${MODELS_DATA.length} Models`);
     assert.equal(h1('/calculator'), 'Local AI vs Cloud GPU Break-Even Calculator');
     assert.equal(h1('/tracker'), 'Used GPU Price Tracker for Local AI');
+    assert.equal(h1('/badges'), 'Embeddable Used GPU Price Badges');
     assert.equal(h1('/guide'), 'Local AI Hardware Guide & Crucial Gotchas');
     for (const gpu of GPUS_DATA) assert.equal(h1(`/gpu/${gpu.id}`), `${gpu.name} Used Price`);
     for (const gb of VRAM_BUDGETS) assert.equal(h1(vramPath(gb)), `What Can I Run on ${gb}GB VRAM?`);

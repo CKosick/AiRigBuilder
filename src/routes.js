@@ -30,7 +30,7 @@ export { vramPath } from './data/vramBudgets.js';
 
 /** The tab a route belongs to ('gpu' pages sit under the tracker tab). */
 export const tabViewFor = (route) => {
-  if (route.view === 'gpu' || route.view === 'compare') return 'tracker';
+  if (route.view === 'gpu' || route.view === 'compare' || route.view === 'badges') return 'tracker';
   if (route.view === 'best-gpu' || route.view === 'vram') return 'builds';
   return route.view;
 };
@@ -51,6 +51,8 @@ export function parseRoute(pathname) {
   if (p === '/') return { view: 'builds', path: '/', home: true };
 
   if (p === '/builds') return { view: 'builds', path: p, index: true };
+
+  if (p === '/badges') return { view: 'badges', path: p };
 
   const section = SECTIONS.find(s => s.path === p);
   if (section) return { view: section.view, path: p };
@@ -96,6 +98,7 @@ export function allRoutes() {
   return [
     parseRoute('/'),
     ...SECTIONS.map(s => parseRoute(s.path)),
+    parseRoute('/badges'),
     ...GPUS_DATA.map(g => parseRoute(gpuPath(g.id))),
     ...MODELS_DATA.filter(m => BUILDS_DATA[m.id]).map(m => parseRoute(`/builds/${m.id}`)),
     ...COMPARISON_PAIRS.map(([a, b]) => parseRoute(comparePath(a, b))),
@@ -215,6 +218,12 @@ export function pageMeta(route) {
       description: `${fittingCount} of ${MODELS_DATA.length} local LLMs fit in ${spec.vramGb}GB VRAM (${refLabel}, ${gpu.bandwidth} GB/s). Largest fitting quants and bandwidth-bound speed estimates.`
     };
     crumbs.push({ name: 'Build Sheets', path: '/builds' }, { name: `${spec.vramGb}GB VRAM`, path: route.path });
+  } else if (route.view === 'badges') {
+    meta = {
+      title: formatPageTitle('Embeddable Used GPU Price Badges'),
+      description: `Embed live SVG used GPU price badges for all ${GPUS_DATA.length} tracked cards in READMEs and websites, linking to real-time price history.`
+    };
+    crumbs.push({ name: 'GPU Price Tracker', path: '/tracker' }, { name: 'Price Badges', path: '/badges' });
   }
 
   return {

@@ -10,9 +10,9 @@ import { renderShell } from '../src/components/shell.js';
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('Cmd+K Quick Switcher Index Integrity', () => {
-  it('builds exactly 131 entries across all 6 catalog types', () => {
+  it('builds exactly 132 entries across all 7 catalog types', () => {
     const index = buildSearchIndex();
-    assert.equal(index.length, 131, 'index length must be 70 + 19 + 12 + 18 + 7 + 5 = 131');
+    assert.equal(index.length, 132, 'index length must be 70 + 19 + 12 + 18 + 7 + 1 + 5 = 132');
 
     const counts = {
       Model: 0,
@@ -20,6 +20,7 @@ describe('Cmd+K Quick Switcher Index Integrity', () => {
       Comparison: 0,
       'Best GPU': 0,
       'VRAM Guide': 0,
+      Badge: 0,
       Section: 0
     };
 
@@ -36,6 +37,7 @@ describe('Cmd+K Quick Switcher Index Integrity', () => {
     assert.equal(counts.Comparison, 12, '12 comparisons');
     assert.equal(counts['Best GPU'], 18, '18 best-GPU pages');
     assert.equal(counts['VRAM Guide'], 7, '7 VRAM guide pages');
+    assert.equal(counts.Badge, 1, '1 price badges page');
     assert.equal(counts.Section, 5, '5 sections');
   });
 

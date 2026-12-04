@@ -16,6 +16,7 @@ import { createRigPlayground } from './components/rigPlayground.js';
 import { createGpuComparison } from './components/gpuComparison.js';
 import { createBestGpu } from './components/bestGpu.js';
 import { createVramGuide } from './components/vramGuide.js';
+import { createPriceBadges } from './components/priceBadges.js';
 import { createCommandPalette } from './components/commandPalette.js';
 import { renderHomeFaqHtml } from './components/homeFaq.js';
 import { renderHomeHeroHtml } from './components/homeHero.js';
@@ -53,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const compareRoot = document.getElementById('compare-root');
   const bestGpuRoot = document.getElementById('best-gpu-root');
   const vramRoot = document.getElementById('vram-root');
+  const badgesRoot = document.getElementById('badges-root');
 
   // Initialize Subcomponents
   let breakEvenController = null;
@@ -124,6 +126,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const compareController = createGpuComparison(compareRoot);
   const bestGpuController = createBestGpu(bestGpuRoot);
   const vramGuideController = createVramGuide(vramRoot);
+  const badgesController = createPriceBadges(badgesRoot, {
+    initialSearch: route.view === 'badges' ? window.location.search : ''
+  });
   const cmdkDialog = document.getElementById('cmdk-dialog');
   createCommandPalette(cmdkDialog);
 
@@ -175,13 +180,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const isGpu = next.view === 'gpu';
     const isCompare = next.view === 'compare';
+    const isBadges = next.view === 'badges';
     const isBestGpu = next.view === 'best-gpu';
     const isVram = next.view === 'vram';
-    trackerRoot.hidden = isGpu || isCompare;
+    trackerRoot.hidden = isGpu || isCompare || isBadges;
     gpuDetailRoot.hidden = !isGpu;
     compareRoot.hidden = !isCompare;
+    if (badgesRoot) badgesRoot.hidden = !isBadges;
     if (isGpu) gpuDetailController.show(next.gpuId);
     if (isCompare) compareController.show(next.gpuIdA, next.gpuIdB);
+    if (isBadges && badgesController) badgesController.show(window.location.search);
     buildsIndexRoot.hidden = !next.index;
     bestGpuRoot.hidden = !isBestGpu;
     if (isBestGpu) bestGpuController.show(next.modelId);
@@ -273,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
     navigate(next, { search: url.search });
     if (next.view === 'calculator') preloadFromSearch(url.search);
     if (next.view === 'builds' && !next.index) modelPickerController.applySearch(url.search);
+    if (next.view === 'badges' && badgesController) badgesController.show(url.search);
     document.getElementById('main-content').focus({ preventScroll: true });
   });
 
@@ -282,6 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
     showRoute(next);
     if (next.view === 'calculator') preloadFromSearch(window.location.search);
     if (next.view === 'builds' && !next.index) modelPickerController.applySearch(window.location.search);
+    if (next.view === 'badges' && badgesController) badgesController.show(window.location.search);
   });
 
   // In-page links to the old #section anchors still work

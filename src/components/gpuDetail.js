@@ -187,7 +187,10 @@ export function renderGpuDetailHtml(gpu) {
         <ul class="gpu-detail-others">
           ${others.map(g => `<li><a href="${gpuPath(g.id)}">${g.name}</a> <span>$${g.usedStreetPrice.toLocaleString('en-US')} · $${g.pricePerGb.toFixed(2)}/GB</span></li>`).join('')}
         </ul>
-        <p class="gpu-detail-back"><a href="/tracker" class="btn-secondary">← Compare all GPUs and set a price-drop alert</a></p>
+        <p class="gpu-detail-back">
+          <a href="/tracker" class="btn-secondary">← Compare all GPUs and set a price-drop alert</a>
+          <a href="/badges?gpu=${gpu.id}" class="btn-secondary">Embed live price badge →</a>
+        </p>
       </section>
     </article>
   `;
