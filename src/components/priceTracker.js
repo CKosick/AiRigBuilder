@@ -2,7 +2,8 @@
 // The SEO moat tracking street prices for the GPUs and AI systems that matter for local AI
 import { GPUS_DATA } from '../data/gpus.js';
 import { COMPARISON_PAIRS, comparePath } from '../data/comparisons.js';
-import { formatAffiliateUrl, AFFILIATE_LINK_REL } from '../config/affiliates.js';
+import { formatAffiliateUrl, AFFILIATE_LINK_REL, syncEbayLinksInRoot } from '../config/affiliates.js';
+import { getActiveEbayLocale, setStoredEbayLocale, renderEbayLocalePickerHtml } from '../utils/ebayLocale.js';
 import { preserveFocus } from '../utils/focus.js';
 import { gpuPath, shortGpuName } from '../routes.js';
 
@@ -54,20 +55,23 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
           <h1>Used GPU Price Tracker for Local AI</h1>
           <p>Estimated weekly from current eBay listings. Sorted by the metric that actually matters: <strong>Price per GB of VRAM</strong>.</p>
         </div>
-        <div class="tracker-filter-group">
-          <span class="filter-label">SORT BY:</span>
-          <button class="filter-btn ${sortBy === 'pricePerGb' ? 'active' : ''}" data-sort="pricePerGb" aria-pressed="${sortBy === 'pricePerGb'}">
-            $/GB VRAM ${sortBy === 'pricePerGb' ? (sortAsc ? '▲' : '▼') : ''}
-          </button>
-          <button class="filter-btn ${sortBy === 'price' ? 'active' : ''}" data-sort="price" aria-pressed="${sortBy === 'price'}">
-            Street Price ${sortBy === 'price' ? (sortAsc ? '▲' : '▼') : ''}
-          </button>
-          <button class="filter-btn ${sortBy === 'vram' ? 'active' : ''}" data-sort="vram" aria-pressed="${sortBy === 'vram'}">
-            VRAM ${sortBy === 'vram' ? (sortAsc ? '▲' : '▼') : ''}
-          </button>
-          <button class="filter-btn ${sortBy === 'bandwidth' ? 'active' : ''}" data-sort="bandwidth" aria-pressed="${sortBy === 'bandwidth'}">
-            Bandwidth ${sortBy === 'bandwidth' ? (sortAsc ? '▲' : '▼') : ''}
-          </button>
+        <div class="tracker-controls">
+          <div class="tracker-filter-group">
+            <span class="filter-label">SORT BY:</span>
+            <button class="filter-btn ${sortBy === 'pricePerGb' ? 'active' : ''}" data-sort="pricePerGb" aria-pressed="${sortBy === 'pricePerGb'}">
+              $/GB VRAM ${sortBy === 'pricePerGb' ? (sortAsc ? '▲' : '▼') : ''}
+            </button>
+            <button class="filter-btn ${sortBy === 'price' ? 'active' : ''}" data-sort="price" aria-pressed="${sortBy === 'price'}">
+              Street Price ${sortBy === 'price' ? (sortAsc ? '▲' : '▼') : ''}
+            </button>
+            <button class="filter-btn ${sortBy === 'vram' ? 'active' : ''}" data-sort="vram" aria-pressed="${sortBy === 'vram'}">
+              VRAM ${sortBy === 'vram' ? (sortAsc ? '▲' : '▼') : ''}
+            </button>
+            <button class="filter-btn ${sortBy === 'bandwidth' ? 'active' : ''}" data-sort="bandwidth" aria-pressed="${sortBy === 'bandwidth'}">
+              Bandwidth ${sortBy === 'bandwidth' ? (sortAsc ? '▲' : '▼') : ''}
+            </button>
+          </div>
+          ${renderEbayLocalePickerHtml({ id: 'tracker-ebay-locale-select' })}
         </div>
       </div>
 
@@ -256,6 +260,14 @@ export function createPriceTracker(container) {
   }
 
   function attachEvents() {
+    const localeSelect = container.querySelector('#tracker-ebay-locale-select');
+    if (localeSelect) {
+      localeSelect.addEventListener('change', (e) => {
+        const nextLocale = setStoredEbayLocale(e.target.value);
+        if (nextLocale) syncEbayLinksInRoot(container, nextLocale);
+      });
+    }
+
     // Sort buttons
     container.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -457,7 +469,9 @@ export function createPriceTracker(container) {
 
     // eBay Link
     const ebayLink = container.querySelector('#modal-ebay-link');
-    ebayLink.href = formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`);
+    ebayLink.setAttribute('data-ebay-base-url', gpu.ebaySoldUrl);
+    ebayLink.setAttribute('data-ebay-custom-id', `gpu-${gpu.id}`);
+    ebayLink.href = formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`, { locale: getActiveEbayLocale() });
     ebayLink.setAttribute('data-click-id', `gpu:${gpu.id}:modal-ebay-sold`);
     ebayLink.setAttribute('data-gpu-id', gpu.id);
 

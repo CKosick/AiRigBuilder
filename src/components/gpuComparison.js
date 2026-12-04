@@ -12,7 +12,7 @@ import { icon } from './icons.js';
 function renderGpuBuyActions(gpu) {
   return `
     <div class="compare-gpu-actions">
-      <a href="${formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`)}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay Sold" data-click-id="gpu:${gpu.id}:ebay-sold" data-gpu-id="${gpu.id}" data-link-kind="ebay-sold">
+      <a href="${formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`)}" data-ebay-base-url="${gpu.ebaySoldUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay Sold" data-click-id="gpu:${gpu.id}:ebay-sold" data-gpu-id="${gpu.id}" data-link-kind="ebay-sold">
         ${icon('search')}Check eBay Sold Listings →
       </a>
       ${gpu.amazonSearchUrl ? `

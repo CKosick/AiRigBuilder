@@ -1,5 +1,11 @@
 // src/config/affiliates.js
 // Affiliate program configuration and link attribution utilities
+import {
+  DEFAULT_EBAY_LOCALE,
+  getActiveEbayLocale,
+  getEbayLocaleConfig,
+  isEbayHost
+} from '../utils/ebayLocale.js';
 
 /**
  * Resolves an environment variable across browser/Vite (import.meta.env)
@@ -133,27 +139,34 @@ export function attachAmazonAffiliateTag(url, tag = AFFILIATE_CONFIG.amazonTag) 
 }
 
 /**
- * Attaches eBay Partner Network (EPN) affiliate tracking parameters to an eBay URL.
- * Appends: ?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=<campid>&toolid=10001&mkevt=1
+ * Attaches eBay Partner Network (EPN) affiliate tracking parameters to an eBay URL,
+ * rewriting the domain and regional EPN rotation/site IDs when a non-US locale is active
+ * while keeping the destination path and sold-listings query params intact.
  *
  * @param {string} url - Target eBay URL
  * @param {string} [campaignId] - Optional campaign ID override (defaults to AFFILIATE_CONFIG.ebayCampaignId)
  * @param {string} [customId] - Optional EPN customid (defaults to AFFILIATE_CONFIG.ebayCustomId)
+ * @param {{ locale?: string }} [options] - Optional locale override ('US' | 'UK' | 'DE' | 'CA' | 'AU')
  * @returns {string} Fully tracked eBay affiliate link
  */
 export function attachEbayAffiliateParams(
   url,
   campaignId = AFFILIATE_CONFIG.ebayCampaignId,
-  customId = AFFILIATE_CONFIG.ebayCustomId
+  customId = AFFILIATE_CONFIG.ebayCustomId,
+  options = {}
 ) {
   if (!url || url === '#' || !campaignId) return url;
   const resolvedCustomId = sanitizeEpnCustomId(customId || AFFILIATE_CONFIG.ebayCustomId);
+  const localeCfg = getEbayLocaleConfig(options?.locale || getActiveEbayLocale());
   try {
     const parsed = new URL(url);
-    if (parsed.hostname.includes('ebay.')) {
+    if (isEbayHost(parsed.hostname) || parsed.hostname.includes('ebay.')) {
+      if (isEbayHost(parsed.hostname)) {
+        parsed.hostname = localeCfg.domain;
+      }
       parsed.searchParams.set('mkcid', AFFILIATE_CONFIG.ebayParams.mkcid);
-      parsed.searchParams.set('mkrid', AFFILIATE_CONFIG.ebayParams.mkrid);
-      parsed.searchParams.set('siteid', AFFILIATE_CONFIG.ebayParams.siteid);
+      parsed.searchParams.set('mkrid', localeCfg.mkrid);
+      parsed.searchParams.set('siteid', localeCfg.siteid);
       parsed.searchParams.set('campid', campaignId);
       parsed.searchParams.set('toolid', AFFILIATE_CONFIG.ebayParams.toolid);
       parsed.searchParams.set('mkevt', AFFILIATE_CONFIG.ebayParams.mkevt);
@@ -167,7 +180,7 @@ export function attachEbayAffiliateParams(
     if (url.includes('ebay.')) {
       const sep = url.includes('?') ? '&' : '?';
       const customParam = resolvedCustomId ? `&customid=${encodeURIComponent(resolvedCustomId)}` : '';
-      return `${url}${sep}mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=${encodeURIComponent(campaignId)}&toolid=10001&mkevt=1${customParam}`;
+      return `${url}${sep}mkcid=1&mkrid=${encodeURIComponent(localeCfg.mkrid)}&siteid=${encodeURIComponent(localeCfg.siteid)}&campid=${encodeURIComponent(campaignId)}&toolid=10001&mkevt=1${customParam}`;
     }
     return url;
   }
@@ -179,14 +192,15 @@ export function attachEbayAffiliateParams(
  * @param {string} url - Target product or search URL
  * @param {string} [merchant] - Merchant name (e.g. 'Amazon', 'eBay Sold', 'B&H')
  * @param {string} [context] - Optional attribution context for EPN customid (e.g. 'build-llama-3.3-70b-tier-budget-used' or 'gpu-rtx-3090')
+ * @param {{ locale?: string }} [options] - Optional affiliate options (e.g. { locale: 'UK' })
  * @returns {string} Fully attributed affiliate link
  */
-export function formatAffiliateUrl(url, merchant = '', context = '') {
+export function formatAffiliateUrl(url, merchant = '', context = '', options = {}) {
   if (!url || url === '#') return url;
 
   // Domain-based check takes precedence to prevent mixed merchant mismatches
   if (url.includes('ebay.')) {
-    return attachEbayAffiliateParams(url, AFFILIATE_CONFIG.ebayCampaignId, context);
+    return attachEbayAffiliateParams(url, AFFILIATE_CONFIG.ebayCampaignId, context, options);
   }
   if (url.includes('amazon.')) {
     return attachAmazonAffiliateTag(url, AFFILIATE_CONFIG.amazonTag);
@@ -194,13 +208,40 @@ export function formatAffiliateUrl(url, merchant = '', context = '') {
 
   // Fallback to merchant string if URL does not specify a known domain
   if (merchant && merchant.toLowerCase().includes('ebay')) {
-    return attachEbayAffiliateParams(url, AFFILIATE_CONFIG.ebayCampaignId, context);
+    return attachEbayAffiliateParams(url, AFFILIATE_CONFIG.ebayCampaignId, context, options);
   }
   if (merchant && merchant.toLowerCase().includes('amazon')) {
     return attachAmazonAffiliateTag(url, AFFILIATE_CONFIG.amazonTag);
   }
 
   return url;
+}
+
+/**
+ * Updates all tracked eBay links and region pickers inside a DOM root to the active locale.
+ *
+ * @param {ParentNode | null | undefined} root
+ * @param {string} [locale]
+ */
+export function syncEbayLinksInRoot(root, locale = getActiveEbayLocale()) {
+  if (!root) return;
+  const resolved = getEbayLocaleConfig(locale || DEFAULT_EBAY_LOCALE).code;
+
+  if (typeof root.querySelectorAll === 'function') {
+    root.querySelectorAll('a[data-ebay-base-url]').forEach(link => {
+      const baseUrl = link.getAttribute('data-ebay-base-url');
+      const customId = link.getAttribute('data-ebay-custom-id') || '';
+      if (baseUrl) {
+        link.href = formatAffiliateUrl(baseUrl, 'eBay Sold', customId, { locale: resolved });
+      }
+    });
+
+    root.querySelectorAll('select[data-ebay-locale-picker]').forEach(select => {
+      if (select.value !== resolved) {
+        select.value = resolved;
+      }
+    });
+  }
 }
 
 export default AFFILIATE_CONFIG;

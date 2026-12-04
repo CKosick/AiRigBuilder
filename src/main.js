@@ -21,6 +21,8 @@ import { renderHomeFaqHtml } from './components/homeFaq.js';
 import { renderHomeHeroHtml } from './components/homeHero.js';
 import { parseRoute, legacyHashRoute, pageMeta, tabViewFor, buildPath, SECTIONS, DEFAULT_MODEL_ID } from './routes.js';
 import { initOutboundClickTracking } from './utils/clickTracker.js';
+import { syncEbayLinksInRoot } from './config/affiliates.js';
+import { getActiveEbayLocale } from './utils/ebayLocale.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initOutboundClickTracking(document);
@@ -289,4 +291,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   showRoute(route);
+  syncEbayLinksInRoot(document, getActiveEbayLocale());
+  window.addEventListener('airigbuilder:ebay-locale-change', (e) => {
+    syncEbayLinksInRoot(document, e.detail?.locale || getActiveEbayLocale());
+  });
 });
