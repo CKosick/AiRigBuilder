@@ -92,10 +92,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }, {
     initialModelId: route.modelId,
     isHome: Boolean(route.home),
+    initialSearch: route.view === 'builds' && !route.index ? window.location.search : '',
     // Picking a model gives the page its shareable /builds/:model URL (the home page for the default
-    // model) without adding history entries
-    onModelChange: (modelId) => {
-      if (route.view === 'builds') navigate(parseRoute(buildPath(modelId)), { replace: true, scroll: false });
+    // model) without adding history entries while preserving build-sheet settings
+    onModelChange: (modelId, search = '') => {
+      if (route.view === 'builds') {
+        navigate(parseRoute(buildPath(modelId)), { replace: true, scroll: false, search });
+      }
+    },
+    onStateChange: (search) => {
+      if (route.view === 'builds' && !route.index) {
+        const targetUrl = `${window.location.pathname}${search}`;
+        if (targetUrl !== `${window.location.pathname}${window.location.search}`) {
+          history.replaceState(null, '', targetUrl);
+        }
+      }
     }
   });
 
@@ -218,7 +229,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   tabButtons.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
-      navigate(routeForTab(btn.getAttribute('data-view')));
+      const next = routeForTab(btn.getAttribute('data-view'));
+      const search = next.view === 'builds' && !next.index ? modelPickerController.getSearchString() : '';
+      navigate(next, { search });
     });
 
     // Arrow keys / Home / End move between tabs (WAI-ARIA tabs pattern).
@@ -229,7 +242,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (next === undefined) return;
       e.preventDefault();
       tabButtons[next].focus();
-      navigate(routeForTab(tabButtons[next].getAttribute('data-view')), { replace: true });
+      const target = routeForTab(tabButtons[next].getAttribute('data-view'));
+      const search = target.view === 'builds' && !target.index ? modelPickerController.getSearchString() : '';
+      navigate(target, { replace: true, search });
     });
   });
 
@@ -255,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     navigate(next, { search: url.search });
     if (next.view === 'calculator') preloadFromSearch(url.search);
+    if (next.view === 'builds' && !next.index) modelPickerController.applySearch(url.search);
     document.getElementById('main-content').focus({ preventScroll: true });
   });
 
@@ -263,6 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const next = parseRoute(window.location.pathname) || parseRoute('/');
     showRoute(next);
     if (next.view === 'calculator') preloadFromSearch(window.location.search);
+    if (next.view === 'builds' && !next.index) modelPickerController.applySearch(window.location.search);
   });
 
   // In-page links to the old #section anchors still work

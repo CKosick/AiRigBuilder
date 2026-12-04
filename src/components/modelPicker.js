@@ -15,9 +15,16 @@ import { buildPartsListMarkdown } from '../utils/markdownExport.js';
 export { buildPartsListMarkdown } from '../utils/markdownExport.js';
 import { renderTierCloudCalloutHtml } from '../utils/cloudCallout.js';
 export { renderTierCloudCalloutHtml } from '../utils/cloudCallout.js';
+import {
+  CONTEXT_STEPS,
+  KV_PRECISION_OPTIONS,
+  BUILD_URL_DEFAULTS,
+  parseBuildSearchParams,
+  serializeBuildSearchParams,
+  buildShareableBuildUrl
+} from '../utils/buildShareUrl.js';
 
-export const CONTEXT_STEPS = [8, 16, 32, 64, 128];
-export const KV_PRECISION_OPTIONS = ['FP16', 'FP8', 'Q4'];
+export { CONTEXT_STEPS, KV_PRECISION_OPTIONS };
 export const KV_PRECISION_SCALES = {
   FP16: 1.0,
   FP8: 0.5,
@@ -42,17 +49,12 @@ const GENERIC_BADGES = {
 
 export const MODEL_PICKER_DEFAULTS = {
   activeModelId: DEFAULT_MODEL_ID,
-  activeTierId: null, // null = the model's default tier (first one it fits)
-  contextK: 8,
-  kvPrecision: 'FP16',
+  ...BUILD_URL_DEFAULTS, // activeTierId (null = default tier), contextK, kvPrecision, salesTaxRate, dailyUsageHours, kwhRate
   vramBudget: null, // GB; null = any. Shows models whose recommended VRAM fits
   codingOnly: false,
   searchQuery: '',
   showAllModels: false,
-  isHome: false, // the home hero is the page's h1, so the model name drops to h2 there
-  salesTaxRate: 7, // %
-  dailyUsageHours: 4, // hrs/day
-  kwhRate: 0.14 // $/kWh
+  isHome: false // the home hero is the page's h1, so the model name drops to h2 there
 };
 
 // "Runs well in" choices, compared with each model's recommendedVram (its sweet-spot quant)
@@ -403,6 +405,9 @@ export function renderModelPickerHtml(state = {}) {
           })()}</p>
         </div>
         <div class="build-quick-actions">
+          <button class="btn-secondary" id="btn-copy-build-link">
+            ${icon('link')}<span>Copy link</span>
+          </button>
           <button class="btn-secondary" id="btn-copy-parts-list">
             ${icon('copy')}<span>Copy parts list</span>
           </button>
@@ -514,22 +519,71 @@ export function renderModelPickerHtml(state = {}) {
   `;
 }
 
-export function createModelPicker(container, onNavigateToCalc, { initialModelId, isHome: initialIsHome = false, onModelChange } = {}) {
+export function createModelPicker(
+  container,
+  onNavigateToCalc,
+  { initialModelId, isHome: initialIsHome = false, initialSearch = '', onModelChange, onStateChange } = {}
+) {
   let activeModelId = BUILDS_DATA[initialModelId] ? initialModelId : MODEL_PICKER_DEFAULTS.activeModelId;
-  let activeTierId = MODEL_PICKER_DEFAULTS.activeTierId;
-  let contextK = MODEL_PICKER_DEFAULTS.contextK;
-  let kvPrecision = MODEL_PICKER_DEFAULTS.kvPrecision;
+  const initialBuildSheet = BUILDS_DATA[activeModelId] || BUILDS_DATA[DEFAULT_MODEL_ID];
+  const initialParsed = parseBuildSearchParams(initialSearch, {
+    validTierIds: initialBuildSheet.tiers.map(t => t.id)
+  });
+
+  let activeTierId = initialParsed.activeTierId;
+  let contextK = initialParsed.contextK;
+  let kvPrecision = initialParsed.kvPrecision;
   let vramBudget = MODEL_PICKER_DEFAULTS.vramBudget;
   let codingOnly = MODEL_PICKER_DEFAULTS.codingOnly;
   let searchQuery = MODEL_PICKER_DEFAULTS.searchQuery;
   let showAllModels = MODEL_PICKER_DEFAULTS.showAllModels;
   let isHome = initialIsHome;
-  let salesTaxRate = MODEL_PICKER_DEFAULTS.salesTaxRate;
-  let dailyUsageHours = MODEL_PICKER_DEFAULTS.dailyUsageHours;
-  let kwhRate = MODEL_PICKER_DEFAULTS.kwhRate;
+  let salesTaxRate = initialParsed.salesTaxRate;
+  let dailyUsageHours = initialParsed.dailyUsageHours;
+  let kwhRate = initialParsed.kwhRate;
 
   const currentBuild = () => findBuild(activeModelId, activeTierId);
   const computeCosts = (tier) => computeTierCosts(tier, { salesTaxRate, dailyUsageHours, kwhRate });
+  const currentUrlState = () => ({ activeTierId, contextK, kvPrecision, salesTaxRate, dailyUsageHours, kwhRate });
+  const currentSearchString = () => serializeBuildSearchParams(
+    currentUrlState(),
+    { defaultTierId: defaultTierId(currentBuild().buildSheet) }
+  );
+  const emitStateChange = () => {
+    if (onStateChange) onStateChange(currentSearchString());
+  };
+
+  function copyTextWithFallback(text, btn, idleHtml, copiedLabel) {
+    const doFallbackCopy = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        // ignore
+      }
+      return Promise.resolve();
+    };
+
+    const copyPromise = (navigator.clipboard && navigator.clipboard.writeText)
+      ? navigator.clipboard.writeText(text).catch(doFallbackCopy)
+      : doFallbackCopy();
+
+    Promise.resolve(copyPromise).finally(() => {
+      btn.innerHTML = `${icon('check')}<span>${copiedLabel}</span>`;
+      setTimeout(() => {
+        if (btn && document.contains(btn)) {
+          btn.innerHTML = idleHtml;
+        }
+      }, 2000);
+    });
+  }
 
   // Refreshes only the cost panel, so the sliders keep working mid-drag
   function updateCosts() {
@@ -539,6 +593,7 @@ export function createModelPicker(container, onNavigateToCalc, { initialModelId,
     container.querySelector('#kwh-label').textContent = `$${kwhRate.toFixed(2)} / kWh`;
     container.querySelector('#cost-breakdown').innerHTML = costBreakdownHtml(c, salesTaxRate);
     container.querySelector('#cost-total').innerHTML = totalHtml(c);
+    emitStateChange();
   }
 
   function render() {
@@ -559,6 +614,7 @@ export function createModelPicker(container, onNavigateToCalc, { initialModelId,
         if (c && c !== contextK) {
           contextK = c;
           render();
+          emitStateChange();
         }
       });
     });
@@ -570,6 +626,7 @@ export function createModelPicker(container, onNavigateToCalc, { initialModelId,
         if (kv && kv !== kvPrecision) {
           kvPrecision = kv;
           render();
+          emitStateChange();
         }
       });
     });
@@ -629,7 +686,7 @@ export function createModelPicker(container, onNavigateToCalc, { initialModelId,
         activeModelId = btn.getAttribute('data-model-id');
         activeTierId = null;
         render();
-        if (onModelChange) onModelChange(activeModelId);
+        if (onModelChange) onModelChange(activeModelId, currentSearchString());
       });
     });
 
@@ -638,6 +695,7 @@ export function createModelPicker(container, onNavigateToCalc, { initialModelId,
       const select = () => {
         activeTierId = card.getAttribute('data-tier-id');
         render();
+        emitStateChange();
       };
       card.addEventListener('click', select);
       // Cards are role="button", so Enter and Space must activate them
@@ -693,6 +751,25 @@ export function createModelPicker(container, onNavigateToCalc, { initialModelId,
       });
     }
 
+    // Copy Shareable Link
+    const btnCopyBuildLink = container.querySelector('#btn-copy-build-link');
+    if (btnCopyBuildLink) {
+      btnCopyBuildLink.addEventListener('click', () => {
+        const { buildSheet } = currentBuild();
+        const origin = typeof window !== 'undefined' && window.location ? window.location.origin : SITE_URL;
+        const shareUrl = buildShareableBuildUrl(activeModelId, currentUrlState(), {
+          origin,
+          defaultTierId: defaultTierId(buildSheet)
+        });
+        copyTextWithFallback(
+          shareUrl,
+          btnCopyBuildLink,
+          `${icon('link')}<span>Copy link</span>`,
+          'Link copied'
+        );
+      });
+    }
+
     // Copy Parts List Markdown
     const btnCopyPartsList = container.querySelector('#btn-copy-parts-list');
     if (btnCopyPartsList) {
@@ -715,36 +792,12 @@ export function createModelPicker(container, onNavigateToCalc, { initialModelId,
         const tierToExport = { ...currentTier, fit, speedLine };
         const canonicalUrl = `${SITE_URL}${buildPath(activeModelId)}`;
         const md = buildPartsListMarkdown(currentModel, tierToExport, canonicalUrl);
-
-        const doFallbackCopy = () => {
-          try {
-            const ta = document.createElement('textarea');
-            ta.value = md;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          } catch {
-            // ignore
-          }
-          return Promise.resolve();
-        };
-
-        const copyPromise = (navigator.clipboard && navigator.clipboard.writeText)
-          ? navigator.clipboard.writeText(md).catch(doFallbackCopy)
-          : doFallbackCopy();
-
-        Promise.resolve(copyPromise).finally(() => {
-          btnCopyPartsList.innerHTML = `${icon('check')}<span>Copied</span>`;
-          setTimeout(() => {
-            if (btnCopyPartsList) {
-              btnCopyPartsList.innerHTML = `${icon('copy')}<span>Copy parts list</span>`;
-            }
-          }, 2000);
-        });
+        copyTextWithFallback(
+          md,
+          btnCopyPartsList,
+          `${icon('copy')}<span>Copy parts list</span>`,
+          'Copied'
+        );
       });
     }
   }
@@ -772,6 +825,18 @@ export function createModelPicker(container, onNavigateToCalc, { initialModelId,
 
   return {
     getModelId: () => activeModelId,
+    getSearchString: currentSearchString,
+    applySearch: (search = '') => {
+      const sheet = BUILDS_DATA[activeModelId] || BUILDS_DATA[DEFAULT_MODEL_ID];
+      const parsed = parseBuildSearchParams(search, { validTierIds: sheet.tiers.map(t => t.id) });
+      activeTierId = parsed.activeTierId;
+      contextK = parsed.contextK;
+      kvPrecision = parsed.kvPrecision;
+      salesTaxRate = parsed.salesTaxRate;
+      dailyUsageHours = parsed.dailyUsageHours;
+      kwhRate = parsed.kwhRate;
+      render();
+    },
     // home: whether the page is / (the model name is then an h2 under the hero's h1)
     selectModel: (modelId, { home = isHome } = {}) => {
       if (modelId === activeModelId && home === isHome) return;
