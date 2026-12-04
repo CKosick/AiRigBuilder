@@ -218,7 +218,7 @@ export const BUILDS_DATA = {
         type: 'new',
         accentColor: '#8b5cf6', // purple
         headline: 'Turnkey Apple Mac Studio M2 Ultra (64GB Unified Memory)',
-        rigSummary: 'Apple Mac Studio M2 Ultra with 64GB unified memory (48GB usable for GPU/Metal, 800 GB/s bandwidth). Zero multi-GPU cabling, 140W whisper-quiet power draw.',
+        rigSummary: 'Apple Mac Studio M2 Ultra with 64GB unified memory (48GB usable by default under macOS Metal, which the fit math uses; 56GB+ is reachable by raising iogpu.wired_limit_mb), 800 GB/s memory bandwidth, and quiet single-box operation.',
         memoryGb: 48,
         bandwidthGbs: 800,
 

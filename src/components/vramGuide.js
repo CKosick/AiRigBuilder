@@ -147,7 +147,7 @@ export function renderVramGuideHtml(vramGb) {
       </div>
 
       <nav class="vram-nav-pills" aria-label="VRAM budget pages">
-        <span class="filter-label">VRAM BUDGETS:</span>
+        <span class="filter-label">VRAM budgets:</span>
         ${VRAM_BUDGETS.map(gb => {
           const isActive = gb === spec.vramGb;
           return `<a href="${vramPath(gb)}" class="vram-pill${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''}>${gb} GB</a>`;

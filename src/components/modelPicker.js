@@ -142,7 +142,7 @@ function costBreakdownHtml(c, salesTaxRate) {
 
 function totalHtml(c) {
   return `
-          <div class="total-equity-label">True 1st-Year Total Cost</div>
+          <div class="total-equity-label">First-year total cost</div>
           <div class="total-equity-number">$${c.firstYearTrueTotal.toLocaleString()}</div>
           <div class="total-equity-sub">Parts ($${c.partsSubtotal}) + Tax ($${c.taxAmount}) + 1-Yr Power ($${c.firstYearPowerCost})</div>
           <div class="part-prices-as-of">Part prices checked ${PART_PRICES_AS_OF}</div>
@@ -488,7 +488,7 @@ export function renderModelPickerHtml(state = {}) {
       <div class="true-cost-panel">
         <div class="cost-adjusters">
           <div class="cost-engine-title">
-            ${icon('calculator')}True Total Ownership Cost Engine
+            ${icon('calculator')}Total cost of ownership
           </div>
           
           <div class="slider-group">

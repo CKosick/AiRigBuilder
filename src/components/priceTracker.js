@@ -57,7 +57,7 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
         </div>
         <div class="tracker-controls">
           <div class="tracker-filter-group">
-            <span class="filter-label">SORT BY:</span>
+            <span class="filter-label">Sort by:</span>
             <button class="filter-btn ${sortBy === 'pricePerGb' ? 'active' : ''}" data-sort="pricePerGb" aria-pressed="${sortBy === 'pricePerGb'}">
               $/GB VRAM ${sortBy === 'pricePerGb' ? (sortAsc ? '▲' : '▼') : ''}
             </button>
@@ -150,8 +150,8 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
       <div class="price-alert-banner">
         <div class="price-alert-content">
           <div class="price-alert-header">
-            <div class="price-alert-badge">${icon('bell')}Instant Price-Drop Alerts</div>
-            <h3>Never overpay for local AI VRAM</h3>
+            <div class="price-alert-badge">${icon('bell')}Price-drop alerts</div>
+            <h3>Get notified when a GPU hits your target price</h3>
             <p>Select any tracked GPU and your target price. When our weekly price estimate drops to or below your target, we'll send a one-time notification email (alerts are checked daily). Resend double opt-in, zero spam, instant unsubscribe.</p>
           </div>
           <form class="price-alert-form" id="tracker-alert-form">

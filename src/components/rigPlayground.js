@@ -492,7 +492,7 @@ export function renderRigPlaygroundHtml(state = {}) {
       ` : (picks.mostUnlocked ? `
         <div class="playground-upgrade-section">
           <div class="selector-label">
-            <span>Upgrade Engine: Best Single-Card Additions</span>
+            <span>Single-card upgrade options</span>
             <span class="selector-note">Adding one same-vendor discrete card from the tracker. A mixed add sums VRAM and uses the slower card's bandwidth (conservative assumption).</span>
           </div>
 
