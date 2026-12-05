@@ -173,7 +173,7 @@ export function renderCommandPaletteHtml() {
             aria-controls="cmdk-list"
             aria-activedescendant=""
           />
-          <kbd class="cmdk-kbd-esc">ESC</kbd>
+          <kbd class="cmdk-kbd-esc">Esc</kbd>
         </div>
         <div id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Search results"></div>
         <div class="cmdk-footer">

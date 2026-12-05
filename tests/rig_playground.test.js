@@ -197,7 +197,7 @@ describe('Rig Playground: Integrated Systems', () => {
     const html = renderRigPlaygroundHtml({ gpuId: 'mac-studio-m2-ultra', count: 1 });
     assert.ok(html.includes('Integrated Architecture:'));
     assert.ok(html.includes('does not accept add-in PCIe GPU upgrades'));
-    assert.ok(!html.includes('Upgrade Engine: Best Single-Card Additions'));
+    assert.ok(!html.includes('Single-card upgrade options'));
   });
 });
 
@@ -240,7 +240,7 @@ describe('Rig Playground: Prerendered HTML Output', () => {
     assert.ok(html.includes(`value="${CUSTOM_UNIFIED_ID}">Custom unified memory (enter your own)</option>`));
     assert.ok(html.includes('Runs on your rig ('));
     assert.ok(html.includes("Doesn't fit ("));
-    assert.ok(html.includes('Upgrade Engine: Best Single-Card Additions'));
+    assert.ok(html.includes('Single-card upgrade options'));
   });
 });
 
@@ -288,7 +288,7 @@ describe('Rig Playground: Custom Unified-Memory Configuration', () => {
 
     // Verify treated as integrated system: locked count, no upgrade engine/PSU/checklist, unified note present
     assert.ok(customHtml.includes('1 (Locked Integrated System)'));
-    assert.ok(!customHtml.includes('Upgrade Engine: Best Single-Card Additions'));
+    assert.ok(!customHtml.includes('Single-card upgrade options'));
     assert.ok(!customHtml.includes('Recommended power supply'));
     assert.ok(!customHtml.includes('Multi-Card Upgrade Checklist'));
     assert.ok(customHtml.includes('Integrated Architecture:'));
@@ -312,12 +312,12 @@ describe('Rig Playground: Custom Unified-Memory Configuration', () => {
   it('restores normal sections (count control and upgrades) when switching from custom entry back to a catalog GPU', () => {
     const customHtml = renderRigPlaygroundHtml({ gpuId: CUSTOM_UNIFIED_ID });
     assert.ok(customHtml.includes('id="playground-custom-unified-panel"'));
-    assert.ok(!customHtml.includes('Upgrade Engine: Best Single-Card Additions'));
+    assert.ok(!customHtml.includes('Single-card upgrade options'));
 
     const discreteHtml = renderRigPlaygroundHtml({ gpuId: 'rtx-3090', count: 1 });
     assert.ok(!discreteHtml.includes('id="playground-custom-unified-panel"'));
     assert.ok(discreteHtml.includes('aria-label="GPU card count"'));
-    assert.ok(discreteHtml.includes('Upgrade Engine: Best Single-Card Additions'));
+    assert.ok(discreteHtml.includes('Single-card upgrade options'));
     assert.ok(discreteHtml.includes('Recommended power supply'));
   });
 });
@@ -540,7 +540,7 @@ describe('Rig Playground: Phone Length & Polish (Group Split, Sticky Summary, Pi
     assert.ok(html256.includes('1200 GB/s'));
     assert.ok(html256.includes(`>67 / ${MODELS_DATA.length}</strong>`));
     assert.ok(html256.includes('1 (Locked Integrated System)'));
-    assert.ok(!html256.includes('Upgrade Engine: Best Single-Card Additions'));
+    assert.ok(!html256.includes('Single-card upgrade options'));
 
     const html512 = renderRigPlaygroundHtml({ gpuId: TIER_MAC_M5_ULTRA_512.id });
     assert.ok(html512.includes('384 GB'));
@@ -548,7 +548,7 @@ describe('Rig Playground: Phone Length & Polish (Group Split, Sticky Summary, Pi
     assert.ok(html512.includes(`>${MODELS_DATA.length} / ${MODELS_DATA.length}</strong>`));
     assert.ok(html512.includes(`All ${MODELS_DATA.length} models fit in this configuration!`));
     assert.ok(html512.includes('1 (Locked Integrated System)'));
-    assert.ok(!html512.includes('Upgrade Engine: Best Single-Card Additions'));
+    assert.ok(!html512.includes('Single-card upgrade options'));
   });
 
   it('uses live MODELS_DATA.length in intro, Catalog Fit fraction, and empty no-fit message (no stale 56)', () => {
