@@ -80,7 +80,45 @@ export const GPUS_DATA = [
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+3090+24GB",
     "priceSampleCount": 15,
     "priceWindowStart": "2026-05-17",
-    "priceWindowEnd": "2026-12-02"
+    "priceWindowEnd": "2026-12-02",
+    "buyingChecklist": {
+      "intro": "Card-specific inspection and installation checks before buying or installing a used RTX 3090 for local LLM inference.",
+      "items": [
+        {
+          "title": "Plan PSU headroom for 350W TDP and transient spikes",
+          "detail": "Budget an ATX 3.0 / 3.1 PSU rated 850W+ for one card or 1200W–1600W for dual 3090s, using separate dedicated 8-pin PCIe cables (never daisy-chained pigtails)."
+        },
+        {
+          "title": "Check rear GDDR6X memory temperatures (thermal pad refresh)",
+          "detail": "The RTX 3090 mounts 12 of its 24 VRAM chips on the back of the PCB. Under sustained token generation, memory junction temps can throttle unless the rear thermal pads are intact."
+        },
+        {
+          "title": "Measure 3-slot spacing for dual-card builds",
+          "detail": "Most partner coolers are 2.7 to 3 slots thick. If your motherboard lacks a 3-slot gap between x16 slots, plan a shielded PCIe 4.0 x16 riser cable or external bracket."
+        },
+        {
+          "title": "Verify 24GB VRAM and full PCIe link width on arrival",
+          "detail": "Check GPU-Z or nvidia-smi under load for 24,576 MiB GDDR6X, PCIe 4.0 x16 negotiation, and all three fans spinning without bearing rattle."
+        }
+      ],
+      "accessories": [
+        {
+          "label": "Gelid GP-Extreme thermal pads (1.5mm / 2.0mm)",
+          "url": "https://www.amazon.com/s?k=Gelid+GP-Extreme+thermal+pad+1.5mm+2mm",
+          "merchant": "Amazon"
+        },
+        {
+          "label": "PCIe 4.0 x16 shielded riser cable",
+          "url": "https://www.amazon.com/s?k=PCIe+4.0+x16+riser+cable",
+          "merchant": "Amazon"
+        },
+        {
+          "label": "1000W+ ATX 3.0 / 3.1 modular PSU",
+          "url": "https://www.amazon.com/s?k=1000W+ATX+3.0+power+supply",
+          "merchant": "Amazon"
+        }
+      ]
+    }
   },
   {
     "id": "rtx-4090",
@@ -161,7 +199,40 @@ export const GPUS_DATA = [
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+4090+24GB",
     "priceSampleCount": 21,
     "priceWindowStart": "2026-05-11",
-    "priceWindowEnd": "2026-12-02"
+    "priceWindowEnd": "2026-12-02",
+    "buyingChecklist": {
+      "intro": "Key inspection checks for buying a used RTX 4090 (connector safety, board integrity, and physical clearance).",
+      "items": [
+        {
+          "title": "Inspect the 12VHPWR / 12V-2x6 power header for heat marks",
+          "detail": "Check both the card's 16-pin receptacle and seller photos for discolored or melted plastic. Use a native ATX 3.1 12V-2x6 cable seated flush with zero sharp bend within 35mm."
+        },
+        {
+          "title": "Verify genuine AD102 core and 24GB GDDR6X on delivery",
+          "detail": "Used market scams occasionally harvest 4090 dies and VRAM onto donor PCBs. Confirm full 24GB VRAM, 16,384 shaders, and real compute load in GPU-Z before closing buyer protection."
+        },
+        {
+          "title": "Check 3.5+ slot thickness and 336mm+ case length",
+          "detail": "Most flagship 4090 coolers span 3.5 slots and exceed 335mm in length; plan a rigid GPU anti-sag bracket to protect the PCIe finger from cracking."
+        },
+        {
+          "title": "Size an 850W–1000W ATX 3.0 / 3.1 PSU",
+          "detail": "The 450W TDP pairs cleanly with an 850W+ ATX 3.0/3.1 unit carrying a native 600W 12V-2x6 cable."
+        }
+      ],
+      "accessories": [
+        {
+          "label": "ATX 3.1 PSU with native 12V-2x6 cable",
+          "url": "https://www.amazon.com/s?k=1000W+ATX+3.1+power+supply+12V-2x6",
+          "merchant": "Amazon"
+        },
+        {
+          "label": "Adjustable GPU anti-sag support bracket",
+          "url": "https://www.amazon.com/s?k=GPU+support+bracket",
+          "merchant": "Amazon"
+        }
+      ]
+    }
   },
   {
     "id": "rx-7900-xtx",
@@ -320,7 +391,36 @@ export const GPUS_DATA = [
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+4060+Ti+16GB",
     "priceSampleCount": 8,
     "priceWindowStart": "2026-05-03",
-    "priceWindowEnd": "2026-11-30"
+    "priceWindowEnd": "2026-11-30",
+    "buyingChecklist": {
+      "intro": "Checks before buying a used RTX 4060 Ti 16GB so you don't end up with the 8GB model or bandwidth-starved risers.",
+      "items": [
+        {
+          "title": "Confirm 16GB (not 8GB) on box sticker and in nvidia-smi",
+          "detail": "The 8GB and 16GB RTX 4060 Ti share nearly identical coolers and names. Require a photo of the rear serial/VRAM label and confirm 16,380 MiB in GPU-Z or nvidia-smi."
+        },
+        {
+          "title": "Check PCIe 4.0 x8 slot speed (avoid PCIe 3.0 x4)",
+          "detail": "The RTX 4060 Ti uses a physically wired x8 PCIe 4.0 interface. On older PCIe 3.0 boards or chipset x4 slots, model weight loading into VRAM takes roughly twice as long."
+        },
+        {
+          "title": "Size a 550W+ PSU with a standard 8-pin PCIe lead",
+          "detail": "At 165W TDP, nearly any quality 550W–650W 80+ Gold unit works cleanly over a single 8-pin connector—no 12VHPWR adapter needed on most models."
+        }
+      ],
+      "accessories": [
+        {
+          "label": "650W 80+ Gold PSU",
+          "url": "https://www.amazon.com/s?k=650W+80+Plus+Gold+power+supply",
+          "merchant": "Amazon"
+        },
+        {
+          "label": "PCIe 4.0 shielded riser cable",
+          "url": "https://www.amazon.com/s?k=PCIe+4.0+x16+riser+cable",
+          "merchant": "Amazon"
+        }
+      ]
+    }
   },
   {
     "id": "rtx-3060-12gb",
@@ -399,7 +499,36 @@ export const GPUS_DATA = [
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+3060+12GB",
     "priceSampleCount": 56,
     "priceWindowStart": "2026-05-25",
-    "priceWindowEnd": "2026-12-03"
+    "priceWindowEnd": "2026-12-03",
+    "buyingChecklist": {
+      "intro": "Used RTX 3060 12GB checks to avoid the 8GB 128-bit variant and ex-mining wear.",
+      "items": [
+        {
+          "title": "Verify 12GB / 192-bit SKU (avoid the 8GB 128-bit cut-down card)",
+          "detail": "NVIDIA sold both 12GB (192-bit) and slower 8GB (128-bit) RTX 3060 SKUs under the same name. Confirm 12,288 MiB GDDR6 and 360 GB/s bus in GPU-Z."
+        },
+        {
+          "title": "Check fan bearings and core thermals under 170W load",
+          "detail": "Listen for coil whine or worn sleeve bearings on older twin-fan cards; a quick stress run should settle cleanly under ~75°C core."
+        },
+        {
+          "title": "Verify single 8-pin PCIe power on a 550W+ PSU",
+          "detail": "Most dual-fan 3060 12GB models fit compact 2-slot micro-ATX chassis and run off a single 8-pin PCIe power connector."
+        }
+      ],
+      "accessories": [
+        {
+          "label": "650W 80+ Gold ATX PSU",
+          "url": "https://www.amazon.com/s?k=650W+80+Plus+Gold+power+supply",
+          "merchant": "Amazon"
+        },
+        {
+          "label": "High-conductivity thermal paste",
+          "url": "https://www.amazon.com/s?k=Arctic+MX-6+thermal+paste",
+          "merchant": "Amazon"
+        }
+      ]
+    }
   },
   {
     "id": "tesla-p40",
@@ -843,7 +972,40 @@ export const GPUS_DATA = [
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+5090+32GB",
     "priceSampleCount": 58,
     "priceWindowStart": "2026-04-20",
-    "priceWindowEnd": "2026-12-03"
+    "priceWindowEnd": "2026-12-03",
+    "buyingChecklist": {
+      "intro": "RTX 5090 cards draw up to 575W over a single 12V-2x6 cable and sell well above MSRP; verify silicon integrity and power delivery immediately.",
+      "items": [
+        {
+          "title": "Native 600W 12V-2x6 ATX 3.1 PSU",
+          "detail": "575W board power leaves zero margin for loose sense pins or daisy-chained 8-pin adapters. Use a dedicated 600W 12V-2x6 cable seated flush to the latch."
+        },
+        {
+          "title": "Verify all 176 ROPs and 32GB GDDR7 in GPU-Z",
+          "detail": "Early Blackwell batches shipped with missing ROPs and fake listings swap GB202 dies. Check GPU-Z for 176 ROPs, 32GB GDDR7, and full PCIe 5.0 x16 link width on arrival."
+        },
+        {
+          "title": "3.5-slot chassis clearance and sag support",
+          "detail": "Most AIB RTX 5090 coolers exceed 340mm length and 3.5 slots; Founders Edition models use flow-through cooling that dumps heat directly toward CPU towers and top radiators."
+        },
+        {
+          "title": "Original receipt and board serial match",
+          "detail": "At $5,000+ street prices, confirm the PCB/backplate serial matches the box and request proof of purchase for transferable warranty coverage where supported."
+        }
+      ],
+      "accessories": [
+        {
+          "label": "1200W ATX 3.1 PSU with 600W 12V-2x6",
+          "url": "https://www.amazon.com/s?k=1200W+ATX+3.1+PSU+12V-2x6",
+          "merchant": "Amazon"
+        },
+        {
+          "label": "GPU anti-sag support bracket",
+          "url": "https://www.amazon.com/s?k=GPU+anti+sag+support+bracket",
+          "merchant": "Amazon"
+        }
+      ]
+    }
   },
   {
     "id": "rtx-5080",

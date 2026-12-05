@@ -12,6 +12,7 @@ import { gpuPath, shortGpuName } from '../routes.js';
 import { getComparisonsForGpu, comparePath } from '../data/comparisons.js';
 import { getVramBudgetsForGpu, vramPath } from '../data/vramBudgets.js';
 import { drawPriceHistoryChart } from './priceHistoryChart.js';
+import { renderBuyingChecklistHtml } from './buyingChecklist.js';
 import { icon } from './icons.js';
 
 const formatDate = (iso) => new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -164,6 +165,8 @@ export function renderGpuDetailHtml(gpu) {
           <ul>${gpu.cons.map(c => `<li>${c}</li>`).join('')}</ul>
         </section>
       </div>
+
+      ${renderBuyingChecklistHtml(gpu)}
 
       <section class="gpu-detail-card" aria-labelledby="gpu-history-title">
         <h3 id="gpu-history-title">${shortGpuName(gpu)} Price History</h3>
