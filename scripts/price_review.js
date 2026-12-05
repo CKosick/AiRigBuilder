@@ -32,7 +32,7 @@ export const GLOBAL_EXCLUDE_TERMS = [
   'non-working', 'non working', 'non-functional', 'non functional',
   'dead', 'no video', 'does not boot', 'overheating', 'rust',
   'board only', 'cooler only', 'box only', 'heatsink only', 'shroud only',
-  'nvlink', 'bridge',
+  'nvlink', 'bridge', 'untested',
   'gaming pc', 'gaming desktop', 'custom pc', 'desktop pc',
   'lot of' // multi-card lots: the price covers several cards
 ];
@@ -159,6 +159,29 @@ export function dedupeListings(listings) {
 const pick = (sorted, q) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))];
 
 /**
+ * Computes earliest and latest sold dates (YYYY-MM-DD, UTC) from a list of usable listings.
+ * Returns { soldWindowStart: null, soldWindowEnd: null } when no listing carries a parseable soldDate.
+ */
+export function computeSoldWindow(listings) {
+  const timestamps = (listings || [])
+    .map(l => {
+      if (!l || !l.soldDate) return NaN;
+      const cleaned = String(l.soldDate).replace(/^(?:Sold|Ended)\s+/i, '').trim();
+      return cleaned ? Date.parse(`${cleaned} UTC`) : NaN;
+    })
+    .filter(Number.isFinite)
+    .sort((a, b) => a - b);
+
+  if (timestamps.length === 0) {
+    return { soldWindowStart: null, soldWindowEnd: null };
+  }
+  return {
+    soldWindowStart: new Date(timestamps[0]).toISOString().slice(0, 10),
+    soldWindowEnd: new Date(timestamps[timestamps.length - 1]).toISOString().slice(0, 10)
+  };
+}
+
+/**
  * The review card for one GPU.
  * source: 'REAL_EBAY_SOLD' (sold prices, used as they are) or an active-listings source
  * ('EBAY_BROWSE_API', 'REAL_EBAY_ACTIVE_COMPS'), whose asking prices get the ASKING_TO_SOLD spread.
@@ -177,6 +200,8 @@ export function priceCard(target, rawListings, source, { error } = {}) {
       changePct: 0,
       status: STATUS.NO_DATA,
       source: 'NO_DATA',
+      soldWindowStart: null,
+      soldWindowEnd: null,
       notes: `Only ${listings.length} usable listing${listings.length === 1 ? '' : 's'}${error ? ` (${error})` : ''}; no change proposed. Needs at least ${MIN_LISTINGS}.`,
       recentSamples: listings.slice(0, 5)
     };
@@ -203,6 +228,7 @@ export function priceCard(target, rawListings, source, { error } = {}) {
     changePct,
     status,
     source,
+    ...computeSoldWindow(listings),
     notes: spread === 1
       ? `${listings.length} sold listings (median $${median}).`
       : `${listings.length} active Buy-It-Now listings (median asking $${median}, -${Math.round((1 - ASKING_TO_SOLD) * 100)}% to estimate sold price).`,

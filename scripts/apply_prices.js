@@ -22,6 +22,35 @@ const AUDIT_LOG_FILE = path.join(ROOT_DIR, 'data', 'price_history_log.json');
  * against the approved GPU price updates. Exported so tests can verify every
  * tracked GPU row matches and stays in sync.
  */
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Persists usable sample count and earliest/latest sold-listing window dates onto a GPU record,
+ * clearing stale metadata when the applied review update lacks valid values.
+ */
+export function applyCardSampleMetadata(gpu, update) {
+  if (!gpu || typeof gpu !== 'object') return gpu;
+
+  if (Number.isInteger(update?.sampleCount) && update.sampleCount > 0) {
+    gpu.priceSampleCount = update.sampleCount;
+  } else {
+    delete gpu.priceSampleCount;
+  }
+
+  if (
+    typeof update?.soldWindowStart === 'string' && ISO_DATE_RE.test(update.soldWindowStart) &&
+    typeof update?.soldWindowEnd === 'string' && ISO_DATE_RE.test(update.soldWindowEnd)
+  ) {
+    gpu.priceWindowStart = update.soldWindowStart;
+    gpu.priceWindowEnd = update.soldWindowEnd;
+  } else {
+    delete gpu.priceWindowStart;
+    delete gpu.priceWindowEnd;
+  }
+
+  return gpu;
+}
+
 export function syncBuildsGpuPrices(buildsContent, approvedCards) {
   const byId = new Map(approvedCards.map(c => [c.id, c]));
   let content = buildsContent;
@@ -117,6 +146,7 @@ export async function applyPrices() {
 
     // One history point per month: update this month's point, or start a new one
     gpu.history = recordMonthlyPrice(gpu.history || [], newPrice);
+    applyCardSampleMetadata(gpu, update);
 
     appliedSummary.push({
       id: gpu.id,

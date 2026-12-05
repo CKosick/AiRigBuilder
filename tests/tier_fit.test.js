@@ -200,7 +200,7 @@ describe('New hardware tiers fit outcomes and price-sync', () => {
       assert.equal(offload.fit.quantVram, expectedVram);
       assert.equal(offload.fit.contextLabel, '32K+');
       const offloadTotal = offload.parts.reduce((sum, p) => sum + (p.price || 0), 0);
-      assert.equal(offloadTotal, 7900, `${id} tier-ram-offload parts total is $7,900`);
+      assert.equal(offloadTotal, 7885, `${id} tier-ram-offload parts total is $7,885`);
       assert.equal(cheapestFittingTotal(sheet), offloadTotal, `${id} cheapestFittingTotal equals tier-ram-offload parts total ($${offloadTotal})`);
 
       // Verify M5 Ultra tiers fit as well
@@ -262,7 +262,7 @@ describe('New hardware tiers fit outcomes and price-sync', () => {
         assert.equal(t512.fit.status, 'fits', `${id} M5 Ultra 512GB fits recommended quant`);
 
         // RAM offload remains the cheapest fitting rig
-        assert.equal(cheapestFittingTotal(sheet), 7900, `${id} cheapest fitting tier is RAM offload at $7,900`);
+        assert.equal(cheapestFittingTotal(sheet), 7885, `${id} cheapest fitting tier is RAM offload at $7,885`);
       }
     }
 

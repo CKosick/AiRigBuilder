@@ -84,11 +84,11 @@ describe('Cloud rental callout on tier cards', () => {
   });
 
   it('formats rental-fees equivalence across <12m (1 decimal), 12-60m (whole months), and >60m (more than 5 years)', () => {
-    // Golden Llama 3.3 70B budget dual-3090 tier ($3,310 at $0.42/hr -> > 60 months)
+    // Golden Llama 3.3 70B budget dual-3090 tier ($3,280 at $0.42/hr -> > 60 months)
     const llamaBudget = BUILDS_DATA['llama-3.3-70b'].tiers.find(t => t.id === 'tier-budget-used');
     const llamaCallout = getTierCloudCallout(llamaBudget);
-    assert.equal(llamaCallout.tierTotal, 3310);
-    assert.equal(Math.round(llamaCallout.rawMonths), 65);
+    assert.equal(llamaCallout.tierTotal, 3280);
+    assert.equal(Math.round(llamaCallout.rawMonths), 64);
     assert.equal(
       llamaCallout.line,
       "Rent the same GPUs instead: this rig's price equals more than 5 years of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."

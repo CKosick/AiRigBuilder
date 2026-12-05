@@ -6,6 +6,7 @@ import { getActiveEbayLocale, setStoredEbayLocale, renderEbayLocalePickerHtml } 
 import { fillMonthGaps, historyGapBetween } from '../utils/priceHistory.js';
 import { trendBadgeHtml } from '../utils/priceTrends.js';
 import { formatBuyTimingVerdict } from '../utils/buyTimingVerdict.js';
+import { formatPriceSampleLine } from '../utils/priceSampleLine.js';
 import { gpuSummary } from '../utils/siteFacts.js';
 import { gpuPath, shortGpuName } from '../routes.js';
 import { getComparisonsForGpu, comparePath } from '../data/comparisons.js';
@@ -59,6 +60,7 @@ function renderGpuVramGuidesSection(gpu) {
 export function renderGpuDetailHtml(gpu) {
   const { missingMonths } = fillMonthGaps(gpu.history);
   const verdict = formatBuyTimingVerdict(gpu);
+  const sampleLine = formatPriceSampleLine(gpu);
   const historyRows = [...gpu.history].reverse().map((h, i, rows) => {
     const prev = rows[i + 1];
     const change = prev ? h.price - prev.price : null;
@@ -110,6 +112,7 @@ export function renderGpuDetailHtml(gpu) {
           <div class="kpi-label">Avg Used Street Price</div>
           <div class="kpi-value">$${gpu.usedStreetPrice.toLocaleString('en-US')}</div>
           <div class="kpi-sub">Estimated from current eBay listings</div>
+          ${sampleLine ? `<div class="kpi-sub gpu-price-sample">${sampleLine}</div>` : ''}
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Typical Range</div>

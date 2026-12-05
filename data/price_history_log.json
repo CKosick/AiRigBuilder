@@ -1272,5 +1272,162 @@
         "pricePerGb": 46.04
       }
     ]
+  },
+  {
+    "appliedAt": "2026-12-05T02:18:18.248Z",
+    "updates": [
+      {
+        "id": "rtx-3090",
+        "name": "NVIDIA GeForce RTX 3090",
+        "oldPrice": 910,
+        "newPrice": 895,
+        "diff": -15,
+        "pricePerGb": 37.29
+      },
+      {
+        "id": "rtx-4090",
+        "name": "NVIDIA GeForce RTX 4090",
+        "oldPrice": 1750,
+        "newPrice": 2000,
+        "diff": 250,
+        "pricePerGb": 83.33
+      },
+      {
+        "id": "rx-7900-xtx",
+        "name": "AMD Radeon RX 7900 XTX",
+        "oldPrice": 1199,
+        "newPrice": 1200,
+        "diff": 1,
+        "pricePerGb": 50
+      },
+      {
+        "id": "rtx-4060-ti-16gb",
+        "name": "NVIDIA GeForce RTX 4060 Ti 16GB",
+        "oldPrice": 499,
+        "newPrice": 485,
+        "diff": -14,
+        "pricePerGb": 30.31
+      },
+      {
+        "id": "rtx-3060-12gb",
+        "name": "NVIDIA GeForce RTX 3060 12GB",
+        "oldPrice": 325,
+        "newPrice": 345,
+        "diff": 20,
+        "pricePerGb": 28.75
+      },
+      {
+        "id": "tesla-p40",
+        "name": "NVIDIA Tesla P40 24GB",
+        "oldPrice": 299,
+        "newPrice": 299,
+        "diff": 0,
+        "pricePerGb": 12.46
+      },
+      {
+        "id": "rtx-4080-super",
+        "name": "NVIDIA GeForce RTX 4080 Super 16GB",
+        "oldPrice": 1250,
+        "newPrice": 1300,
+        "diff": 50,
+        "pricePerGb": 81.25
+      },
+      {
+        "id": "rtx-3080-10gb",
+        "name": "NVIDIA GeForce RTX 3080 10GB",
+        "oldPrice": 419,
+        "newPrice": 450,
+        "diff": 31,
+        "pricePerGb": 45
+      },
+      {
+        "id": "rtx-a5000",
+        "name": "NVIDIA RTX A5000 24GB",
+        "oldPrice": 1505,
+        "newPrice": 2200,
+        "diff": 695,
+        "pricePerGb": 91.67
+      },
+      {
+        "id": "mac-studio-m2-ultra",
+        "name": "Apple Mac Studio M2 Ultra (64GB, used)",
+        "oldPrice": 3149,
+        "newPrice": 3100,
+        "diff": -49,
+        "pricePerGb": 48.44
+      },
+      {
+        "id": "rtx-5090",
+        "name": "NVIDIA GeForce RTX 5090",
+        "oldPrice": 6070,
+        "newPrice": 6250,
+        "diff": 180,
+        "pricePerGb": 195.31
+      },
+      {
+        "id": "rtx-5080",
+        "name": "NVIDIA GeForce RTX 5080",
+        "oldPrice": 1900,
+        "newPrice": 1900,
+        "diff": 0,
+        "pricePerGb": 118.75
+      },
+      {
+        "id": "rtx-5060-ti-16gb",
+        "name": "NVIDIA GeForce RTX 5060 Ti 16GB",
+        "oldPrice": 750,
+        "newPrice": 749,
+        "diff": -1,
+        "pricePerGb": 46.81
+      },
+      {
+        "id": "rtx-pro-6000-blackwell",
+        "name": "NVIDIA RTX PRO 6000 Blackwell (96GB)",
+        "oldPrice": 15800,
+        "newPrice": 15500,
+        "diff": -300,
+        "pricePerGb": 161.46
+      },
+      {
+        "id": "arc-pro-b60",
+        "name": "Intel Arc Pro B60 24GB",
+        "oldPrice": 880,
+        "newPrice": 850,
+        "diff": -30,
+        "pricePerGb": 35.42
+      },
+      {
+        "id": "radeon-ai-pro-r9700",
+        "name": "AMD Radeon AI PRO R9700 32GB",
+        "oldPrice": 1950,
+        "newPrice": 1967,
+        "diff": 17,
+        "pricePerGb": 61.47
+      },
+      {
+        "id": "strix-halo-128gb",
+        "name": "AMD Ryzen AI Max+ 395 Mini PC (128GB)",
+        "oldPrice": 3200,
+        "newPrice": 3200,
+        "diff": 0,
+        "pricePerGb": 25
+      },
+      {
+        "id": "dgx-spark",
+        "name": "NVIDIA DGX Spark (128GB system)",
+        "oldPrice": 6600,
+        "newPrice": 6300,
+        "diff": -300,
+        "pricePerGb": 49.22
+      },
+      {
+        "id": "mac-studio-m3-ultra",
+        "name": "Apple Mac Studio M3 Ultra (96GB)",
+        "oldPrice": 4420,
+        "newPrice": 4400,
+        "diff": -20,
+        "pricePerGb": 45.83
+      }
+    ]
   }
 ]
