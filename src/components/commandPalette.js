@@ -85,7 +85,16 @@ export function buildSearchIndex() {
     });
   }
 
-  // 6. Sections
+  // 6. Tools / Badges
+  entries.push({
+    id: 'price-badges',
+    name: 'Embeddable Used GPU Price Badges',
+    fullName: 'Live SVG Price Badges (/badges)',
+    path: '/badges',
+    type: 'Badge'
+  });
+
+  // 7. Sections
   for (const section of SECTIONS) {
     entries.push({
       id: section.view,

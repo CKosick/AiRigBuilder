@@ -37,13 +37,13 @@ const canonicalPages = pages.filter(p => isCanonical(p.route));
 describe('URL structure', () => {
   it('has a page for home, each section, each GPU and each model build sheet', () => {
     const paths = allRoutes().map(r => r.path);
-    for (const p of ['/', '/builds', '/playground', '/calculator', '/tracker', '/guide']) assert.ok(paths.includes(p), p);
+    for (const p of ['/', '/builds', '/playground', '/calculator', '/tracker', '/guide', '/badges']) assert.ok(paths.includes(p), p);
     for (const g of GPUS_DATA) assert.ok(paths.includes(`/gpu/${g.id}`), g.id);
     for (const m of MODELS_DATA) assert.ok(paths.includes(`/builds/${m.id}`), m.id);
     for (const [a, b] of COMPARISON_PAIRS) assert.ok(paths.includes(comparePath(a, b)), `${a}-vs-${b}`);
     for (const m of BEST_GPU_MODELS) assert.ok(paths.includes(bestGpuPath(m)), m);
     for (const gb of VRAM_BUDGETS) assert.ok(paths.includes(vramPath(gb)), `${gb}gb`);
-    assert.equal(paths.length, 6 + GPUS_DATA.length + MODELS_DATA.length + COMPARISON_PAIRS.length + BEST_GPU_MODELS.length + VRAM_BUDGETS.length);
+    assert.equal(paths.length, 7 + GPUS_DATA.length + MODELS_DATA.length + COMPARISON_PAIRS.length + BEST_GPU_MODELS.length + VRAM_BUDGETS.length);
     assert.equal(new Set(paths).size, paths.length, 'paths are unique');
   });
 
@@ -384,7 +384,7 @@ describe('404, sitemap and hosting config', () => {
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     assert.deepEqual(locs, allRoutes().filter(isCanonical).map(r => `${SITE_URL}${r.path}`));
     assert.ok(!locs.includes(`${SITE_URL}/builds/${DEFAULT_MODEL_ID}`));
-    assert.equal(locs.length, 5 + GPUS_DATA.length + MODELS_DATA.length + COMPARISON_PAIRS.length + BEST_GPU_MODELS.length + VRAM_BUDGETS.length);
+    assert.equal(locs.length, 6 + GPUS_DATA.length + MODELS_DATA.length + COMPARISON_PAIRS.length + BEST_GPU_MODELS.length + VRAM_BUDGETS.length);
     assert.ok(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap));
   });
 

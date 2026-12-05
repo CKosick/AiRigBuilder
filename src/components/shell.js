@@ -38,6 +38,7 @@ export function renderShell(route, panels = {}) {
   const activeTab = tabViewFor(route);
   const isGpu = route.view === 'gpu';
   const isCompare = route.view === 'compare';
+  const isBadges = route.view === 'badges';
   const isBestGpu = route.view === 'best-gpu';
   const isVram = route.view === 'vram';
   const isBuildsIndex = Boolean(route.index);
@@ -129,7 +130,7 @@ export function renderShell(route, panels = {}) {
       ${panel('builds', `<div id="builds-index-root"${isBuildsIndex ? '' : ' hidden'}>${panels.buildsIndex || ''}</div><div id="best-gpu-root"${isBestGpu ? '' : ' hidden'}>${panels.bestGpu || ''}</div><div id="vram-root"${isVram ? '' : ' hidden'}>${panels.vram || ''}</div><div id="model-picker-root"${isBuildsIndex || isBestGpu || isVram ? ' hidden' : ''}>${panels.builds || ''}</div><div id="home-faq-root"${route.home ? '' : ' hidden'}>${route.home ? renderHomeFaqHtml() : ''}</div>`)}
       ${panel('playground', panels.playground || '')}
       ${panel('calculator', panels.calculator || '')}
-      ${panel('tracker', `<div id="tracker-root"${isGpu || isCompare ? ' hidden' : ''}>${panels.tracker || ''}</div><div id="gpu-detail-root"${isGpu ? '' : ' hidden'}>${panels.gpu || ''}</div><div id="compare-root"${isCompare ? '' : ' hidden'}>${panels.compare || ''}</div>`)}
+      ${panel('tracker', `<div id="tracker-root"${isGpu || isCompare || isBadges ? ' hidden' : ''}>${panels.tracker || ''}</div><div id="gpu-detail-root"${isGpu ? '' : ' hidden'}>${panels.gpu || ''}</div><div id="compare-root"${isCompare ? '' : ' hidden'}>${panels.compare || ''}</div><div id="badges-root"${isBadges ? '' : ' hidden'}>${panels.badges || ''}</div>`)}
       ${panel('guide', panels.guide || '')}
     </main>
 
@@ -147,6 +148,7 @@ export function renderShell(route, panels = {}) {
           <a href="/playground" class="footer-link">Rig Playground</a>
           <a href="/calculator" class="footer-link">Break-Even Calc</a>
           <a href="/tracker" class="footer-link">GPU Tracker</a>
+          <a href="/badges" class="footer-link">Price Badges</a>
           <a href="/guide" class="footer-link">Hardware Gotchas</a>
         </nav>
       </div>
