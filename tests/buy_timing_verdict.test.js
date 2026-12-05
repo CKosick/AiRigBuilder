@@ -162,14 +162,19 @@ describe('formatBuyTimingVerdict', () => {
       else excluded.push(gpu.id);
     }
 
-    assert.equal(qualifying.length, 9);
-    assert.equal(excluded.length, 10);
+    // Run 7 landed 12 days after Run 6 (> 10-day 7d trend window), so trend7d is null on all 19 GPUs
+    assert.equal(qualifying.length, 0);
+    assert.equal(excluded.length, 19);
     assert.ok(excluded.includes('rtx-a5000'));
+    for (const gpu of GPUS_DATA) {
+      assert.equal(gpu.trend7d, null, `${gpu.id} trend7d is null after 12-day gap`);
+    }
 
     const rtx3090 = GPUS_DATA.find((g) => g.id === 'rtx-3090');
+    assert.equal(formatBuyTimingVerdict(rtx3090, GPUS_UPDATED_AT), null);
     assert.equal(
-      formatBuyTimingVerdict(rtx3090, GPUS_UPDATED_AT),
-      'Near the top of its tracked $700\u2013$1,000 range, and up 21.3% in the last 30 days.',
+      formatBuyTimingVerdict({ ...rtx3090, trend7d: -1.6 }, GPUS_UPDATED_AT),
+      'Near the top of its tracked $637\u2013$1,000 range, and roughly flat over the last 30 days.',
     );
 
     const rtxA5000 = GPUS_DATA.find((g) => g.id === 'rtx-a5000');
@@ -180,15 +185,16 @@ describe('formatBuyTimingVerdict', () => {
     const rtx3090 = GPUS_DATA.find((g) => g.id === 'rtx-3090');
     const rtxA5000 = GPUS_DATA.find((g) => g.id === 'rtx-a5000');
 
-    const rtx3090Html = renderGpuDetailHtml(rtx3090);
+    const qualifying3090 = { ...rtx3090, trend7d: -1.6 };
+    const qualifyingHtml = renderGpuDetailHtml(qualifying3090);
     assert.ok(
-      rtx3090Html.includes(
-        '<p class="gpu-price-verdict">Near the top of its tracked $700\u2013$1,000 range, and up 21.3% in the last 30 days.</p>',
+      qualifyingHtml.includes(
+        '<p class="gpu-price-verdict">Near the top of its tracked $637\u2013$1,000 range, and roughly flat over the last 30 days.</p>',
       ),
     );
 
-    const rtxA5000Html = renderGpuDetailHtml(rtxA5000);
-    assert.equal(rtxA5000Html.includes('gpu-price-verdict'), false);
+    assert.equal(renderGpuDetailHtml(rtx3090).includes('gpu-price-verdict'), false);
+    assert.equal(renderGpuDetailHtml(rtxA5000).includes('gpu-price-verdict'), false);
 
     const trackerHtml = renderPriceTrackerHtml();
     assert.equal(trackerHtml.includes('gpu-price-verdict'), false);

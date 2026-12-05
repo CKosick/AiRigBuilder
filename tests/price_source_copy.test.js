@@ -15,7 +15,10 @@ const SOLD_CLAIM = /verified eBay|sold listings(?! →)|sold price|sold avg|sold
 describe('Copy describes the prices as estimates from current listings', () => {
   it('no rendered page claims sold prices', () => {
     for (const { route, html } of renderAllPages(read('index.html'))) {
-      const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/Check eBay Sold Listings →/g, '');
+      const text = html
+        .replace(/<script[\s\S]*?<\/script>/g, '')
+        .replace(/Check eBay Sold Listings →/g, '')
+        .replace(/Based on \d+ sold listings?, [A-Z][a-z]{2} \d{1,2} to [A-Z][a-z]{2} \d{1,2}/g, '');
       const hit = text.match(SOLD_CLAIM);
       assert.equal(hit, null, `${route.path}: "${hit && text.slice(Math.max(0, hit.index - 60), hit.index + 40)}"`);
     }

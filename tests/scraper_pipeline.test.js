@@ -5,7 +5,7 @@ import path from 'path';
 import os from 'os';
 import { fileURLToPath } from 'url';
 import {
-  reviewTargets, isUsableListing, listingRejection, dedupeListings, priceCard, selectApplicable, writeReview, reviewMarkdown,
+  reviewTargets, isUsableListing, listingRejection, dedupeListings, priceCard, computeSoldWindow, selectApplicable, writeReview, reviewMarkdown,
   SEARCH_TARGETS, GLOBAL_EXCLUDE_TERMS, GLOBAL_EXCLUDE_WORDS, matchesExcludeTerm, STATUS, MIN_LISTINGS, SWING_LIMIT_PCT, ASKING_TO_SOLD
 } from '../scripts/price_review.js';
 import { parsePrice } from '../scripts/scrape_ebay_prices.js';
@@ -99,9 +99,23 @@ describe('Weekly price review pipeline', () => {
       assert.equal(card.status, STATUS.APPROVED);
     });
 
-    it('uses sold prices as they are', () => {
-      const card = priceCard(target({ currentPrice: 700 }), listings(680, 700, 720), 'REAL_EBAY_SOLD');
+    it('uses sold prices as they are and records the sold-date window', () => {
+      const dated = [
+        { title: 'EVGA RTX 3090 24GB working #1', price: 680, soldDate: 'Sold  Dec 2, 2026' },
+        { title: 'EVGA RTX 3090 24GB working #2', price: 700, soldDate: 'Sold  May 17, 2026' },
+        { title: 'EVGA RTX 3090 24GB working #3', price: 720, soldDate: 'Sold  Nov 30, 2026' },
+      ];
+      const card = priceCard(target({ currentPrice: 700 }), dated, 'REAL_EBAY_SOLD');
       assert.equal(card.proposedPrice, 700);
+      assert.equal(card.soldWindowStart, '2026-05-17');
+      assert.equal(card.soldWindowEnd, '2026-12-02');
+      assert.deepEqual(computeSoldWindow(listings(680, 700)), { soldWindowStart: null, soldWindowEnd: null });
+    });
+
+    it('rejects untested listings starting after Run 7', () => {
+      assert.ok(GLOBAL_EXCLUDE_TERMS.includes('untested'));
+      assert.equal(listingRejection({ title: 'EVGA GeForce RTX 3090 FTW3 ULTRA 24GB UNTESTED', price: 899.95 }, target()), 'excluded-term');
+      assert.equal(listingRejection({ title: 'EVGA GeForce RTX 3090 FTW3 ULTRA 24GB Tested', price: 899.95 }, target()), null);
     });
 
     it('measures the change against the live site price and holds big swings', () => {

@@ -39,7 +39,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB',
             spec: '48GB Total GDDR6X, 936 GB/s, NVLink compatible',
             condition: 'Used (eBay)',
-            price: 1820, // 2x $910
+            price: 1790, // 2x $895
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Look for Founder Edition or EVGA FTW3. Dual 24GB fits Q4_K_M at 16k context with an 8-bit KV cache (or 8k context at FP16).'
@@ -134,7 +134,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB',
             spec: '48GB Total GDDR6X, 936 GB/s',
             condition: 'Used (eBay)',
-            price: 1820,
+            price: 1790,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Proven price-to-VRAM sweet spot.'
@@ -229,7 +229,7 @@ export const BUILDS_DATA = {
             name: 'Apple Mac Studio M2 Ultra (24-Core CPU, 60-Core GPU)',
             spec: '64GB Unified Memory (800 GB/s bandwidth) or 128GB option',
             condition: 'Certified Refurbished / New (Apple / B&H)',
-            price: 3149,
+            price: 3100,
             merchant: 'B&H / Apple',
             url: 'https://www.bhphotovideo.com/c/product/1770945-REG/apple_mqh63ll_a_mac_studio_with_m2.html',
             notes: 'Unified memory allows allocating 56GB+ directly to Metal/MLX. Fits 70B at Q4_K_M or Q5_K_M completely in VRAM.'
@@ -297,7 +297,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB',
             spec: '48GB GDDR6X, 936 GB/s bandwidth',
             condition: 'Used (eBay)',
-            price: 1820,
+            price: 1790,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Exllamav2 4.0bpw runs at ~22 tok/s with 16k context for long reasoning traces.'
@@ -392,7 +392,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB (or 2x RTX A5000)',
             spec: '48GB Total VRAM, 936 GB/s',
             condition: 'Used (eBay)',
-            price: 1820,
+            price: 1790,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Fits DeepSeek-R1-70B Q4_K_M + 32K context window.'
@@ -487,7 +487,7 @@ export const BUILDS_DATA = {
             name: 'Apple Mac Studio M3 Ultra (96GB)',
             spec: '28-core CPU, 76-core GPU, 96GB unified memory (72GB usable), 819 GB/s',
             condition: 'Used / Refurbished',
-            price: 4420,
+            price: 4400,
             merchant: 'eBay / Apple',
             url: 'https://www.ebay.com/sch/i.html?_nkw=Mac+Studio+M3+Ultra+96GB&LH_Sold=1&LH_Complete=1',
             notes: '72GB usable unified memory with 819 GB/s bandwidth. Fits DeepSeek-R1 70B at Q4_K_M with large context.'
@@ -545,7 +545,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB',
             spec: '48GB GDDR6X, 936 GB/s',
             condition: 'Used (eBay)',
-            price: 1820,
+            price: 1790,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Dual 3090s allow running Qwen 2.5 72B Q4_K_M at 17 tok/s.'
@@ -640,7 +640,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB',
             spec: '48GB GDDR6X, 936 GB/s',
             condition: 'Used (eBay)',
-            price: 1820,
+            price: 1790,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Dual 3090 setup.'
@@ -735,7 +735,7 @@ export const BUILDS_DATA = {
             name: 'Apple Mac Studio M3 Ultra (96GB)',
             spec: '28-core CPU, 76-core GPU, 96GB unified memory (72GB usable), 819 GB/s',
             condition: 'Used / Refurbished',
-            price: 4420,
+            price: 4400,
             merchant: 'eBay / Apple',
             url: 'https://www.ebay.com/sch/i.html?_nkw=Mac+Studio+M3+Ultra+96GB&LH_Sold=1&LH_Complete=1',
             notes: 'Fits Qwen 72B Q5_K_M or Q8 with gigantic context buffers.'
@@ -793,7 +793,7 @@ export const BUILDS_DATA = {
             name: '1x NVIDIA GeForce RTX 3090 24GB',
             spec: '24GB GDDR6X, 936 GB/s bandwidth',
             condition: 'Used (eBay)',
-            price: 910,
+            price: 895,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: '24GB fits Mistral NeMo 12B at FP16 or Mistral Small 24B at Q5_K_M with 32K context.'
@@ -888,7 +888,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 4060 Ti 16GB',
             spec: '16GB GDDR6, 165W TDP, Ada Lovelace',
             condition: 'New (Amazon / B&H)',
-            price: 499,
+            price: 485,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/s?k=RTX+4060+Ti+16GB',
             notes: '16GB runs Mistral NeMo at Q6_K (12 GB) with ~16K context, all under 165W. Q8_0 (15 GB) leaves almost no room for context on this card.'
@@ -983,7 +983,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 4090 24GB',
             spec: '24GB GDDR6X, 1008 GB/s bandwidth, Ada Lovelace',
             condition: 'New / Like-New',
-            price: 1750,
+            price: 2000,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/s?k=RTX+4090+24GB',
             notes: 'Blistering 90+ tokens/sec stream rate on Mistral NeMo.'
@@ -1091,7 +1091,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 3060 12GB',
             spec: '12GB GDDR6, 170W TDP, 360 GB/s bandwidth',
             condition: 'Used (eBay)',
-            price: 325,
+            price: 345,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3060+12GB&LH_Sold=1&LH_Complete=1',
             notes: 'The cheapest card that can run 8B models at full Q8 precision completely in VRAM.'
@@ -1186,7 +1186,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 3080 10GB',
             spec: '10GB GDDR6X, 760 GB/s bandwidth, 320W TDP',
             condition: 'Used (eBay)',
-            price: 419,
+            price: 450,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3080+10GB&LH_Sold=1&LH_Complete=1',
             notes: 'Incredible memory bandwidth for the price. 10GB runs 8B at Q6_K (7.8 GB) with ~8K context; Q8_0 (9.2 GB) does not fit once runtime overhead is counted.'
@@ -1281,7 +1281,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 4060 Ti 16GB',
             spec: '16GB GDDR6, 165W TDP, Ada Lovelace architecture',
             condition: 'New (Amazon / B&H)',
-            price: 499,
+            price: 485,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/s?k=RTX+4060+Ti+16GB',
             notes: '16GB VRAM allows running Llama 8B unquantized FP16 with 64K context.'
@@ -1404,7 +1404,7 @@ export const TIER_RTX_PRO_6000 = {
       name: 'NVIDIA RTX PRO 6000 Blackwell (96GB)',
       spec: '96GB GDDR7 ECC, 1792 GB/s bandwidth, 600W TDP',
       condition: 'New (Enterprise)',
-      price: 15800,
+      price: 15500,
       merchant: 'eBay / Enterprise',
       url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+PRO+6000+Blackwell+96GB&LH_Sold=1&LH_Complete=1',
       notes: '96GB GDDR7 ECC on a single card with 1,792 GB/s bandwidth.'
@@ -1546,7 +1546,7 @@ export const TIER_MAC_M3_ULTRA = {
       name: 'Apple Mac Studio M3 Ultra (96GB)',
       spec: '28-core CPU, 76-core GPU, 96GB unified memory (72GB usable), 819 GB/s',
       condition: 'Used / Refurbished',
-      price: 4420,
+      price: 4400,
       merchant: 'eBay / Apple',
       url: 'https://www.ebay.com/sch/i.html?_nkw=Mac+Studio+M3+Ultra+96GB&LH_Sold=1&LH_Complete=1',
       notes: '72GB usable unified memory with 819 GB/s bandwidth. Whisper quiet desktop operation.'
@@ -1684,7 +1684,7 @@ export const TIER_RTX_5090 = {
       name: 'NVIDIA GeForce RTX 5090 32GB',
       spec: '32GB GDDR7, 1792 GB/s bandwidth, 575W TDP',
       condition: 'New',
-      price: 6070,
+      price: 6250,
       merchant: 'eBay / Retail',
       url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+5090+32GB&LH_Sold=1&LH_Complete=1',
       notes: 'Fastest 32GB consumer card for local AI with 1,792 GB/s memory bandwidth. (Alternative: AMD Radeon AI PRO R9700 32GB offers 32GB VRAM in a dual-slot blower for less, at 640 GB/s without CUDA).'
@@ -1780,7 +1780,7 @@ export const TIER_RAM_OFFLOAD = {
       name: '1x NVIDIA GeForce RTX 3090 24GB',
       spec: '24GB GDDR6X, 936 GB/s bandwidth (partial layer & KV/prompt offload accelerator)',
       condition: 'Used (eBay)',
-      price: 910,
+      price: 895,
       merchant: 'eBay Sold',
       url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
       notes: 'Holds shared attention/shared layers and accelerates prompt processing; the 192GB system RAM pool holds the full MoE weights.'
