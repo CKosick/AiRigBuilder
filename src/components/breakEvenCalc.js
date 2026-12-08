@@ -5,6 +5,7 @@ import { AFFILIATE_LINK_REL, RUNPOD_REFERRAL_URL, VAST_REFERRAL_URL } from '../c
 import { icon } from './icons.js';
 import { computeBreakEven, BASELINE_RIG } from '../utils/breakEven.js';
 import { loadChartJs } from '../utils/chartLoader.js';
+import { getChartPalette } from '../utils/theme.js';
 
 export const RIG_COST_MIN = 400;
 export const RIG_COST_MAX = 35000;
@@ -369,6 +370,7 @@ export function createBreakEvenCalc(container, initialState = {}) {
 
       const activeStats = pendingStats || stats;
       const { months, cloudData, localData, equityData } = buildChartData(activeStats);
+      const palette = getChartPalette();
 
       if (chartInstance && chartInstance.canvas === currentCanvas) {
         chartInstance.data.datasets[0].data = cloudData;
@@ -391,8 +393,8 @@ export function createBreakEvenCalc(container, initialState = {}) {
             {
               label: 'Cloud Rental Cumulative',
               data: cloudData,
-              borderColor: '#f59e0b',
-              backgroundColor: 'rgba(245, 158, 11, 0.1)',
+              borderColor: palette.cloudLine,
+              backgroundColor: palette.cloudFill,
               borderWidth: 2.5,
               pointRadius: 2,
               tension: 0.1
@@ -400,8 +402,8 @@ export function createBreakEvenCalc(container, initialState = {}) {
             {
               label: 'Local Rig Cumulative Spend',
               data: localData,
-              borderColor: '#10b981',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
+              borderColor: palette.line,
+              backgroundColor: palette.fill,
               borderWidth: 2.5,
               pointRadius: 2,
               tension: 0.1
@@ -409,7 +411,7 @@ export function createBreakEvenCalc(container, initialState = {}) {
             {
               label: 'Net Outlay (After Hardware Equity)',
               data: equityData,
-              borderColor: '#94a3b8', // neutral: the third series is context, not a verdict
+              borderColor: palette.equityLine, // neutral: the third series is context, not a verdict
               borderDash: [5, 5],
               borderWidth: 2,
               pointRadius: 0,
@@ -427,10 +429,10 @@ export function createBreakEvenCalc(container, initialState = {}) {
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#121824',
-              titleColor: '#f1f5f9',
-              bodyColor: '#94a3b8',
-              borderColor: 'rgba(255, 255, 255, 0.1)',
+              backgroundColor: palette.tooltipBg,
+              titleColor: palette.tooltipTitle,
+              bodyColor: palette.tooltipBodyCalc,
+              borderColor: palette.tooltipBorder,
               borderWidth: 1,
               padding: 10,
               callbacks: {
@@ -440,13 +442,13 @@ export function createBreakEvenCalc(container, initialState = {}) {
           },
           scales: {
             x: {
-              grid: { color: 'rgba(255, 255, 255, 0.05)' },
-              ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } }
+              grid: { color: palette.grid },
+              ticks: { color: palette.tick, font: { family: 'JetBrains Mono', size: 10 } }
             },
             y: {
-              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              grid: { color: palette.grid },
               ticks: {
-                color: '#64748b',
+                color: palette.tick,
                 font: { family: 'JetBrains Mono', size: 10 },
                 callback: (val) => `$${val}`
               }
@@ -624,6 +626,18 @@ export function createBreakEvenCalc(container, initialState = {}) {
   }
 
   render();
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('airigbuilder:theme-change', () => {
+      if (hasBeenShown) {
+        if (chartInstance) {
+          chartInstance.destroy();
+          chartInstance = null;
+        }
+        renderChart(pendingStats || calculate());
+      }
+    });
+  }
 
   return {
     show() {

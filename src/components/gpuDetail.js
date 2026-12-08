@@ -207,6 +207,35 @@ export function createGpuDetail(container) {
   let shownId = null;
   let loadToken = 0;
 
+  function renderChartForGpu(gpu) {
+    if (!gpu) return;
+    if (chart) {
+      chart.destroy();
+      chart = null;
+    }
+    const currentToken = ++loadToken;
+    const canvas = container.querySelector('#gpu-detail-chart');
+    if (!canvas) return;
+    const { chartPromise } = drawPriceHistoryChart(canvas, gpu);
+    chartPromise.then(instance => {
+      if (!instance) return;
+      if (currentToken !== loadToken || !document.contains(canvas)) {
+        instance.destroy();
+        return;
+      }
+      chart = instance;
+    });
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('airigbuilder:theme-change', () => {
+      if (shownId && !container.hidden) {
+        const gpu = GPUS_DATA.find(g => g.id === shownId);
+        if (gpu) renderChartForGpu(gpu);
+      }
+    });
+  }
+
   return {
     show(gpuId) {
       const gpu = GPUS_DATA.find(g => g.id === gpuId);
@@ -223,21 +252,7 @@ export function createGpuDetail(container) {
         }
       }
       syncEbayLinksInRoot(container, getActiveEbayLocale());
-      if (chart) {
-        chart.destroy();
-        chart = null;
-      }
-      const currentToken = ++loadToken;
-      const canvas = container.querySelector('#gpu-detail-chart');
-      const { chartPromise } = drawPriceHistoryChart(canvas, gpu);
-      chartPromise.then(instance => {
-        if (!instance) return;
-        if (currentToken !== loadToken || !document.contains(canvas)) {
-          instance.destroy();
-          return;
-        }
-        chart = instance;
-      });
+      renderChartForGpu(gpu);
     }
   };
 }

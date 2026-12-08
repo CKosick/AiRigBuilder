@@ -553,4 +553,13 @@ export function createPriceTracker(container) {
   }
 
   render();
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('airigbuilder:theme-change', () => {
+      const backdrop = container.querySelector('#gpu-modal-backdrop');
+      if (activeModalGpu && backdrop && !backdrop.hidden) {
+        renderModalChart(activeModalGpu);
+      }
+    });
+  }
 }

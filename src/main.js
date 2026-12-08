@@ -24,6 +24,8 @@ import { parseRoute, legacyHashRoute, pageMeta, tabViewFor, buildPath, SECTIONS,
 import { initOutboundClickTracking } from './utils/clickTracker.js';
 import { syncEbayLinksInRoot } from './config/affiliates.js';
 import { getActiveEbayLocale } from './utils/ebayLocale.js';
+import { getActiveTheme, toggleTheme } from './utils/theme.js';
+import { icon } from './components/icons.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initOutboundClickTracking(document);
@@ -266,6 +268,21 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-why-used').addEventListener('click', () => {
     navigate(parseRoute('/guide'));
   });
+
+  const themeToggleBtn = document.getElementById('btn-theme-toggle');
+  const syncThemeToggleBtn = (theme = getActiveTheme()) => {
+    if (!themeToggleBtn) return;
+    const isLight = theme === 'light';
+    themeToggleBtn.setAttribute('aria-pressed', String(isLight));
+    themeToggleBtn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    themeToggleBtn.innerHTML = icon(isLight ? 'moon' : 'sun');
+  };
+  syncThemeToggleBtn();
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      syncThemeToggleBtn(toggleTheme());
+    });
+  }
 
   // Same-site links (logo, footer, breadcrumbs, GPU names) navigate without a page load.
   // Focus moves to the main content so screen readers start at the new page.
