@@ -20,6 +20,7 @@ import { createPriceBadges } from './components/priceBadges.js';
 import { createCommandPalette } from './components/commandPalette.js';
 import { renderHomeFaqHtml } from './components/homeFaq.js';
 import { renderHomeHeroHtml } from './components/homeHero.js';
+import { renderHomeMarketSnapshotHtml } from './components/homeMarketSnapshot.js';
 import { parseRoute, legacyHashRoute, pageMeta, tabViewFor, buildPath, SECTIONS, DEFAULT_MODEL_ID } from './routes.js';
 import { initOutboundClickTracking } from './utils/clickTracker.js';
 import { syncEbayLinksInRoot } from './config/affiliates.js';
@@ -51,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modelPickerRoot = document.getElementById('model-picker-root');
   const homeFaqRoot = document.getElementById('home-faq-root');
   const homeHeroRoot = document.getElementById('home-hero-root');
+  const homeSnapshotRoot = document.getElementById('home-market-snapshot-root');
   const compareRoot = document.getElementById('compare-root');
   const bestGpuRoot = document.getElementById('best-gpu-root');
   const vramRoot = document.getElementById('vram-root');
@@ -200,6 +202,10 @@ document.addEventListener('DOMContentLoaded', () => {
     homeFaqRoot.hidden = !next.home;
     if (next.home && !homeHeroRoot.firstElementChild) homeHeroRoot.innerHTML = renderHomeHeroHtml();
     homeHeroRoot.hidden = !next.home;
+    if (homeSnapshotRoot) {
+      if (next.home && !homeSnapshotRoot.firstElementChild) homeSnapshotRoot.innerHTML = renderHomeMarketSnapshotHtml();
+      homeSnapshotRoot.hidden = !next.home;
+    }
     modelPickerRoot.hidden = Boolean(next.index) || isBestGpu || isVram;
     // The home page always shows the default model's build sheet
     if (next.view === 'builds' && !next.index) modelPickerController.selectModel(next.modelId || DEFAULT_MODEL_ID, { home: Boolean(next.home) });

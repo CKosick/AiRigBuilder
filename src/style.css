@@ -4108,3 +4108,111 @@ input[type="range"]::-moz-range-thumb {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+
+/* Home 30-day market snapshot strip */
+.market-snapshot {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.market-snapshot-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.market-snapshot-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-highlight);
+  letter-spacing: 0.01em;
+}
+
+.market-snapshot-provenance {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.market-snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.market-snapshot-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.market-snapshot-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-glow);
+}
+
+.market-snapshot-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.market-snapshot-name {
+  font-size: 0.86rem;
+  color: var(--text-highlight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.market-snapshot-metrics {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.market-snapshot-price,
+.market-snapshot-move,
+.market-snapshot-unit {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.market-snapshot-price {
+  color: var(--text-main);
+}
+
+.market-snapshot-move.is-up {
+  color: var(--warn-text);
+}
+
+.market-snapshot-move.is-down,
+.market-snapshot-unit {
+  color: var(--accent-text);
+}
+
+@media (max-width: 900px) {
+  .market-snapshot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .market-snapshot-grid {
+    grid-template-columns: 1fr;
+  }
+}
