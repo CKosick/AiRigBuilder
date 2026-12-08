@@ -188,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
     compareRoot.hidden = !isCompare;
     if (badgesRoot) badgesRoot.hidden = !isBadges;
     if (isGpu) gpuDetailController.show(next.gpuId);
+    else gpuDetailController.hide();
     if (isCompare) compareController.show(next.gpuIdA, next.gpuIdB);
     if (isBadges && badgesController) badgesController.show(window.location.search);
     buildsIndexRoot.hidden = !next.index;
