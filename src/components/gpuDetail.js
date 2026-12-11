@@ -25,17 +25,35 @@ function renderGpuComparisonsSection(gpu) {
   const links = pairs.map(([a, b]) => {
     const otherId = a === gpu.id ? b : a;
     const other = GPUS_DATA.find(g => g.id === otherId);
-    const otherName = other ? other.name : otherId;
-    return `<li><a href="${comparePath(a, b)}">${gpu.name} vs ${otherName}</a></li>`;
+    const otherName = other ? shortGpuName(other) : otherId;
+    return `<li><a href="${comparePath(a, b)}">vs ${otherName}</a></li>`;
   }).join('');
   return `
       <section class="gpu-detail-card" aria-labelledby="gpu-comparisons-title">
         <h3 id="gpu-comparisons-title">Head-to-Head Comparisons</h3>
-        <ul class="gpu-detail-others">
+        <ul class="gpu-detail-others gpu-comparisons-list">
           ${links}
         </ul>
       </section>
   `;
+}
+
+/**
+ * Selects the nearest alternative GPUs ordered by smallest absolute VRAM difference,
+ * breaking ties by smallest absolute used-price difference (and ID deterministically).
+ */
+export function nearestAlternativeGpus(gpu, allGpus = GPUS_DATA, limit = 5) {
+  if (!gpu || !Array.isArray(allGpus)) return [];
+  return [...allGpus]
+    .filter(g => g.id !== gpu.id)
+    .sort((a, b) => {
+      const vramDiff = Math.abs(a.vram - gpu.vram) - Math.abs(b.vram - gpu.vram);
+      if (vramDiff !== 0) return vramDiff;
+      const priceDiff = Math.abs(a.usedStreetPrice - gpu.usedStreetPrice) - Math.abs(b.usedStreetPrice - gpu.usedStreetPrice);
+      if (priceDiff !== 0) return priceDiff;
+      return a.id.localeCompare(b.id);
+    })
+    .slice(0, limit);
 }
 
 function renderGpuVramGuidesSection(gpu) {
@@ -93,7 +111,7 @@ export function renderGpuDetailHtml(gpu) {
                 <td>${change === null ? '<span class="text-dim">—</span>' : `${change > 0 ? '+' : change < 0 ? '−' : '±'}$${Math.abs(change)}`}</td>
               </tr>${gapRow}`;
   }).join('');
-  const others = [...GPUS_DATA].filter(g => g.id !== gpu.id).sort((a, b) => a.pricePerGb - b.pricePerGb);
+  const others = nearestAlternativeGpus(gpu, GPUS_DATA, 5);
 
   return `
     <article class="gpu-detail" aria-labelledby="gpu-detail-title">
@@ -208,6 +226,9 @@ export function renderGpuDetailHtml(gpu) {
         <ul class="gpu-detail-others">
           ${others.map(g => `<li><a href="${gpuPath(g.id)}">${g.name}</a> <span>$${g.usedStreetPrice.toLocaleString('en-US')} · $${g.pricePerGb.toFixed(2)}/GB</span></li>`).join('')}
         </ul>
+        <p class="gpu-others-see-all">
+          <a href="/tracker">See all ${GPUS_DATA.length} tracked GPUs →</a>
+        </p>
         <p class="gpu-detail-back">
           <a href="/tracker" class="btn-secondary">← Compare all GPUs and set a price-drop alert</a>
           <a href="/badges?gpu=${gpu.id}" class="btn-secondary">Embed live price badge →</a>
