@@ -34,7 +34,8 @@ describe('Shareable build links URL state', () => {
       kvPrecision: 'FP8',
       salesTaxRate: 9.5,
       dailyUsageHours: 6,
-      kwhRate: 0.22
+      kwhRate: 0.22,
+      ownedParts: []
     };
 
     const qs = serializeBuildSearchParams(input, { defaultTierId: validTiers[0] });

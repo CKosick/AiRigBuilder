@@ -19,6 +19,7 @@ import {
   CONTEXT_STEPS,
   KV_PRECISION_OPTIONS,
   BUILD_URL_DEFAULTS,
+  normalizeOwnedParts,
   parseBuildSearchParams,
   serializeBuildSearchParams,
   buildShareableBuildUrl
@@ -103,8 +104,12 @@ export function findBuild(modelId, tierId) {
   return { buildSheet, currentTier };
 }
 
-export function computeTierCosts(currentTier, { salesTaxRate, dailyUsageHours, kwhRate }) {
-  const partsSubtotal = currentTier.parts.reduce((sum, p) => sum + (p.price || 0), 0);
+export function computeTierCosts(currentTier, { salesTaxRate, dailyUsageHours, kwhRate, ownedParts = [] }) {
+  const ownedSet = new Set(normalizeOwnedParts(ownedParts, { partCount: currentTier.parts.length }));
+  const fullPartsSubtotal = currentTier.parts.reduce((sum, p) => sum + (p.price || 0), 0);
+  const ownedSubtotal = currentTier.parts.reduce((sum, p, i) => sum + (ownedSet.has(i) ? (p.price || 0) : 0), 0);
+  const partsSubtotal = fullPartsSubtotal - ownedSubtotal;
+  const ownedCount = ownedSet.size;
   const taxAmount = Math.round(partsSubtotal * (salesTaxRate / 100));
 
   // Electricity: (Watts / 1000) * hours/day * 30.5 days * $/kWh
@@ -113,15 +118,29 @@ export function computeTierCosts(currentTier, { salesTaxRate, dailyUsageHours, k
   const monthlyPowerCost = Math.round(monthlyKwh * kwhRate);
   const firstYearPowerCost = Math.round(monthlyPowerCost * 12);
   const firstYearTrueTotal = partsSubtotal + taxAmount + firstYearPowerCost;
-  return { partsSubtotal, taxAmount, systemWatts, monthlyPowerCost, firstYearPowerCost, firstYearTrueTotal };
+  return {
+    partsSubtotal,
+    fullPartsSubtotal,
+    ownedSubtotal,
+    ownedCount,
+    taxAmount,
+    systemWatts,
+    monthlyPowerCost,
+    firstYearPowerCost,
+    firstYearTrueTotal
+  };
 }
 
 function costBreakdownHtml(c, salesTaxRate) {
   return `
           <div class="cost-breakdown-row">
-            <span>Hardware Parts:</span>
+            <span>${c.ownedCount > 0 ? 'Hardware Parts (remaining):' : 'Hardware Parts:'}</span>
             <strong>$${c.partsSubtotal.toLocaleString()}</strong>
-          </div>
+          </div>${c.ownedCount > 0 ? `
+          <div class="cost-breakdown-row cost-breakdown-owned">
+            <span>Already Owned (${c.ownedCount} ${c.ownedCount === 1 ? 'part' : 'parts'}):</span>
+            <strong class="is-good">−$${c.ownedSubtotal.toLocaleString()}</strong>
+          </div>` : ''}
           <div class="cost-breakdown-row">
             <span>Sales Tax (${salesTaxRate}%):</span>
             <strong>+$${c.taxAmount.toLocaleString()}</strong>
@@ -204,7 +223,7 @@ export function headlineSpeedLabel(speedStr = '') {
 
 export function renderModelPickerHtml(state = {}) {
   const {
-    activeModelId, activeTierId, contextK, kvPrecision, vramBudget, codingOnly, searchQuery, showAllModels, isHome, salesTaxRate, dailyUsageHours, kwhRate, expandedMobileSections
+    activeModelId, activeTierId, contextK, kvPrecision, vramBudget, codingOnly, searchQuery, showAllModels, isHome, salesTaxRate, dailyUsageHours, kwhRate, expandedMobileSections, ownedParts
   } = { ...MODEL_PICKER_DEFAULTS, ...state };
   const expandedSet = expandedMobileSections instanceof Set
     ? expandedMobileSections
@@ -219,11 +238,13 @@ export function renderModelPickerHtml(state = {}) {
   const cloud = cloudAlternative(currentModel);
   const smallestQuantName = currentModel.quants.reduce((a, b) => (b.vram < a.vram ? b : a), currentModel.quants[0]).name.split(' (')[0];
   const { buildSheet, currentTier } = findBuild(activeModelId, activeTierId);
+  const ownedList = normalizeOwnedParts(ownedParts, { partCount: currentTier.parts.length });
+  const ownedSet = new Set(ownedList);
   const currentTierFit = isDefaultSettings ? currentTier.fit : tierFit(currentModel, currentTier, { contextK, kvScale });
   const vramBreakdownHtml = renderVramBreakdownBarHtml(currentTierFit, currentTier);
   const filteredModels = filterModels({ vramBudget, codingOnly, searchQuery });
   const shownModels = visibleModels(filteredModels, activeModelId, showAllModels);
-  const costs = computeTierCosts(currentTier, { salesTaxRate, dailyUsageHours, kwhRate });
+  const costs = computeTierCosts(currentTier, { salesTaxRate, dailyUsageHours, kwhRate, ownedParts: ownedList });
   const { partsSubtotal, taxAmount, systemWatts } = costs;
   const isQuantExpanded = expandedSet.has('quant-table');
   const isContextExpanded = expandedSet.has('context-kv');
@@ -406,7 +427,7 @@ export function renderModelPickerHtml(state = {}) {
             <span class="tier-badge-label ${badgeClass}">${badge}</span>
             <div class="tier-title-row">
               <span class="tier-name">${tier.name}</span>
-              <span class="tier-price-big">${tierSubtotal.toLocaleString()}</span>
+              <span class="tier-price-big">${(tier.id === currentTier.id ? costs.partsSubtotal : tierSubtotal).toLocaleString()}</span>
             </div>
             <div class="tier-subtitle">${headline}</div>
             ${speedLine ? `<div class="tier-speed-line">${speedLine}</div>` : ''}
@@ -470,10 +491,11 @@ export function renderModelPickerHtml(state = {}) {
             </tr>
           </thead>
           <tbody>
-            ${currentTier.parts.map(part => {
+            ${currentTier.parts.map((part, idx) => {
               const condClass = part.condition.includes('Used') ? 'condition-used' : (part.condition.includes('New') ? 'condition-new' : 'condition-included');
+              const isOwned = ownedSet.has(idx);
               return `
-                <tr>
+                <tr${isOwned ? ' class="part-row-owned"' : ''} data-part-index="${idx}">
                   <td class="stack-head">
                     <span class="part-category-tag">${part.category}</span>
                   </td>
@@ -481,6 +503,10 @@ export function renderModelPickerHtml(state = {}) {
                     <strong>${part.name}</strong>
                     <div class="part-spec-sub">${part.spec}</div>
                     ${part.notes ? `<div class="part-notes">${icon('bulb')}<span>${part.notes}</span></div>` : ''}
+                    <label class="part-own-toggle">
+                      <input type="checkbox" class="part-own-checkbox" data-part-index="${idx}"${isOwned ? ' checked' : ''} aria-label="I already own this: ${escapeAttr(part.name)}">
+                      <span>I already own this</span>
+                    </label>
                   </td>
                   <td data-label="Condition">
                     <span class="condition-badge ${condClass}">
@@ -557,7 +583,7 @@ export function renderModelPickerHtml(state = {}) {
 
         <div class="cost-breakdown-col" id="cost-breakdown">${costBreakdownHtml(costs, salesTaxRate)}</div>
 
-        <div class="total-equity-box" id="cost-total">${totalHtml(costs)}</div>${renderTierCloudCalloutHtml(currentTier)}
+        <div class="total-equity-box" id="cost-total">${totalHtml(costs)}</div>${renderTierCloudCalloutHtml(currentTier, { remainingTotal: costs.partsSubtotal })}
       </div>
     </div>
   `;
@@ -575,6 +601,8 @@ export function createModelPicker(
   });
 
   let activeTierId = initialParsed.activeTierId;
+  const initialResolvedTier = initialBuildSheet.tiers.find(t => t.id === activeTierId) || initialBuildSheet.tiers.find(t => t.id === defaultTierId(initialBuildSheet));
+  let ownedParts = normalizeOwnedParts(initialParsed.ownedParts, { partCount: initialResolvedTier?.parts?.length });
   let contextK = initialParsed.contextK;
   let kvPrecision = initialParsed.kvPrecision;
   let vramBudget = MODEL_PICKER_DEFAULTS.vramBudget;
@@ -589,12 +617,15 @@ export function createModelPicker(
   let animateFilterResults = false;
 
   const currentBuild = () => findBuild(activeModelId, activeTierId);
-  const computeCosts = (tier) => computeTierCosts(tier, { salesTaxRate, dailyUsageHours, kwhRate });
-  const currentUrlState = () => ({ activeTierId, contextK, kvPrecision, salesTaxRate, dailyUsageHours, kwhRate });
-  const currentSearchString = () => serializeBuildSearchParams(
-    currentUrlState(),
-    { defaultTierId: defaultTierId(currentBuild().buildSheet) }
-  );
+  const computeCosts = (tier) => computeTierCosts(tier, { salesTaxRate, dailyUsageHours, kwhRate, ownedParts });
+  const currentUrlState = () => ({ activeTierId, contextK, kvPrecision, salesTaxRate, dailyUsageHours, kwhRate, ownedParts });
+  const currentSearchString = () => {
+    const { buildSheet, currentTier } = currentBuild();
+    return serializeBuildSearchParams(
+      currentUrlState(),
+      { defaultTierId: defaultTierId(buildSheet), partCount: currentTier?.parts?.length }
+    );
+  };
   const emitStateChange = () => {
     if (onStateChange) onStateChange(currentSearchString());
   };
@@ -631,21 +662,33 @@ export function createModelPicker(
     });
   }
 
-  // Refreshes only the cost panel, so the sliders keep working mid-drag
+  // Refreshes only the cost panel, active tier price, calc link, and cloud callout cleanly
   function updateCosts() {
-    const c = computeCosts(currentBuild().currentTier);
+    const tier = currentBuild().currentTier;
+    const c = computeCosts(tier);
+    const activeTierPrice = container.querySelector('.tier-tab-card.active .tier-price-big');
+    if (activeTierPrice) activeTierPrice.textContent = c.partsSubtotal.toLocaleString();
     container.querySelector('#tax-label').textContent = `${salesTaxRate}% ($${c.taxAmount})`;
     container.querySelector('#hours-label').textContent = `${dailyUsageHours} hrs / day`;
     container.querySelector('#kwh-label').textContent = `$${kwhRate.toFixed(2)} / kWh`;
     container.querySelector('#cost-breakdown').innerHTML = costBreakdownHtml(c, salesTaxRate);
     container.querySelector('#cost-total').innerHTML = totalHtml(c);
+    const calloutEl = container.querySelector('.tier-cloud-callout');
+    if (calloutEl) {
+      const nextCalloutHtml = renderTierCloudCalloutHtml(tier, { remainingTotal: c.partsSubtotal }).trim();
+      if (nextCalloutHtml) calloutEl.outerHTML = nextCalloutHtml;
+    }
+    const calcLink = container.querySelector('#btn-send-to-calc');
+    if (calcLink) {
+      calcLink.setAttribute('href', `/calculator?cost=${c.partsSubtotal}&watts=${c.systemWatts}`);
+    }
     emitStateChange();
   }
 
   function render() {
     const restoreFocus = preserveFocus(container);
     container.innerHTML = renderModelPickerHtml({
-      activeModelId, activeTierId, contextK, kvPrecision, vramBudget, codingOnly, searchQuery, showAllModels, isHome, salesTaxRate, dailyUsageHours, kwhRate, expandedMobileSections
+      activeModelId, activeTierId, contextK, kvPrecision, vramBudget, codingOnly, searchQuery, showAllModels, isHome, salesTaxRate, dailyUsageHours, kwhRate, expandedMobileSections, ownedParts
     });
 
     if (animateFilterResults) {
@@ -761,6 +804,7 @@ export function createModelPicker(
       btn.addEventListener('click', () => {
         activeModelId = btn.getAttribute('data-model-id');
         activeTierId = null;
+        ownedParts = [];
         render();
         if (onModelChange) onModelChange(activeModelId, currentSearchString());
       });
@@ -769,7 +813,11 @@ export function createModelPicker(
     // Tier tab click
     container.querySelectorAll('.tier-tab-card').forEach(card => {
       const select = () => {
-        activeTierId = card.getAttribute('data-tier-id');
+        const nextTierId = card.getAttribute('data-tier-id');
+        if (nextTierId !== currentBuild().currentTier?.id) {
+          ownedParts = [];
+        }
+        activeTierId = nextTierId;
         render();
         emitStateChange();
       };
@@ -810,6 +858,21 @@ export function createModelPicker(
       });
     }
 
+    // "I already own this" part checkboxes
+    container.querySelectorAll('.part-own-checkbox').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const idx = parseInt(cb.getAttribute('data-part-index'), 10);
+        const { currentTier } = currentBuild();
+        const nextSet = new Set(ownedParts);
+        if (cb.checked) nextSet.add(idx);
+        else nextSet.delete(idx);
+        ownedParts = normalizeOwnedParts(nextSet, { partCount: currentTier?.parts?.length });
+        const row = cb.closest('tr');
+        if (row) row.classList.toggle('part-row-owned', cb.checked);
+        updateCosts();
+      });
+    });
+
     // Send to Break-Even Calculator
     const btnSendToCalc = container.querySelector('#btn-send-to-calc');
     if (btnSendToCalc && onNavigateToCalc) {
@@ -831,11 +894,12 @@ export function createModelPicker(
     const btnCopyBuildLink = container.querySelector('#btn-copy-build-link');
     if (btnCopyBuildLink) {
       btnCopyBuildLink.addEventListener('click', () => {
-        const { buildSheet } = currentBuild();
+        const { buildSheet, currentTier } = currentBuild();
         const origin = typeof window !== 'undefined' && window.location ? window.location.origin : SITE_URL;
         const shareUrl = buildShareableBuildUrl(activeModelId, currentUrlState(), {
           origin,
-          defaultTierId: defaultTierId(buildSheet)
+          defaultTierId: defaultTierId(buildSheet),
+          partCount: currentTier?.parts?.length
         });
         copyTextWithFallback(
           shareUrl,
@@ -906,6 +970,8 @@ export function createModelPicker(
       const sheet = BUILDS_DATA[activeModelId] || BUILDS_DATA[DEFAULT_MODEL_ID];
       const parsed = parseBuildSearchParams(search, { validTierIds: sheet.tiers.map(t => t.id) });
       activeTierId = parsed.activeTierId;
+      const resolvedTier = sheet.tiers.find(t => t.id === activeTierId) || sheet.tiers.find(t => t.id === defaultTierId(sheet));
+      ownedParts = normalizeOwnedParts(parsed.ownedParts, { partCount: resolvedTier?.parts?.length });
       contextK = parsed.contextK;
       kvPrecision = parsed.kvPrecision;
       salesTaxRate = parsed.salesTaxRate;
@@ -916,7 +982,10 @@ export function createModelPicker(
     // home: whether the page is / (the model name is then an h2 under the hero's h1)
     selectModel: (modelId, { home = isHome } = {}) => {
       if (modelId === activeModelId && home === isHome) return;
-      if (modelId !== activeModelId) activeTierId = null;
+      if (modelId !== activeModelId) {
+        activeTierId = null;
+        ownedParts = [];
+      }
       activeModelId = modelId;
       isHome = home;
       render();

@@ -82,23 +82,30 @@ export function matchTierCloudConfig(tier) {
  * months = tierTotal / (rate * 4 hrs/day * 30.44 days)
  */
 export function computeCloudRentalCallout(tierTotal, hourlyRate, label, asOf = CLOUD_RATES_AS_OF) {
+  const effectiveTotal = Math.max(0, tierTotal);
   const monthlyRental = hourlyRate * CLOUD_CALLOUT_DAILY_HOURS * CLOUD_CALLOUT_DAYS_PER_MONTH;
-  const rawMonths = tierTotal / monthlyRental;
+  const rawMonths = effectiveTotal / monthlyRental;
 
   let equivalencePhrase;
-  if (rawMonths < 12) {
-    equivalencePhrase = `about ${rawMonths.toFixed(1)} months of rental fees`;
-  } else if (Math.round(rawMonths) <= 60) {
-    equivalencePhrase = `about ${Math.round(rawMonths)} months of rental fees`;
+  let line;
+  if (effectiveTotal === 0) {
+    equivalencePhrase = '0 months of rental fees';
+    line = `All parts marked as owned ($0 remaining): 0 months of cloud rental to pay back (${label} at $${hourlyRate.toFixed(2)}/hr, ${CLOUD_CALLOUT_DAILY_HOURS} hrs/day, rental-fees-only).`;
   } else {
-    equivalencePhrase = 'more than 5 years of rental fees';
+    if (rawMonths < 12) {
+      equivalencePhrase = `about ${rawMonths.toFixed(1)} months of rental fees`;
+    } else if (Math.round(rawMonths) <= 60) {
+      equivalencePhrase = `about ${Math.round(rawMonths)} months of rental fees`;
+    } else {
+      equivalencePhrase = 'more than 5 years of rental fees';
+    }
+    line = `Rent the same GPUs instead: this rig's price equals ${equivalencePhrase} (${label} at $${hourlyRate.toFixed(2)}/hr, ${CLOUD_CALLOUT_DAILY_HOURS} hrs/day, rental-fees-only).`;
   }
 
-  const line = `Rent the same GPUs instead: this rig's price equals ${equivalencePhrase} (${label} at $${hourlyRate.toFixed(2)}/hr, ${CLOUD_CALLOUT_DAILY_HOURS} hrs/day, rental-fees-only).`;
   const subLine = `Cloud rates checked ${asOf}`;
 
   return {
-    tierTotal,
+    tierTotal: effectiveTotal,
     hourlyRate,
     label,
     rawMonths,
@@ -110,12 +117,16 @@ export function computeCloudRentalCallout(tierTotal, hourlyRate, label, asOf = C
 
 /**
  * Returns the full cloud callout data for a build-sheet tier, or null if unmatched.
+ * When remainingTotal is provided, computes payback from that remaining hardware cost.
  */
-export function getTierCloudCallout(tier) {
+export function getTierCloudCallout(tier, { remainingTotal } = {}) {
   const match = matchTierCloudConfig(tier);
   if (!match) return null;
+  const effectiveTotal = (typeof remainingTotal === 'number' && Number.isFinite(remainingTotal))
+    ? Math.max(0, remainingTotal)
+    : match.tierTotal;
   const callout = computeCloudRentalCallout(
-    match.tierTotal,
+    effectiveTotal,
     match.cheapestOffer.hourlyRate,
     match.cheapestOffer.label
   );
@@ -137,8 +148,8 @@ function cloudReferralLinkMeta(offerId) {
 /**
  * Renders the HTML callout block for a matched tier, or empty string if unmatched.
  */
-export function renderTierCloudCalloutHtml(tier) {
-  const callout = getTierCloudCallout(tier);
+export function renderTierCloudCalloutHtml(tier, options = {}) {
+  const callout = getTierCloudCallout(tier, options);
   if (!callout) return '';
   const linksHtml = callout.offers
     .map(offer => {
