@@ -7,6 +7,7 @@ import { VRAM_BUDGETS, vramPath } from '../data/vramBudgets.js';
 import { siteFacts } from '../utils/siteFacts.js';
 import { renderHomeFaqHtml } from './homeFaq.js';
 import { renderHomeHeroHtml } from './homeHero.js';
+import { renderHomeMarketSnapshotHtml } from './homeMarketSnapshot.js';
 import { SECTIONS, tabViewFor, buildPath, gpuPath, comparePath, bestGpuPath, shortGpuName } from '../routes.js';
 import { icon } from './icons.js';
 import { renderCommandPaletteHtml } from './commandPalette.js';
@@ -127,6 +128,7 @@ export function renderShell(route, panels = {}) {
     <!-- Main Workspace Container -->
     <main class="main-wrapper" id="main-content" tabindex="-1">
       <div id="home-hero-root"${route.home ? '' : ' hidden'}>${route.home ? renderHomeHeroHtml() : ''}</div>
+      <div id="home-market-snapshot-root"${route.home ? '' : ' hidden'}>${route.home ? renderHomeMarketSnapshotHtml() : ''}</div>
       ${panel('builds', `<div id="builds-index-root"${isBuildsIndex ? '' : ' hidden'}>${panels.buildsIndex || ''}</div><div id="best-gpu-root"${isBestGpu ? '' : ' hidden'}>${panels.bestGpu || ''}</div><div id="vram-root"${isVram ? '' : ' hidden'}>${panels.vram || ''}</div><div id="model-picker-root"${isBuildsIndex || isBestGpu || isVram ? ' hidden' : ''}>${panels.builds || ''}</div><div id="home-faq-root"${route.home ? '' : ' hidden'}>${route.home ? renderHomeFaqHtml() : ''}</div>`)}
       ${panel('playground', panels.playground || '')}
       ${panel('calculator', panels.calculator || '')}
