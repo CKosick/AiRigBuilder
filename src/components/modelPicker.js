@@ -586,6 +586,7 @@ export function createModelPicker(
   let dailyUsageHours = initialParsed.dailyUsageHours;
   let kwhRate = initialParsed.kwhRate;
   const expandedMobileSections = new Set();
+  let animateFilterResults = false;
 
   const currentBuild = () => findBuild(activeModelId, activeTierId);
   const computeCosts = (tier) => computeTierCosts(tier, { salesTaxRate, dailyUsageHours, kwhRate });
@@ -647,6 +648,15 @@ export function createModelPicker(
       activeModelId, activeTierId, contextK, kvPrecision, vramBudget, codingOnly, searchQuery, showAllModels, isHome, salesTaxRate, dailyUsageHours, kwhRate, expandedMobileSections
     });
 
+    if (animateFilterResults) {
+      animateFilterResults = false;
+      const resultsTarget = container.querySelector('#model-options-list') || container.querySelector('.model-empty');
+      if (resultsTarget) {
+        resultsTarget.classList.remove('picker-results-enter');
+        resultsTarget.classList.add('picker-results-enter');
+      }
+    }
+
     attachEvents();
     restoreFocus();
   }
@@ -698,6 +708,7 @@ export function createModelPicker(
       btn.addEventListener('click', () => {
         const v = btn.getAttribute('data-vram');
         vramBudget = v ? Number(v) : null;
+        animateFilterResults = true;
         render();
       });
     });
@@ -706,6 +717,7 @@ export function createModelPicker(
     if (codingBtn) {
       codingBtn.addEventListener('click', () => {
         codingOnly = !codingOnly;
+        animateFilterResults = true;
         render();
       });
     }
@@ -715,6 +727,7 @@ export function createModelPicker(
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value;
+        animateFilterResults = true;
         render();
         const updatedInput = container.querySelector('#model-search-input');
         if (updatedInput) {
@@ -730,6 +743,7 @@ export function createModelPicker(
         searchQuery = '';
         vramBudget = null;
         codingOnly = false;
+        animateFilterResults = true;
         render();
       });
     }
