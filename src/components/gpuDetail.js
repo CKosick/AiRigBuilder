@@ -58,6 +58,20 @@ function renderGpuVramGuidesSection(gpu) {
   `;
 }
 
+/** Slim sticky bar shown below the site header when the GPU price KPI scrolls out of view. */
+export function renderGpuStickyPriceBarHtml(gpu) {
+  return `
+      <div class="gpu-sticky-price-bar" id="gpu-sticky-price-bar" data-gpu-id="${gpu.id}" hidden aria-hidden="true">
+        <div class="gpu-sticky-price-bar-inner">
+          <div class="gpu-sticky-price-meta">
+            <span class="gpu-sticky-price-name">${gpu.name}</span>
+            <span class="gpu-sticky-price-value">$${gpu.usedStreetPrice.toLocaleString('en-US')}</span>
+          </div>
+          <a href="/tracker" class="btn-secondary btn-text-sm gpu-sticky-alert-link">${icon('bell')}Set price alert →</a>
+        </div>
+      </div>`;
+}
+
 export function renderGpuDetailHtml(gpu) {
   const { missingMonths } = fillMonthGaps(gpu.history);
   const verdict = formatBuyTimingVerdict(gpu);
@@ -83,6 +97,7 @@ export function renderGpuDetailHtml(gpu) {
 
   return `
     <article class="gpu-detail" aria-labelledby="gpu-detail-title">
+      ${renderGpuStickyPriceBarHtml(gpu)}
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
           <li><a href="/">Home</a></li>
@@ -206,8 +221,70 @@ export function createGpuDetail(container) {
   let chart = null;
   let shownId = null;
   let loadToken = 0;
+  let stickyObserver = null;
+  let resizeHandler = null;
+
+  function setStickyBarVisible(visible) {
+    const bar = container.querySelector('#gpu-sticky-price-bar');
+    if (!bar) return;
+    bar.hidden = !visible;
+    bar.setAttribute('aria-hidden', String(!visible));
+    bar.classList.toggle('is-visible', visible);
+  }
+
+  function teardownStickyObserver() {
+    if (stickyObserver) {
+      stickyObserver.disconnect();
+      stickyObserver = null;
+    }
+    if (resizeHandler && typeof window !== 'undefined') {
+      window.removeEventListener('resize', resizeHandler);
+      resizeHandler = null;
+    }
+  }
+
+  function initStickyObserver() {
+    teardownStickyObserver();
+    setStickyBarVisible(false);
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
+    const heroKpi = container.querySelector('.kpi-row .hero-kpi');
+    const bar = container.querySelector('#gpu-sticky-price-bar');
+    if (!heroKpi || !bar) return;
+
+    const headerHeight = () => {
+      const header = document.querySelector('.header-container');
+      const h = header ? Math.round(header.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty('--sticky-header-height', `${h}px`);
+      return h;
+    };
+
+    const connect = () => {
+      if (stickyObserver) stickyObserver.disconnect();
+      const topOffset = headerHeight();
+      stickyObserver = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const containerHidden = Boolean(container.hidden);
+        const scrolledOut = !containerHidden && !entry.isIntersecting && entry.boundingClientRect.top < topOffset;
+        setStickyBarVisible(scrolledOut);
+      }, {
+        root: null,
+        rootMargin: `-${topOffset}px 0px 0px 0px`,
+        threshold: 0
+      });
+      stickyObserver.observe(heroKpi);
+    };
+
+    connect();
+    resizeHandler = () => connect();
+    window.addEventListener('resize', resizeHandler);
+  }
 
   return {
+    hide() {
+      teardownStickyObserver();
+      setStickyBarVisible(false);
+    },
     show(gpuId) {
       const gpu = GPUS_DATA.find(g => g.id === gpuId);
       if (!gpu) return;
@@ -222,6 +299,7 @@ export function createGpuDetail(container) {
           });
         }
       }
+      initStickyObserver();
       syncEbayLinksInRoot(container, getActiveEbayLocale());
       if (chart) {
         chart.destroy();
