@@ -1,6 +1,7 @@
 // Monthly average-price line chart shared by the tracker's history modal and the /gpu/:id pages
 import { fillMonthGaps } from '../utils/priceHistory.js';
 import { loadChartJs } from '../utils/chartLoader.js';
+import { getChartPalette } from '../utils/theme.js';
 
 /**
  * Draws one point per month; months without recorded sales show as a gap in the line.
@@ -10,6 +11,7 @@ export function drawPriceHistoryChart(canvas, gpu) {
   const { points, missingMonths } = fillMonthGaps(gpu.history);
   const labels = points.map(h => h.date);
   const data = points.map(h => h.price);
+  const palette = getChartPalette();
 
   const chartPromise = loadChartJs().then(Chart => {
     if (!Chart) return null;
@@ -22,12 +24,12 @@ export function drawPriceHistoryChart(canvas, gpu) {
         datasets: [{
           label: `${gpu.name} Avg Price`,
           data: data,
-          borderColor: '#10b981',
-          backgroundColor: 'rgba(16, 185, 129, 0.1)',
+          borderColor: palette.line,
+          backgroundColor: palette.fill,
           fill: true,
           tension: 0.3,
           borderWidth: 2.5,
-          pointBackgroundColor: '#10b981',
+          pointBackgroundColor: palette.line,
           pointRadius: 4
         }]
       },
@@ -37,10 +39,10 @@ export function drawPriceHistoryChart(canvas, gpu) {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#121824',
-            titleColor: '#f1f5f9',
-            bodyColor: '#10b981',
-            borderColor: 'rgba(255, 255, 255, 0.1)',
+            backgroundColor: palette.tooltipBg,
+            titleColor: palette.tooltipTitle,
+            bodyColor: palette.tooltipBodyHistory,
+            borderColor: palette.tooltipBorder,
             borderWidth: 1,
             callbacks: {
               label: (context) => ` Average: $${context.parsed.y}`
@@ -49,13 +51,13 @@ export function drawPriceHistoryChart(canvas, gpu) {
         },
         scales: {
           x: {
-            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } }
+            grid: { color: palette.grid },
+            ticks: { color: palette.tick, font: { family: 'JetBrains Mono', size: 10 } }
           },
           y: {
-            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+            grid: { color: palette.grid },
             ticks: {
-              color: '#64748b',
+              color: palette.tick,
               font: { family: 'JetBrains Mono', size: 10 },
               callback: (val) => `$${val}`
             }

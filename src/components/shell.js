@@ -90,7 +90,7 @@ export function renderShell(route, panels = {}) {
       <nav class="nav-bar">
         <a href="/" class="brand-wrapper" id="brand-logo-btn" aria-label="AIRigBuilder.com home: Build Sheets">
           <div class="brand-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="var(--emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="4" width="16" height="16" rx="2"/>
               <rect x="9" y="9" width="6" height="6"/>
               <line x1="9" y1="1" x2="9" y2="4"/>
@@ -114,6 +114,9 @@ export function renderShell(route, panels = {}) {
         </div>
 
         <div class="header-actions">
+          <button type="button" class="btn-secondary theme-toggle-btn" id="btn-theme-toggle" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light and dark theme">
+            ${icon('sun')}
+          </button>
           <button class="btn-secondary nav-search-btn" id="btn-search" aria-label="Search models, GPUs, and comparisons" aria-keyshortcuts="Control+K Meta+K">
             ${icon('search')}<span class="search-btn-text">Search</span>
             <kbd class="search-kbd-hint">Ctrl K</kbd>
