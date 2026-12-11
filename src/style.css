@@ -4682,3 +4682,51 @@ input[type="range"]::-moz-range-thumb {
     text-decoration: underline;
   }
 }
+
+
+/* ==========================================================================
+   Build Sheet "I already own this" Part Checkboxes (feat/own-this-checkboxes)
+   ========================================================================== */
+.part-own-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  cursor: pointer;
+  user-select: none;
+}
+
+.part-own-toggle:hover {
+  color: var(--text-main);
+}
+
+.part-own-checkbox {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: 0;
+  accent-color: var(--emerald);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.parts-table tr.part-row-owned .part-own-toggle {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.parts-table tr.part-row-owned .part-name-cell strong {
+  color: var(--text-dim);
+  text-decoration: line-through;
+}
+
+.parts-table tr.part-row-owned .part-price-cell {
+  color: var(--text-dim);
+  text-decoration: line-through;
+}
+
+.cost-breakdown-row.cost-breakdown-owned strong {
+  color: var(--accent-text);
+}
+/* === END feat/own-this-checkboxes === */

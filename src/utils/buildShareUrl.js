@@ -4,6 +4,7 @@ import { SITE_URL, buildPath } from '../routes.js';
 
 export const CONTEXT_STEPS = [8, 16, 32, 64, 128];
 export const KV_PRECISION_OPTIONS = ['FP16', 'FP8', 'Q4'];
+export const MAX_OWNED_PART_INDEX = 50;
 
 export const BUILD_URL_DEFAULTS = {
   activeTierId: null,
@@ -11,8 +12,26 @@ export const BUILD_URL_DEFAULTS = {
   kvPrecision: 'FP16',
   salesTaxRate: 7,
   dailyUsageHours: 4,
-  kwhRate: 0.14
+  kwhRate: 0.14,
+  ownedParts: []
 };
+
+/**
+ * Normalizes a list or Set of owned part indices into sorted unique valid indices.
+ */
+export function normalizeOwnedParts(rawList, { partCount } = {}) {
+  if (!Array.isArray(rawList) && !(rawList instanceof Set)) return [];
+  const upperBound = typeof partCount === 'number' && Number.isInteger(partCount) && partCount >= 0
+    ? partCount
+    : MAX_OWNED_PART_INDEX;
+  const valid = new Set();
+  for (const item of rawList) {
+    if (typeof item === 'number' && Number.isInteger(item) && item >= 0 && item < upperBound) {
+      valid.add(item);
+    }
+  }
+  return [...valid].sort((a, b) => a - b);
+}
 
 export const BUILD_URL_LIMITS = {
   tax: { min: 0, max: 12, step: 0.5 },
@@ -36,10 +55,10 @@ function parseFiniteInRange(raw, { min, max }) {
  * preserving any valid sibling parameters.
  *
  * @param {string} search
- * @param {{ validTierIds?: string[] | Set<string> }} [options]
+ * @param {{ validTierIds?: string[] | Set<string>, partCount?: number }} [options]
  */
-export function parseBuildSearchParams(search, { validTierIds } = {}) {
-  const out = { ...BUILD_URL_DEFAULTS };
+export function parseBuildSearchParams(search, { validTierIds, partCount } = {}) {
+  const out = { ...BUILD_URL_DEFAULTS, ownedParts: [] };
   if (!search || typeof search !== 'string') return out;
 
   const params = new URLSearchParams(search);
@@ -98,18 +117,36 @@ export function parseBuildSearchParams(search, { validTierIds } = {}) {
     }
   }
 
+  // already-owned part indices (comma-separated non-negative integers, e.g. ?own=0,2)
+  if (params.has('own')) {
+    const upperBound = typeof partCount === 'number' && Number.isInteger(partCount) && partCount >= 0
+      ? partCount
+      : MAX_OWNED_PART_INDEX;
+    const validOwned = new Set();
+    const tokens = (params.get('own') || '').split(',');
+    for (const rawToken of tokens) {
+      const trimmed = rawToken.trim();
+      if (!/^\d+$/.test(trimmed)) continue;
+      const idx = Number(trimmed);
+      if (Number.isSafeInteger(idx) && idx >= 0 && idx < upperBound) {
+        validOwned.add(idx);
+      }
+    }
+    out.ownedParts = [...validOwned].sort((a, b) => a - b);
+  }
+
   return out;
 }
 
 /**
  * Serializes build-sheet state into a query string ('' when everything is at defaults).
- * Parameter order: tier, context, kv, tax, hours, kwh.
+ * Parameter order: tier, context, kv, tax, hours, kwh, own.
  *
  * @param {object} state
- * @param {{ defaultTierId?: string | null }} [options]
+ * @param {{ defaultTierId?: string | null, partCount?: number }} [options]
  * @returns {string}
  */
-export function serializeBuildSearchParams(state = {}, { defaultTierId = null } = {}) {
+export function serializeBuildSearchParams(state = {}, { defaultTierId = null, partCount } = {}) {
   const s = { ...BUILD_URL_DEFAULTS, ...state };
   const params = new URLSearchParams();
 
@@ -155,6 +192,11 @@ export function serializeBuildSearchParams(state = {}, { defaultTierId = null } 
     }
   }
 
+  const owned = normalizeOwnedParts(s.ownedParts, { partCount });
+  if (owned.length > 0) {
+    params.set('own', owned.join(','));
+  }
+
   const qs = params.toString();
   return qs ? `?${qs}` : '';
 }
@@ -162,7 +204,7 @@ export function serializeBuildSearchParams(state = {}, { defaultTierId = null } 
 /**
  * Builds the full shareable URL for a model build sheet + state.
  */
-export function buildShareableBuildUrl(modelId, state = {}, { origin = SITE_URL, defaultTierId = null } = {}) {
-  const search = serializeBuildSearchParams(state, { defaultTierId });
+export function buildShareableBuildUrl(modelId, state = {}, { origin = SITE_URL, defaultTierId = null, partCount } = {}) {
+  const search = serializeBuildSearchParams(state, { defaultTierId, partCount });
   return `${origin}${buildPath(modelId)}${search}`;
 }
