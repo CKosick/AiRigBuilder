@@ -2,7 +2,7 @@
 // each with its own <title>, description, canonical, Open Graph tags, JSON-LD and the page's
 // content already in #app (readable without JavaScript). The browser app then takes over the
 // same markup. Called from the Vite plugin in vite.config.js; the tests call it directly.
-import { allRoutes, pageMeta, parseRoute, isCanonical, SECTIONS, SITE_URL, SITE_NAME } from '../src/routes.js';
+import { allRoutes, pageMeta, parseRoute, isCanonical, SECTIONS, SITE_URL, SITE_NAME, gpuPath, buildPath } from '../src/routes.js';
 import { renderShell } from '../src/components/shell.js';
 import { renderModelPickerHtml } from '../src/components/modelPicker.js';
 import { renderBuildsIndexHtml } from '../src/components/buildsIndex.js';
@@ -12,7 +12,7 @@ import { renderHardwareGuideHtml } from '../src/components/hardwareGuide.js';
 import { renderGpuDetailHtml } from '../src/components/gpuDetail.js';
 import { renderRigPlaygroundHtml } from '../src/components/rigPlayground.js';
 import { renderGpuComparisonHtml } from '../src/components/gpuComparison.js';
-import { renderBestGpuHtml } from '../src/components/bestGpu.js';
+import { renderBestGpuHtml, evaluateBestGpu } from '../src/components/bestGpu.js';
 import { renderVramGuideHtml } from '../src/components/vramGuide.js';
 import { renderPriceBadgesHtml } from '../src/components/priceBadges.js';
 import { GPUS_DATA, GPUS_UPDATED_AT } from '../src/data/gpus.js';
@@ -49,6 +49,45 @@ function panelsFor(route) {
 function replaceRequired(html, pattern, replacement, label) {
   if (!pattern.test(html)) throw new Error(`prerender: index.html template is missing ${label}`);
   return html.replace(pattern, () => replacement);
+}
+
+function bestGpuItemList(modelId, meta) {
+  const ev = evaluateBestGpu(modelId);
+  if (!ev) return null;
+
+  const fittingRows = ev.gpuRows.filter(row => row.fit.status !== 'none');
+  let itemListElement = [];
+
+  if (fittingRows.length > 0) {
+    itemListElement = fittingRows.map((row, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: row.fullName,
+      url: `${SITE_URL}${gpuPath(row.gpu.id)}`
+    }));
+  } else if (ev.showUnifiedPick && ev.unifiedPick) {
+    const trackedGpu = GPUS_DATA.find(g => g.id === ev.unifiedPick.id);
+    const url = trackedGpu
+      ? `${SITE_URL}${gpuPath(trackedGpu.id)}`
+      : `${SITE_URL}${buildPath(ev.model.id)}`;
+    itemListElement = [{
+      '@type': 'ListItem',
+      position: 1,
+      name: ev.unifiedPick.fullName,
+      url
+    }];
+  }
+
+  if (itemListElement.length === 0) return null;
+
+  return {
+    '@type': 'ItemList',
+    '@id': `${meta.canonical}#itemlist`,
+    name: `Best GPUs for ${ev.model.name}`,
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    numberOfItems: itemListElement.length,
+    itemListElement
+  };
 }
 
 function structuredData(route, meta) {
@@ -112,6 +151,9 @@ function structuredData(route, meta) {
         }
       });
     }
+  } else if (route.view === 'best-gpu' && route.modelId) {
+    const itemList = bestGpuItemList(route.modelId, meta);
+    if (itemList) graph.push(itemList);
   }
 
   return {
