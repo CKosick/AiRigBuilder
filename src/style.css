@@ -4108,3 +4108,137 @@ input[type="range"]::-moz-range-thumb {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+
+/* ==========================================================================
+   Print Stylesheet (build sheets & reference views: black on white, no chrome)
+   ========================================================================== */
+@media print {
+  .skip-link,
+  .header-container,
+  .market-ticker,
+  .nav-bar,
+  .footer-container,
+  .model-selector-bar,
+  .context-kv-controls,
+  .mobile-collapse-toggle,
+  .price-alert-banner,
+  .btn-merchant,
+  .tier-share-actions,
+  .build-jump-links,
+  .hero-actions,
+  .tracker-header-actions,
+  .spec-badge-actions,
+  .gpu-detail-back,
+  .cmdk-dialog,
+  .toast-container,
+  .mobile-sticky-summary,
+  .gpu-sticky-price-bar,
+  .theme-toggle-btn,
+  .badge-copy-btn,
+  #btn-show-all-models {
+    display: none !important;
+  }
+
+  .mobile-collapsible > .mobile-collapsible-body,
+  .mobile-collapsible:not(.is-expanded) > .mobile-collapsible-body {
+    display: block !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    min-height: auto !important;
+  }
+
+  .main-wrapper {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .hero-card,
+  .model-spec-panel,
+  .spec-badge-box,
+  .quant-options,
+  .vram-breakdown-card,
+  .tier-tab-card,
+  .build-sheet-card,
+  .cost-engine-box,
+  .gpu-detail-card,
+  .kpi-card,
+  .cloud-rental-callout,
+  .checklist-item {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  h1, h2, h3, h4,
+  .model-info-title,
+  .tier-tab-name,
+  .tier-tab-total,
+  .spec-badge-value,
+  .kpi-value,
+  .checklist-item-title,
+  strong {
+    color: #000000 !important;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .model-info-desc,
+  .model-speed-line,
+  .tier-tab-headline,
+  .tier-tab-meta,
+  .tier-rig-summary,
+  .sub-note,
+  .context-cost-note,
+  .cost-engine-sub,
+  .checklist-item-detail,
+  .gpu-detail-note,
+  .vram-legend {
+    color: #333333 !important;
+  }
+
+  .parts-table-wrap {
+    overflow: visible !important;
+  }
+
+  .parts-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .parts-table th,
+  .parts-table td {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .tier-tab-card,
+  .build-sheet-card,
+  .cost-engine-box,
+  .model-spec-panel,
+  .quant-options,
+  .vram-breakdown-card,
+  .gpu-detail-card,
+  .parts-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline;
+  }
+}
