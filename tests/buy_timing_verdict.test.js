@@ -162,39 +162,42 @@ describe('formatBuyTimingVerdict', () => {
       else excluded.push(gpu.id);
     }
 
-    // Run 7 landed 12 days after Run 6 (> 10-day 7d trend window), so trend7d is null on all 19 GPUs
-    assert.equal(qualifying.length, 0);
-    assert.equal(excluded.length, 19);
-    assert.ok(excluded.includes('rtx-a5000'));
+    // Run 8 landed 9 days after Run 7 (within the 5-10 day 7d trend window), so all 19 GPUs qualify
+    assert.equal(qualifying.length, 19);
+    assert.equal(excluded.length, 0);
     for (const gpu of GPUS_DATA) {
-      assert.equal(gpu.trend7d, null, `${gpu.id} trend7d is null after 12-day gap`);
+      assert.equal(typeof gpu.trend7d, 'number', `${gpu.id} trend7d is numeric after 9-day gap`);
     }
 
     const rtx3090 = GPUS_DATA.find((g) => g.id === 'rtx-3090');
-    assert.equal(formatBuyTimingVerdict(rtx3090, GPUS_UPDATED_AT), null);
     assert.equal(
-      formatBuyTimingVerdict({ ...rtx3090, trend7d: -1.6 }, GPUS_UPDATED_AT),
-      'Near the top of its tracked $637\u2013$1,000 range, and roughly flat over the last 30 days.',
+      formatBuyTimingVerdict(rtx3090, GPUS_UPDATED_AT),
+      'In the middle of its tracked $700\u2013$1,000 range, and down 5.8% in the last 30 days.',
     );
+    assert.equal(formatBuyTimingVerdict({ ...rtx3090, trend7d: null }, GPUS_UPDATED_AT), null);
 
     const rtxA5000 = GPUS_DATA.find((g) => g.id === 'rtx-a5000');
-    assert.equal(formatBuyTimingVerdict(rtxA5000, GPUS_UPDATED_AT), null);
+    assert.equal(
+      formatBuyTimingVerdict(rtxA5000, GPUS_UPDATED_AT),
+      'In the middle of its tracked $2,000\u2013$2,350 range, and up 46.2% in the last 30 days.',
+    );
+    assert.equal(formatBuyTimingVerdict({ ...rtxA5000, trend7d: null }, GPUS_UPDATED_AT), null);
   });
 
   it('renders on qualifying GPU detail pages only and stays off tracker', () => {
     const rtx3090 = GPUS_DATA.find((g) => g.id === 'rtx-3090');
     const rtxA5000 = GPUS_DATA.find((g) => g.id === 'rtx-a5000');
 
-    const qualifying3090 = { ...rtx3090, trend7d: -1.6 };
-    const qualifyingHtml = renderGpuDetailHtml(qualifying3090);
+    const html3090 = renderGpuDetailHtml(rtx3090);
     assert.ok(
-      qualifyingHtml.includes(
-        '<p class="gpu-price-verdict">Near the top of its tracked $637\u2013$1,000 range, and roughly flat over the last 30 days.</p>',
+      html3090.includes(
+        '<p class="gpu-price-verdict">In the middle of its tracked $700\u2013$1,000 range, and down 5.8% in the last 30 days.</p>',
       ),
     );
 
-    assert.equal(renderGpuDetailHtml(rtx3090).includes('gpu-price-verdict'), false);
-    assert.equal(renderGpuDetailHtml(rtxA5000).includes('gpu-price-verdict'), false);
+    assert.equal(renderGpuDetailHtml({ ...rtx3090, trend7d: null }).includes('gpu-price-verdict'), false);
+    assert.equal(renderGpuDetailHtml(rtxA5000).includes('gpu-price-verdict'), true);
+    assert.equal(renderGpuDetailHtml({ ...rtxA5000, trend7d: null }).includes('gpu-price-verdict'), false);
 
     const trackerHtml = renderPriceTrackerHtml();
     assert.equal(trackerHtml.includes('gpu-price-verdict'), false);

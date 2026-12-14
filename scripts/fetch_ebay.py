@@ -61,12 +61,12 @@ def extract_listings_from_html(html, target, is_sold=False, raw=None):
     every parsed listing is appended to it unfiltered, with its eBay item ID and whether it sits
     below eBay's "Results matching fewer words" divider (padding, not an exact match)."""
     soup = BeautifulSoup(html, "html.parser")
-    cards = soup.select(".s-card, .s-item")
+    cards = soup.select(".su-item-card, .s-item-card, .s-card, .s-item")
     valid = []
 
     for c in cards:
-        title_el = c.select_one(".s-card__title, [role='heading'], .s-item__title")
-        price_el = c.select_one(".s-card__price, .s-item__price")
+        title_el = c.select_one(".su-item-card__title, .s-card__title, [role='heading'], .s-item__title")
+        price_el = c.select_one(".su-item-card__price, .s-card__price, .s-item__price")
         title = title_el.get_text(strip=True) if title_el else ""
         price_raw = price_el.get_text(strip=True) if price_el else ""
         full_text = c.get_text(" | ", strip=True)

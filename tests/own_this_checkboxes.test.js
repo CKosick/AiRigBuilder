@@ -23,16 +23,16 @@ describe('"I already own this" build-sheet checkboxes', () => {
       kwhRate: 0.14,
       ownedParts: []
     });
-    assert.equal(base.fullPartsSubtotal, 3280);
-    assert.equal(base.partsSubtotal, 3280);
+    assert.equal(base.fullPartsSubtotal, 3090);
+    assert.equal(base.partsSubtotal, 3090);
     assert.equal(base.ownedSubtotal, 0);
     assert.equal(base.ownedCount, 0);
-    assert.equal(base.taxAmount, Math.round(3280 * 0.07));
-    assert.equal(base.firstYearTrueTotal, 3280 + base.taxAmount + base.firstYearPowerCost);
+    assert.equal(base.taxAmount, Math.round(3090 * 0.07));
+    assert.equal(base.firstYearTrueTotal, 3090 + base.taxAmount + base.firstYearPowerCost);
 
-    // Exclude part 0 (GPUs: $1,790) -> remaining = $1,490
+    // Exclude part 0 (GPUs: $1,600) -> remaining = $1,490
     const gpuPrice = llamaBudgetTier.parts[0].price;
-    assert.equal(gpuPrice, 1790);
+    assert.equal(gpuPrice, 1600);
     const partial = computeTierCosts(llamaBudgetTier, {
       salesTaxRate: 7,
       dailyUsageHours: 4,
@@ -40,7 +40,7 @@ describe('"I already own this" build-sheet checkboxes', () => {
       ownedParts: [0]
     });
     assert.equal(partial.partsSubtotal, 1490);
-    assert.equal(partial.ownedSubtotal, 1790);
+    assert.equal(partial.ownedSubtotal, 1600);
     assert.equal(partial.ownedCount, 1);
     assert.equal(partial.taxAmount, Math.round(1490 * 0.07));
     assert.equal(partial.firstYearPowerCost, base.firstYearPowerCost, '1-year power unchanged when owning parts');
@@ -60,7 +60,7 @@ describe('"I already own this" build-sheet checkboxes', () => {
     assert.match(html, /class="part-own-checkbox" data-part-index="0" checked/);
     assert.ok(html.includes('Hardware Parts (remaining):'));
     assert.ok(html.includes('Already Owned (1 part):'));
-    assert.ok(html.includes('−$1,790'));
+    assert.ok(html.includes('−$1,600'));
     assert.ok(html.includes(`href="/calculator?cost=1490&watts=${llamaBudgetWatts}"`));
     assert.ok(html.includes('about 29 months of rental fees'));
     assert.ok(html.includes('<span class="tier-price-big">1,490</span>'));
@@ -70,8 +70,8 @@ describe('"I already own this" build-sheet checkboxes', () => {
     const html = renderModelPickerHtml({ activeModelId: 'llama-3.3-70b', ownedParts: [] });
     assert.equal(html.includes('part-row-owned'), false);
     assert.equal(html.includes('Already Owned'), false);
-    assert.ok(html.includes(`href="/calculator?cost=3280&watts=${llamaBudgetWatts}"`));
-    assert.ok(html.includes('more than 5 years of rental fees'));
+    assert.ok(html.includes(`href="/calculator?cost=3090&watts=${llamaBudgetWatts}"`));
+    assert.ok(html.includes('about 60 months of rental fees'));
     assert.equal(serializeBuildSearchParams({ ...BUILD_URL_DEFAULTS, ownedParts: [] }), '');
   });
 
@@ -84,7 +84,7 @@ describe('"I already own this" build-sheet checkboxes', () => {
       ownedParts: allIndices
     });
     assert.equal(allCosts.partsSubtotal, 0);
-    assert.equal(allCosts.ownedSubtotal, 3280);
+    assert.equal(allCosts.ownedSubtotal, 3090);
     assert.equal(allCosts.ownedCount, llamaBudgetTier.parts.length);
     assert.equal(allCosts.taxAmount, 0);
     assert.equal(allCosts.firstYearTrueTotal, allCosts.firstYearPowerCost);

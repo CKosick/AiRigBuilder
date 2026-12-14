@@ -1,4 +1,4 @@
-# Weekly Used GPU Price Review — Dec 4, 2026
+# Weekly Used GPU Price Review — Dec 14, 2026
 
 > **Applied:** all 19 cards.
 
@@ -6,157 +6,157 @@ Approved cards are applied by `npm run prices:apply`. Cards held for a big move,
 
 | GPU | Current | Proposed | Change | Range | Listings | Source | Status |
 | :--- | ---: | ---: | ---: | :--- | ---: | :--- | :--- |
-| NVIDIA GeForce RTX 3090 | $910 | **$895** | -$15 (-1.6%) | $637 – $1,000 | 15 | Sold listings | Approved |
-| NVIDIA GeForce RTX 4090 | $1,750 | **$2,000** | +$250 (+14.3%) | $1,550 – $2,200 | 21 | Sold listings | Approved |
-| AMD Radeon RX 7900 XTX | $1,199 | **$1,200** | +$1 (+0.1%) | $1,000 – $1,300 | 49 | Sold listings | Approved |
-| NVIDIA GeForce RTX 4060 Ti 16GB | $499 | **$485** | -$14 (-2.8%) | $466 – $500 | 8 | Sold listings | Approved |
-| NVIDIA GeForce RTX 3060 12GB | $325 | **$345** | +$20 (+6.2%) | $290 – $365 | 56 | Sold listings | Approved |
-| NVIDIA Tesla P40 24GB | $299 | **$299** | +$0 (+0%) | $275 – $350 | 57 | Sold listings | Approved |
-| NVIDIA GeForce RTX 4080 Super 16GB | $1,250 | **$1,300** | +$50 (+4%) | $1,075 – $1,380 | 46 | Sold listings | Approved |
-| NVIDIA GeForce RTX 3080 10GB | $419 | **$450** | +$31 (+7.4%) | $338 – $490 | 51 | Sold listings | Approved |
-| NVIDIA RTX A5000 24GB | $1,505 | **$2,200** | +$695 (+46.2%) | $1,999 – $2,399 | 103 | Sold listings | Held: moves more than 15% |
-| Apple Mac Studio M2 Ultra (64GB, used) | $3,149 | **$3,100** | -$49 (-1.6%) | $2,700 – $3,499 | 46 | Sold listings | Approved |
-| NVIDIA GeForce RTX 5090 | $6,070 | **$6,250** | +$180 (+3%) | $4,999 – $6,900 | 58 | Sold listings | Approved |
-| NVIDIA GeForce RTX 5080 | $1,900 | **$1,900** | +$0 (+0%) | $1,698 – $2,300 | 52 | Sold listings | Approved |
-| NVIDIA GeForce RTX 5060 Ti 16GB | $750 | **$749** | -$1 (-0.1%) | $660 – $850 | 57 | Sold listings | Approved |
-| NVIDIA RTX PRO 6000 Blackwell (96GB) | $15,800 | **$15,500** | -$300 (-1.9%) | $13,000 – $16,850 | 51 | Sold listings | Approved |
-| Intel Arc Pro B60 24GB | $880 | **$850** | -$30 (-3.4%) | $650 – $920 | 27 | Sold listings | Approved |
-| AMD Radeon AI PRO R9700 32GB | $1,950 | **$1,967** | +$17 (+0.9%) | $1,750 – $2,247 | 52 | Sold listings | Approved |
-| AMD Ryzen AI Max+ 395 Mini PC (128GB) | $3,200 | **$3,200** | +$0 (+0%) | $2,975 – $3,800 | 37 | Sold listings | Approved |
-| NVIDIA DGX Spark (128GB system) | $6,600 | **$6,300** | -$300 (-4.5%) | $5,957 – $7,399 | 40 | Sold listings | Approved |
-| Apple Mac Studio M3 Ultra (96GB) | $4,420 | **$4,400** | -$20 (-0.5%) | $3,950 – $5,100 | 59 | Sold listings | Approved |
+| NVIDIA GeForce RTX 3090 | $895 | **$800** | -$95 (-10.6%) | $700 – $1,000 | 14 | Sold listings | Approved |
+| NVIDIA GeForce RTX 4090 | $2,000 | **$2,000** | +$0 (+0%) | $1,300 – $2,199 | 25 | Sold listings | Approved |
+| AMD Radeon RX 7900 XTX | $1,200 | **$1,249** | +$49 (+4.1%) | $999 – $1,300 | 50 | Sold listings | Approved |
+| NVIDIA GeForce RTX 4060 Ti 16GB | $485 | **$500** | +$15 (+3.1%) | $450 – $500 | 8 | Sold listings | Approved |
+| NVIDIA GeForce RTX 3060 12GB | $345 | **$350** | +$5 (+1.4%) | $300 – $370 | 50 | Sold listings | Approved |
+| NVIDIA Tesla P40 24GB | $299 | **$295** | -$4 (-1.3%) | $279 – $330 | 56 | Sold listings | Approved |
+| NVIDIA GeForce RTX 4080 Super 16GB | $1,300 | **$1,299** | -$1 (-0.1%) | $999 – $1,385 | 48 | Sold listings | Approved |
+| NVIDIA GeForce RTX 3080 10GB | $450 | **$450** | +$0 (+0%) | $395 – $489 | 45 | Sold listings | Approved |
+| NVIDIA RTX A5000 24GB | $2,200 | **$2,200** | +$0 (+0%) | $2,000 – $2,350 | 105 | Sold listings | Approved |
+| Apple Mac Studio M2 Ultra (64GB, used) | $3,100 | **$3,100** | +$0 (+0%) | $2,700 – $3,390 | 44 | Sold listings | Approved |
+| NVIDIA GeForce RTX 5090 | $6,250 | **$6,800** | +$550 (+8.8%) | $5,778 – $7,400 | 58 | Sold listings | Approved |
+| NVIDIA GeForce RTX 5080 | $1,900 | **$1,810** | -$90 (-4.7%) | $1,589 – $2,199 | 51 | Sold listings | Approved |
+| NVIDIA GeForce RTX 5060 Ti 16GB | $749 | **$750** | +$1 (+0.1%) | $630 – $800 | 60 | Sold listings | Approved |
+| NVIDIA RTX PRO 6000 Blackwell (96GB) | $15,500 | **$15,600** | +$100 (+0.6%) | $13,000 – $16,999 | 53 | Sold listings | Approved |
+| Intel Arc Pro B60 24GB | $850 | **$850** | +$0 (+0%) | $650 – $926 | 33 | Sold listings | Approved |
+| AMD Radeon AI PRO R9700 32GB | $1,967 | **$1,930** | -$37 (-1.9%) | $1,750 – $2,247 | 58 | Sold listings | Approved |
+| AMD Ryzen AI Max+ 395 Mini PC (128GB) | $3,200 | **$3,200** | +$0 (+0%) | $2,799 – $3,650 | 39 | Sold listings | Approved |
+| NVIDIA DGX Spark (128GB system) | $6,300 | **$6,299** | -$1 (+0%) | $5,957 – $6,900 | 36 | Sold listings | Approved |
+| Apple Mac Studio M3 Ultra (96GB) | $4,400 | **$4,400** | +$0 (+0%) | $3,950 – $5,100 | 58 | Sold listings | Approved |
 
 ### Sample listings
 
 - **NVIDIA GeForce RTX 3090**
-  - $636.68 — EVGA GeForce RTX 3090 FTW3 ULTRA Gaming Graphics Card w/ RGB LightingOpens in a new window or tab
-  - $899.95 — EVGA GeForce RTX 3090 FTW3 ULTRA 24GB GDDR6X Graphics Card UNTESTEDOpens in a new window or tab
-  - $636.99 — EVGA GeForce RTX 3090 FTW3 Ultra 24GB GDDR6X PCIe 4.0 RGB DP/HDMIOpens in a new window or tab
-  - $1,000 — MSI NVIDIA GeForce RTX 3090 24GB Triple Fan Multiple Monitor Graphics CardOpens in a new window or tab
-  - $999.99 — Zotac RTX 3090 24GB GDDR6X with Water Block Video Graphics CardOpens in a new window or tab
+  - $878.87 — gigabyte geforce rtx 3090 gaming oc 24gb used
+  - $880 — Nvidia Geforce RTX 3090 MSI VENTUS 3X USED
+  - $499 — NVIDIA GeForce RTX 3090 24GB GDDR6X PCIe x16 CUDA HDMI/DP Multi-Monitor
+  - $699.99 — EVGA GeForce RTX 3090 FTW3 Ultra 24GB GDDR6X HDMI/DP RGB DX12U
+  - $800 — Zotac Nvidia RTX 3090 24GB GDDR6X Graphics Card GPU (FANS SPIN) (CHIPS INSIDE)
 
 - **NVIDIA GeForce RTX 4090**
-  - $2,099.99 — PNY GeForce RTX 4090 OC 24GB GDDR6X Graphics Card VCG409024TFXXPB1Opens in a new window or tab
-  - $2,199.99 — GIGABYTE Windforce V2 GeForce RTX 4090 24GB /Graphics Card - Non- FunctionalOpens in a new window or tab
-  - $2,089.99 — MSI GeForce RTX 4090 SUPRIM LIQUID X 24G 24GB GDDR6X Graphics CardOpens in a new window or tab
-  - $2,000 — ASUS ROG Strix GeForce RTX 4090 OC 24GB GDDR6X Graphics CardOpens in a new window or tab
-  - $1,892.57 — Gigabyte GeForce RTX 4090 24GB GDDR6X Graphics Card GV-N4090GAMING OC-24GD (V9)Opens in a new window or tab
+  - $1,700 — MSI Suprim GeForce RTX 4090 24GB GDDR6X PCI Express 4.0 Video Card RTX 4090 SUPR
+  - $2,199 — Asus GeForce RTX 4090 ROG Strix OC 24GB GDDR6X Graphics Card RTX4090-O24G-GAMING
+  - $1,500 — MSI GeForce RTX 4090 Gaming X Trio 24GB GDRR6X Graphics Card
+  - $1,100 — NVIDIA RTX 4090 24gb graphics card
+  - $2,000 — ASUS TUF Gaming GeForce RTX 4090 24GB Multiple Monitor Support GPU
 
 - **AMD Radeon RX 7900 XTX**
-  - $1,000 — XFX Mercury AMD Radeon RX 7900 XTX 24GB Limited Edition Graphics CardOpens in a new window or tab
-  - $1,300 — XFX Speedster MERC310 Radeon RX 7900 XTX 24GB GDDR6 PCIe 4.0 HDMI/DPOpens in a new window or tab
-  - $1,227.52 — PowerColor AMD Radeon RX 7900 XTX Red Devil 24GB GDDR6 Graphics CardOpens in a new window or tab
-  - $1,299.97 — Sapphire AMD Radeon RX 7900 XTX Gaming 24GB Graphics Card GPUOpens in a new window or tab
-  - $1,300 — ASRock Radeon RX 7900 XTX Phantom Gaming OC 24GB GDDR6 Graphics CardOpens in a new window or tab
+  - $1,035 — PowerColor Hellhound AMD Radeon RX 7900 XTX OC 24GB GDDR6 Graphics Card  z25
+  - $769.99 — XFX Speedster MERC310 Radeon RX 7900 XTX Black 24GB GDDR6 (No Display)
+  - $1,269.99 — SAPPHIRE PULSE AMD Radeon RX 7900 XTX GAMING OC 24GB Graphics Card
+  - $980 — AMD Radeon RX 7900 XTX 24GB GDDR6 Graphics Card
+  - $1,035 — ASRock Taichi AMD Radeon RX 7900 XTX 24GB GDDR6 RGB Graphics Card
 
 - **NVIDIA GeForce RTX 4060 Ti 16GB**
-  - $499.99 — Zotac GeForce RTX 4060 Ti AMP 16GB GDDR6 Graphics CardOpens in a new window or tab
-  - $499.99 — MSI GeForce RTX 4060 Ti Ventus 2X OC 16GB GDDR6 Graphics CardOpens in a new window or tab
-  - $485 — MSI GeForce RTX 4060 Ti VENTUS 3X OC 16GB GDDR6 Graphics Card GPUOpens in a new window or tab
-  - $465.99 — PNY GeForce RTX 4060 Ti 16GB GDDR6 Graphics Card VCG4060T16DFXPB1Opens in a new window or tab
-  - $499 — Rtx 4060ti 16gb PNY XLR8  PCIe Fan Heatsink 8-Pin Multi-MonitorOpens in a new window or tab
+  - $500 — ZOTAC GAMING GeForce RTX 4060 Ti AMP 16GB GDDR6 RGB Graphics Card
+  - $519.99 — Asus GeForce RTX 4060 Ti 16GB GDDR6 Graphics Card DUAL-RTX4060TI-O16G-EVO
+  - $425 — PNY XLR8 Gaming GeForce RTX 4060 Ti 16GB GDDR6 OC Ray Tracing DLSS 3
+  - $499.99 — NVIDIA GeForce RTX 4060 Ti Zotac Gaming OC 16GB GDDR6 Graphics Card
+  - $449.99 — Gigabyte NVIDIA GeForce RTX 4060 Ti AERO OC 16 GB GDDR6 PCI Express 4.0 x16
 
 - **NVIDIA GeForce RTX 3060 12GB**
-  - $350 — GIGABYTE NVIDIA GeForce RTX 3060 12GBOpens in a new window or tab
-  - $349.99 — EVGA GeForce RTX 3060 XC 12GB GDDR6 Gaming Graphics CardOpens in a new window or tab
-  - $350 — EVGA NVIDIA GeForce RTX 3060 XC 12GB HDMI DP PCIe Dual Slot Graphics CardOpens in a new window or tab
-  - $370 — EVGA GeForce RTX 3060 XC 12GB GDDR6 PCIe x16 HDMI/DP DirectX 12Opens in a new window or tab
-  - $298.57 — GIGABYTE GeForce RTX 3060 12GB Eagle OC GDDR6 Video Graphics Card GPUOpens in a new window or tab
+  - $305 — MSI ventus RTX 3060 12gb
+  - $340 — MSI GeForce RTX 3060 Ventus 2X 12G OC 12GB Ampere Twin Fan Graphics Card : FS
+  - $350 — ASUS TUF Gaming GeForce RTX 3060 OC Edition 12GB GDDR6 Ray Tracing DLSS
+  - $350 — EVGA NVIDIA GeForce RTX 3060 12GB GDDR6 Graphics Card Multiple Monitor
+  - $340 — Nvidia Geforce RTX 3060 Asus Phoenix 12GB
 
 - **NVIDIA Tesla P40 24GB**
-  - $295 — Nvidia Tesla P40 24GB GPU GDDR5 PCI-E 3.0 x16 Accelerator Graphics CardOpens in a new window or tab
-  - $275 — NVIDIA Tesla P40 24GB GDDR5 PCI-E 3.0 x16 GPU Accelerator CardOpens in a new window or tab
-  - $290 — NVIDIA Tesla P40 24GB GDDR5 PCI-E 3.0 x16 GPU Accelerator CardOpens in a new window or tab
-  - $275 — NVIDIA Tesla P40 24GB GDDR5 PCI-E 3.0 x16 GPU Accelerator Card.Opens in a new window or tab
-  - $285 — Nvidia Tesla P40 24GB GPU GDDR5 PCI-E 3.0 x16 Accelerator Graphics CardOpens in a new window or tab
+  - $280 — NVIDIA Tesla P40 24GB GDDR5 PCI-E 3.0 x16 GPU Accelerator Card
+  - $295 — Nvidia Tesla P40 24GB GPU GDDR5 PCI-E 3.0 x16 Accelerator Graphics Card
+  - $295.99 — NVIDIA Tesla P40 24GB GDDR5 PCIe 3.0 GPU Accelerator Computing AI
+  - $320 — NVIDIA Tesla P40 Graphics Card GPU 24GB GDDR5 (NEW!)
+  - $280 — NVIDIA Tesla P40 24GB GDDR5 PCI-E 3.0 x16 GPU Accelerator Card .used
 
 - **NVIDIA GeForce RTX 4080 Super 16GB**
-  - $1,349 — GIGABYTE AERO OC 16G GeForce RTX 4080 SUPER 16GB HDMI/DP Multi-MonitorOpens in a new window or tab
-  - $1,254.99 — Asus GeForce RTX 4080 Super ProArt 16GB GDDR6X Graphics CardOpens in a new window or tab
-  - $1,299 — ASUS ProArt GeForce RTX 4080 Super OC Edition Graphics Card 16GB GDDR6XOpens in a new window or tab
-  - $1,299 — Lenovo OEM NVIDIA GeForce RTX 4080 Super 16GB GDDR6X GPU 5V11K41543Opens in a new window or tab
-  - $1,349.87 — PNY RTX 4080 SUPER OC 16GB GDDR6X PCIe 4.0 VERTO Overclocked 3xFan Graphics CardOpens in a new window or tab
+  - $1,399 — GIGABYTE GeForce RTX 4080 SUPER 16GB GDDR6X WINDFORCE V2 Graphics Card
+  - $1,299.99 — Lenovo Legion GeForce RTX 4080 Super 16GB - Graphics Card - Excellent Condition
+  - $1,384.99 — MSI GeForce RTX 4080 Super Expert 16GB GDDR6X Graphics Card G4080S16E
+  - $1,305 — Lenovo NVIDIA GeForce RTX 4080 Super GDDR6X 16GB Dedicated Graphics Card GPU
+  - $1,225 — MSI GeForce RTX 4080 SUPER 16GB GDDR6X Ventus 3X OC Triple Fan
 
 - **NVIDIA GeForce RTX 3080 10GB**
-  - $480 — ASUS TUF GeForce RTX 3080 OC Edition (TUF-RTX3080-O10G-GAMING), 10gb GDDR6XOpens in a new window or tab
-  - $449.99 — EVGA NVIDIA GeForce RTX 3080 XC3 10GB GDDR6X Video Graphics Card GPU - ExcellentOpens in a new window or tab
-  - $335 — GIGABYTE NVIDIA GeForce RTX 3080 Turbo Edition 10GB GDDR6X PCIe x16Opens in a new window or tab
-  - $395 — PNY NVIDIA GeForce RTX 3080 10GB GDDR6X PCIe HDMI/DP Fan HeatsinkOpens in a new window or tab
-  - $388.8 — Lenovo GeForce RTX 3080 10GB GDDR6X PCIe x16 HDMIOpens in a new window or tab
+  - $499 — NVIDIA NVIDIA GeForce RTX 3080 10 GB GDDR6X 900-1G133-2530-000
+  - $456.61 — RTX 3080 10gb Gaming Trio
+  - $450 — NVIDIA GeForce RTX 3080 Founders Edition 10GB
+  - $435 — Dell RTX 3080 10gb
+  - $400 — EVGA GeForce RTX 3080 FTW3 ULTRA GAMING 10GB GDDR6X Graphics Card
 
 - **NVIDIA RTX A5000 24GB**
-  - $2,199.99 — NVIDIA RTX A5000 PG132 24GB GDDR6 Graphics Card Workstation Server GPU TESTEDOpens in a new window or tab
-  - $2,249.99 — Dell J4KCH Nvidia RTX A5000 24GB GDDR6 Graphics Card GPU 0J4KCHOpens in a new window or tab
-  - $2,350 — NVIDIA RTX A5000 24GB GDDR6 VCNRTXA5000-PB Graphics Card 900-5G190-0170-000Opens in a new window or tab
-  - $2,399.99 — PNY Quadro RTX A5000 24GB RAM - Graphics Card - Excellent ConditionOpens in a new window or tab
-  - $1,900 — NVIDIA Quadro RTX A5000 24GBOpens in a new window or tab
+  - $2,299.99 — NVIDIA RTX A5000 24GB GDDR6 VCNRTXA5000-PB Graphics Card
+  - $2,100 — PNY NVIDIA RTX A5000 24GB GDDR6 ECC Workstation Graphics Card
+  - $2,180 — NVIDIA RTX A5000 24GB GDDR6 VCNRTXA5000-PB Graphics Card 900-5G190-0170-000
+  - $2,100 — NVIDIA RTX A5000 24GB GDDR6 PCIe 4.0 x16 Graphics Card Dell PG132
+  - $2,199 — NVIDIA RTX A5000 24GB GDDR6 Graphics Card Tested and Working
 
 - **Apple Mac Studio M2 Ultra (64GB, used)**
-  - $3,299 — Mac Studio (2023) – Apple M2 Ultra 24-Core CPU • 60-Core GPU – 64GB RAM 1TB SSDOpens in a new window or tab
-  - $3,199 — Apple Mac Studio / M2 Ultra / 64GB / 1TB / 24 CPU / 60 GPU / Desktop ComputerOpens in a new window or tab
-  - $2,900 — Apple Mac Studio / M2 Ultra / 64GB / 1TB / 24 CPU / 60 GPU / Desktop ComputerOpens in a new window or tab
-  - $2,999.95 — Apple Mac Studio 2023 M2 Ultra 24-Core CPU 60-Core GPU 64GB RAM 1TB SSDOpens in a new window or tab
-  - $2,779.99 — Apple Mac Studio M2 Ultra 24-Core CPU 60-Core GPU 64GB 1TB MQH63LL/AOpens in a new window or tab
+  - $3,139.99 — Mac Studio Silver 2023 M2 Ultra 24-Core CPU 60-Core GPU 64GB 1TB - Very Good
+  - $3,099 — Apple Mac Studio 2023 A2901 M2 Ultra 24-Core 60C GPU 64GB RAM 1TB SSD No Cord
+  - $3,299 — Mac Studio (2023) – Apple M2 Ultra 24-Core CPU • 60-Core GPU – 64GB RAM 1TB SSD
+  - $3,199 — Apple Mac Studio / M2 Ultra / 64GB / 1TB / 24 CPU / 60 GPU / Desktop Computer
+  - $2,900 — Apple Mac Studio / M2 Ultra / 64GB / 1TB / 24 CPU / 60 GPU / Desktop Computer
 
 - **NVIDIA GeForce RTX 5090**
-  - $4,029.95 — ASUS ROG Astral GeForce RTX 5090 32GB GDDR7 BTF OC Edition Gaming Graphics CardOpens in a new window or tab
-  - $6,999 — ASUS TUF GeForce RTX 5090 32GB GDDR7 Gaming OC Edition PCIe 5.0 Graphics CardOpens in a new window or tab
-  - $7,249.99 — ✅ NEVER USED ✅ ASUS ROG Astral GeForce RTX 5090 Edition 20 PCIe 5.0 32GB GDDR7Opens in a new window or tab
-  - $5,980 — ASUS ROG Astral GeForce RTX 5090 32GB GDDR7 Graphics Card DLSS 4 Ray TracingOpens in a new window or tab
-  - $6,609.99 — ASUS ROG Astral GeForce RTX 5090 OC 32GB GDDR7 PCIe 5.0 Graphics CardOpens in a new window or tab
+  - $6,499 — MSI NVIDIA GeForce RTX 5090 32GB GDDR7 Gaming Trio OC Graphics Card
+  - $7,599 — ASUS ROG Astral GeForce RTX 5090 OC Edition 32GB GDDR7 Graphics Card
+  - $4,099 — MSI NVIDIA GeForce RTX 5090 32GB GDDR7 Gaming Trio OC Graphics Card
+  - $5,778 — PNY GeForce RTX 5090 OC Overclocked 32GB GDDR7 RGB Triple Fan GPU
+  - $5,999 — Zotac GeForce RTX 5090 AMP Extreme INFINITY RGB 32GB GDDR7 GPU
 
 - **NVIDIA GeForce RTX 5080**
-  - $1,649 — ZOTAC SOLID CORE OC GeForce RTX 5080 16GB GDDR7 Graphics Card GPUOpens in a new window or tab
-  - $1,939.99 — ASUS PRIME NVIDIA GeForce RTX 5080 OC edition 16GB GDDR7 PCI Express 5.0Opens in a new window or tab
-  - $1,999.95 — New ASUS Prime Nvidia GeForce RTX 5080 16GB GDDR7 PCI Express 5.0 Graphics CardOpens in a new window or tab
-  - $2,149.99 — MSI GeForce RTX 5080 Gaming Trio OC 16GB GPU Graphics Card - NEW SEALED-US STOCKOpens in a new window or tab
-  - $2,300 — NVIDIA GeForce RTX 5080 Founders Edition 16GB GDDR7 256-bit Video/Graphics CardOpens in a new window or tab
+  - $2,199 — ASUS Prime GeForce RTX 5080 16GB GDDR7 Graphics Card PCIe 5.0
+  - $2,199.99 — ASUS GeForce RTX 5080 16GB GDDR7 PRIME OC Graphics Card ⚡Brand New Sealed⚡
+  - $1,825 — PNY NVIDIA GeForce RTX 5080 16GB GDDR7 OC Stealth Mode PCIe 5.0
+  - $1,949.99 — MSI GeForce RTX 5080 Gaming Trio OC 16GB GDDR7 Graphics Card
+  - $1,359.29 — DELL Alienware NVIDIA GeForce RTX 5080 16GB GDDR7 Graphics Card
 
 - **NVIDIA GeForce RTX 5060 Ti 16GB**
-  - $729.99 — HP OEM Nvidia GEFORCE RTX 5060 Ti 16GB Graphics Card GPU P31145-001Opens in a new window or tab
-  - $700 — PNY GeForce RTX 5060 Ti 16GB GDDR7 OC DLSS 4 Ray Tracing GPUOpens in a new window or tab
-  - $750 — Never Used PNY NVIDIA GeForce RTX 5060 Ti 16GB GDDR7 Overclocked HDMI PCIe 8-PinOpens in a new window or tab
-  - $709.99 — ZOTAC GAMING GeForce RTX 5060 Ti Twin Edge OC White 16GB GDDR7Opens in a new window or tab
-  - $750 — ASUS Dual NVIDIA GeForce RTX 5060ti Graphics Card 16gbOpens in a new window or tab
+  - $725 — ASUS Dual GeForce RTX 5060 Ti 16GB OC Graphics Card Dual - RTX5060TI-O16G
+  - $710 — ASUS NVIDIA GeForce RTX GPU Graphics Card 5060ti 16gb Dual Fan OC pcie 5.0
+  - $730 — ASUS Dual GeForce RTX 5060 Ti 16GB GDDR7 Ray Tracing HDMI PCIe 5.0
+  - $788.99 — MSI NVIDIA GeForce RTX 5060 Ti Shadow 2X OC 16GB GDDR7 Graphics Card / Brand New
+  - $799.98 — PNY NVIDIA GeForce RTX 5060 Ti 16GB GDDR7 EPIC-X RGB Triple Fan OC Graphics Card
 
 - **NVIDIA RTX PRO 6000 Blackwell (96GB)**
-  - $17,000 — NVIDIA RTX PRO 6000 Blackwell Workstation Edition 96GB - Factory SealedOpens in a new window or tab
-  - $5,250 — NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 AI GPU Workstation Edition-RETURNS ✅Opens in a new window or tab
-  - $13,874 — PNY NVIDIA RTX PRO 6000 Blackwell Workstation Edition 96GB GDDR7Opens in a new window or tab
-  - $15,000 — PNY NVIDIA RTX PRO 6000 Blackwell Workstation Edition 96GB GDDR7Opens in a new window or tab
-  - $17,499.99 — NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 ECC AI Workstation GPU NEWOpens in a new window or tab
+  - $16,799.95 — NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 Workstation Edition New Retail
+  - $14,700 — NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 Workstation Edition New Retail
+  - $16,499 — PNY NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 NEW Workstation Edition 600W PCIe 5
+  - $16,499 — PNY NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 NEW Workstation Edition 600W PCIe 5
+  - $17,000 — NVIDIA RTX PRO 6000 Blackwell Workstation Edition 96GB - Factory Sealed
 
 - **Intel Arc Pro B60 24GB**
-  - $850 — ASRock Intel Arc Pro B60 Creator 24GB GDDR6 GPU NEW AI Workstation BlowerOpens in a new window or tab
-  - $880 — ASRock Intel Arc Pro B60 Creator 24GB GDDR6 AI Graphics Card NEW SEALED PCIe 5.0Opens in a new window or tab
-  - $906.27 — ASRock B60 Intel Arc Pro B60 24GB GDDR6  PCIe 5.0 x8 Graphics CardOpens in a new window or tab
-  - $999 — GUNNIR Intel Arc Pro B60 BS Single‑Slot 24GB GDDR6 PCIe5.0 x8 AV1 AI WorkstationOpens in a new window or tab
-  - $919.99 — ASRock Intel Arc Pro B60 24GB Creator Single-Fan AI & Workstation Graphics CardOpens in a new window or tab
+  - $850 — ASRock Creator Intel Arc Pro B60 24GB GDDR6 PCIe Blower Fan Graphics Card
+  - $815 — ASRock B60 Intel Arc Pro B60 B60 CT 24G 24GB 192-bit GDDR6 PCI Express 5.0 x8 Gr
+  - $825 — ASRock Creator Intel Arc Pro B60 24GB GDDR6
+  - $999 — GUNNIR Intel Arc Pro B60 BS Single‑Slot 24GB GDDR6 PCIe5.0 x8 AV1 AI Workstation
+  - $1,118.98 — New GUNNIR Intel Arc Pro B60 BS 24GB Single‑Slot GDDR6 PCIe5.0 x8 AV1 AI
 
 - **AMD Radeon AI PRO R9700 32GB**
-  - $1,929.99 — ASRock Creator Radeon AI Pro R9700 32GB GDDR6 PCIe 5.0 GPUOpens in a new window or tab
-  - $1,789 — ASRock Creator Radeon AI Pro R9700 32GB 256bit GDDR6 PCIE 5.0x16 Graphics CardOpens in a new window or tab
-  - $1,929.99 — ASUS Turbo Radeon AI PRO R9700 32GB GDDR6 PCIe 5.0 GPUOpens in a new window or tab
-  - $1,900 — ASRock AMD Radeon AI PRO R9700 Creator 32GB GDDR6Opens in a new window or tab
-  - $2,349.95 — Gigabyte Radeon AI PRO R9700 TOP 32GB GDDR6 Workstation GPU PCIe 5.0 Brand NewOpens in a new window or tab
+  - $1,900 — ASRock Creator Radeon AI PRO R9700 32GB GDDR6 R9700 CT 32G Blower PCIe 5.0 GPU
+  - $1,840 — XFX AMD Radeon AI Pro R9700 Blower 32GB GDDR6 Graphics Card HDMI
+  - $1,920 — XFX AMD Radeon AI Pro R9700 32GB GDDR6 Blower PCIe HDMI RX-97XPRO
+  - $1,850 — AMD Radeon AI Pro R9700 gpu 32gb VRAM
+  - $1,900 — ASRock AMD Radeon AI Pro R9700 32GB
 
 - **AMD Ryzen AI Max+ 395 Mini PC (128GB)**
-  - $3,979.99 — GMKtec EVO-X2 AI Mini PC AMD Ryzen AI Max+ 395 128GB LPDDR5X RAM 2TB SSD 126TOPSOpens in a new window or tab
-  - $3,300 — GMKtec EVO-X2 Mini PC Ryzen AI Max+ 395 128GB LPDDR5X 2TB SSDOpens in a new window or tab
-  - $4,149.99 — GMKtec EVO-X3 Mini PC AMD Ryzen AI Max+ 395 128GB LPDDR5X RAM 2TB SSD OCuLinkOpens in a new window or tab
-  - $3,499 — Beelink GTR Pro Mini PC Ryzen AI Max+ 395 128GB 2TB (v2.2) Brand new sealedOpens in a new window or tab
-  - $2,700 — BOSMAN M5 Ryzen AI Max+ 395 128GB 2TB Mini PC / Strix Halo / Tested WorkingOpens in a new window or tab
+  - $2,999.99 — GEEKOM A9 Mega AI Mini PC Ryzen AI Max+ 395 128GB RAM 2TB SSD Radeon 8060S Win11
+  - $3,399 — MINISFORUM MS-S1 MAX Mini AI PC 128GB RAM 2TB SSD AMD Ryzen AI Max+ 395
+  - $2,750 — AIFUT AI Mini PC – AMD Ryzen AI Max+ 395 / 128GB RAM / 2x1TB NVMe / Radeon 8060S
+  - $2,740 — BOSGAME M5 AI Mini PC Ryzen AI Max+ 395 128GB RAM 2TB SSD Radeon 8060S
+  - $3,150 — GMKtec EVO-X2 Mini PC Ryzen AI Max+ 395 (Strix Halo) 128GB 2TB SSD NPU Local AI
 
 - **NVIDIA DGX Spark (128GB system)**
-  - $6,249 — NVIDIA DGX Spark GB10 Grace Blackwell AI Desktop Workstation 128gb RAM 4tb NVMeOpens in a new window or tab
-  - $6,449.99 — NVIDIA DGX Spark Founders Edition — 128GB / 4TB — GB10 Grace Blackwell SuperchipOpens in a new window or tab
-  - $6,650 — NVIDIA DGX Spark - 128GB LPDDR5x Unified RAM - 4TB SSD - Blackwell ArchitectureOpens in a new window or tab
-  - $7,250 — NVIDIA DGX Spark 4TB 128GB GB10 Founders Edition New Factory SealedOpens in a new window or tab
-  - $7,400 — NVIDIA DGX Spark 4TB Founders Edition GB10 128GB Grace BlackwellOpens in a new window or tab
+  - $6,200 — NVIDIA DGX Spark 128GB - 4TB NVMe - GB10
+  - $4,600 — NVIDIA DGX Spark 4TB 128GB GB10 Grace Blackwell - NEW/SEALED ready for ship
+  - $6,200 — NVIDIA DGX Spark GB10 AI Workstation 128GB Unified, 4TB NVMe
+  - $6,299 — NVIDIA DGX Spark Founders Edition 128GB Memory 4TB SSD GB10 - GENTLY USED
+  - $6,300 — NVIDIA DGX Spark - 128GB LPDDR5x Unified RAM - 4TB SSD - Blackwell Architecture
 
 - **Apple Mac Studio M3 Ultra (96GB)**
-  - $4,699.99 — Mac Studio 2025 M3 Ultra 28-Core CPU 60-Core GPU 96GB 1TB - NEWOpens in a new window or tab
-  - $3,800 — Apple Mac Studio M3 Ultra 96GB RAM 4TB SSD - 56801135Opens in a new window or tab
-  - $4,750 — Apple Mac Studio M3 Ultra 96GB RAM 1TB SSD - 56801123Opens in a new window or tab
-  - $3,650 — Apple Mac Studio M3 Ultra 96GB RAM 1TB SSD - 56801165Opens in a new window or tab
-  - $4,999.95 — Apple Mac Studio M3 Ultra 28C/60C 96GB 1TB Used WarrantyOpens in a new window or tab
+  - $4,700 — Apple Mac Studio 2025 M3 Ultra 28-Core CPU 60-Core GPU 96GB RAM 1TB SSD
+  - $4,246 — Mac Studio Silver 2025 M3 Ultra 28-Core CPU 60-Core GPU 96GB Ram 1 TB Good
+  - $4,349.99 — 2025 Apple Mac Studio M3 Ultra 60 Core 4.0GHz 96GB RAM 1TB SSD MU973LL/A
+  - $4,689.99 — Mac Studio 2025 M3 Ultra 28-Core CPU 60-Core GPU 96GB 1TB - Excellent
+  - $4,399 — Apple Mac Studio M3 Ultra 28-core 1TB SSD 96GB RAM Silver MU973LL/A 2025 Model

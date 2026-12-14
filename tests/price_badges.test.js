@@ -51,13 +51,13 @@ describe('GPU Price Badges (/api/badge/:gpuId and /badges)', () => {
     assert.equal(resSvg.headers['Content-Type'], 'image/svg+xml; charset=utf-8');
     assert.equal(resSvg.headers['Access-Control-Allow-Origin'], '*');
     assert.match(resSvg.headers['Cache-Control'], /s-maxage=3600/);
-    assert.ok(typeof resSvg.body === 'string' && resSvg.body.includes('$895'));
+    assert.ok(typeof resSvg.body === 'string' && resSvg.body.includes('$800'));
 
     // Dynamic Next/Vercel param without .svg
     const resQuery = createMockRes();
     handler({ method: 'GET', url: '/api/badge/rtx-5090', query: { gpuId: 'rtx-5090' } }, resQuery);
     assert.equal(resQuery.statusCode, 200);
-    assert.ok(resQuery.body.includes('$6,250'));
+    assert.ok(resQuery.body.includes('$6,800'));
 
     // HEAD request
     const resHead = createMockRes();

@@ -1,6 +1,6 @@
 // The GPUs and AI systems tracked for local AI, with used prices estimated from current eBay listings
-// Last updated: 2026-12-05T02:18:18.248Z
-export const GPUS_UPDATED_AT = '2026-12-05T02:18:18.248Z';
+// Last updated: 2026-12-14T02:28:35.211Z
+export const GPUS_UPDATED_AT = '2026-12-14T02:28:35.211Z';
 export const GPUS_DATA = [
   {
     "id": "rtx-3090",
@@ -9,13 +9,13 @@ export const GPUS_DATA = [
     "vramType": "GDDR6X",
     "bandwidth": 936,
     "tdp": 350,
-    "usedStreetPrice": 895,
-    "usedPriceLow": 637,
+    "usedStreetPrice": 800,
+    "usedPriceLow": 700,
     "usedPriceHigh": 1000,
     "newPrice": null,
-    "trend7d": null,
-    "trend30d": 4.1,
-    "pricePerGb": 37.29,
+    "trend7d": -10.6,
+    "trend30d": -5.8,
+    "pricePerGb": 33.33,
     "multiGpuScore": 9.8,
     "aiRating": "King of Local 70B",
     "summary": "The uncontested value king of local AI. Dual 3090s give 48GB VRAM with NVLink support for about {dualPrice} total GPU spend. Excellent memory bandwidth (936 GB/s).",
@@ -73,14 +73,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 895
+        "price": 800
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+3090+24GB",
-    "priceSampleCount": 15,
-    "priceWindowStart": "2026-05-17",
-    "priceWindowEnd": "2026-12-02",
+    "priceSampleCount": 14,
+    "priceWindowStart": "2026-05-26",
+    "priceWindowEnd": "2026-12-13",
     "buyingChecklist": {
       "intro": "Card-specific inspection and installation checks before buying or installing a used RTX 3090 for local LLM inference.",
       "items": [
@@ -128,11 +128,11 @@ export const GPUS_DATA = [
     "bandwidth": 1008,
     "tdp": 450,
     "usedStreetPrice": 2000,
-    "usedPriceLow": 1550,
-    "usedPriceHigh": 2200,
+    "usedPriceLow": 1300,
+    "usedPriceHigh": 2199,
     "newPrice": 1849,
-    "trend7d": null,
-    "trend30d": 29,
+    "trend7d": 0,
+    "trend30d": 25,
     "pricePerGb": 83.33,
     "multiGpuScore": 6.5,
     "aiRating": "Peak Consumer Compute",
@@ -197,9 +197,9 @@ export const GPUS_DATA = [
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RTX+4090+24GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+4090+24GB",
-    "priceSampleCount": 21,
-    "priceWindowStart": "2026-05-11",
-    "priceWindowEnd": "2026-12-02",
+    "priceSampleCount": 25,
+    "priceWindowStart": "2026-06-10",
+    "priceWindowEnd": "2026-12-13",
     "buyingChecklist": {
       "intro": "Key inspection checks for buying a used RTX 4090 (connector safety, board integrity, and physical clearance).",
       "items": [
@@ -241,13 +241,13 @@ export const GPUS_DATA = [
     "vramType": "GDDR6",
     "bandwidth": 960,
     "tdp": 355,
-    "usedStreetPrice": 1200,
-    "usedPriceLow": 1000,
+    "usedStreetPrice": 1249,
+    "usedPriceLow": 999,
     "usedPriceHigh": 1300,
     "newPrice": 919,
-    "trend7d": null,
-    "trend30d": 9.1,
-    "pricePerGb": 50,
+    "trend7d": 4.1,
+    "trend30d": 4.1,
+    "pricePerGb": 52.04,
     "multiGpuScore": 7.2,
     "aiRating": "High Bandwidth Alternative",
     "summary": "24GB VRAM with 960 GB/s bandwidth. With recent ROCm 6.2+ and vLLM/Ollama Linux support, it is a viable non-CUDA choice, though multi-card tensor parallel requires Linux.",
@@ -305,14 +305,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 1200
+        "price": 1249
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RX+7900+XTX+24GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=RX+7900+XTX+24GB",
-    "priceSampleCount": 49,
-    "priceWindowStart": "2026-05-27",
-    "priceWindowEnd": "2026-12-03"
+    "priceSampleCount": 50,
+    "priceWindowStart": "2026-04-08",
+    "priceWindowEnd": "2026-12-13"
   },
   {
     "id": "rtx-4060-ti-16gb",
@@ -321,13 +321,13 @@ export const GPUS_DATA = [
     "vramType": "GDDR6",
     "bandwidth": 288,
     "tdp": 165,
-    "usedStreetPrice": 485,
-    "usedPriceLow": 466,
+    "usedStreetPrice": 500,
+    "usedPriceLow": 450,
     "usedPriceHigh": 500,
     "newPrice": 449,
-    "trend7d": null,
-    "trend30d": 3.2,
-    "pricePerGb": 30.31,
+    "trend7d": 3.1,
+    "trend30d": 2,
+    "pricePerGb": 31.25,
     "multiGpuScore": 8.5,
     "aiRating": "Modern Low-Power 16GB",
     "summary": "The cheapest modern 16GB Ada card. Extremely power-efficient (165W) and easy to cool. Bandwidth is limited (288 GB/s), but perfect for 8B-14B models or budget 2x setup.",
@@ -384,14 +384,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 485
+        "price": 500
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RTX+4060+Ti+16GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+4060+Ti+16GB",
     "priceSampleCount": 8,
-    "priceWindowStart": "2026-05-03",
-    "priceWindowEnd": "2026-11-30",
+    "priceWindowStart": "2026-06-12",
+    "priceWindowEnd": "2026-12-12",
     "buyingChecklist": {
       "intro": "Checks before buying a used RTX 4060 Ti 16GB so you don't end up with the 8GB model or bandwidth-starved risers.",
       "items": [
@@ -429,13 +429,13 @@ export const GPUS_DATA = [
     "vramType": "GDDR6",
     "bandwidth": 360,
     "tdp": 170,
-    "usedStreetPrice": 345,
-    "usedPriceLow": 290,
-    "usedPriceHigh": 365,
+    "usedStreetPrice": 350,
+    "usedPriceLow": 300,
+    "usedPriceHigh": 370,
     "newPrice": 279,
-    "trend7d": null,
-    "trend30d": 4.5,
-    "pricePerGb": 28.75,
+    "trend7d": 1.4,
+    "trend30d": 2.9,
+    "pricePerGb": 29.17,
     "multiGpuScore": 8,
     "aiRating": "Budget Gateway",
     "summary": "The undisputed budget gateway into local AI. 12GB of VRAM for about {price} allows running Llama 3 8B at full Q8 or Mistral NeMo at Q4. Great price-to-VRAM ratio.",
@@ -492,14 +492,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 345
+        "price": 350
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RTX+3060+12GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+3060+12GB",
-    "priceSampleCount": 56,
-    "priceWindowStart": "2026-05-25",
-    "priceWindowEnd": "2026-12-03",
+    "priceSampleCount": 50,
+    "priceWindowStart": "2026-05-27",
+    "priceWindowEnd": "2026-12-13",
     "buyingChecklist": {
       "intro": "Used RTX 3060 12GB checks to avoid the 8GB 128-bit variant and ex-mining wear.",
       "items": [
@@ -537,13 +537,13 @@ export const GPUS_DATA = [
     "vramType": "GDDR5",
     "bandwidth": 346,
     "tdp": 250,
-    "usedStreetPrice": 299,
-    "usedPriceLow": 275,
-    "usedPriceHigh": 350,
+    "usedStreetPrice": 295,
+    "usedPriceLow": 279,
+    "usedPriceHigh": 330,
     "newPrice": null,
-    "trend7d": null,
-    "trend30d": 3.1,
-    "pricePerGb": 12.46,
+    "trend7d": -1.3,
+    "trend30d": -1.3,
+    "pricePerGb": 12.29,
     "multiGpuScore": 6,
     "aiRating": "Tinkerer Ultra-Budget 24GB",
     "summary": "24GB VRAM for about {price}. A datacentre Pascal card requiring a custom cooling fan shroud and no video output. Slow on FP16, but runs GGUF quantized models surprisingly well.",
@@ -600,14 +600,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 299
+        "price": 295
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=Nvidia+Tesla+P40+24GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=NVIDIA+Tesla+P40+24GB",
-    "priceSampleCount": 57,
+    "priceSampleCount": 56,
     "priceWindowStart": "2026-05-30",
-    "priceWindowEnd": "2026-12-03"
+    "priceWindowEnd": "2026-12-13"
   },
   {
     "id": "rtx-4080-super",
@@ -616,13 +616,13 @@ export const GPUS_DATA = [
     "vramType": "GDDR6X",
     "bandwidth": 736,
     "tdp": 320,
-    "usedStreetPrice": 1300,
-    "usedPriceLow": 1075,
-    "usedPriceHigh": 1380,
+    "usedStreetPrice": 1299,
+    "usedPriceLow": 999,
+    "usedPriceHigh": 1385,
     "newPrice": 999,
-    "trend7d": null,
-    "trend30d": 8.3,
-    "pricePerGb": 81.25,
+    "trend7d": -0.1,
+    "trend30d": 4.3,
+    "pricePerGb": 81.19,
     "multiGpuScore": 6.8,
     "aiRating": "Fast Compute, VRAM Bottleneck",
     "summary": "Fast 736 GB/s bandwidth and great Ada Lovelace inference speed, but capped at 16GB VRAM. Expensive per GB compared to used 3090.",
@@ -679,14 +679,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 1300
+        "price": 1299
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RTX+4080+Super+16GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+4080+Super+16GB",
-    "priceSampleCount": 46,
-    "priceWindowStart": "2026-07-18",
-    "priceWindowEnd": "2026-12-03"
+    "priceSampleCount": 48,
+    "priceWindowStart": "2026-05-08",
+    "priceWindowEnd": "2026-12-12"
   },
   {
     "id": "rtx-3080-10gb",
@@ -696,11 +696,11 @@ export const GPUS_DATA = [
     "bandwidth": 760,
     "tdp": 320,
     "usedStreetPrice": 450,
-    "usedPriceLow": 338,
-    "usedPriceHigh": 490,
+    "usedPriceLow": 395,
+    "usedPriceHigh": 489,
     "newPrice": null,
-    "trend7d": null,
-    "trend30d": 12.5,
+    "trend7d": 0,
+    "trend30d": 3.4,
     "pricePerGb": 45,
     "multiGpuScore": 7,
     "aiRating": "High Bandwidth 8B Speeder",
@@ -762,9 +762,9 @@ export const GPUS_DATA = [
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RTX+3080+10GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+3080+10GB",
-    "priceSampleCount": 51,
-    "priceWindowStart": "2026-11-30",
-    "priceWindowEnd": "2026-12-03"
+    "priceSampleCount": 45,
+    "priceWindowStart": "2026-06-01",
+    "priceWindowEnd": "2026-12-13"
   },
   {
     "id": "rtx-a5000",
@@ -774,10 +774,10 @@ export const GPUS_DATA = [
     "bandwidth": 768,
     "tdp": 230,
     "usedStreetPrice": 2200,
-    "usedPriceLow": 1999,
-    "usedPriceHigh": 2399,
+    "usedPriceLow": 2000,
+    "usedPriceHigh": 2350,
     "newPrice": 2250,
-    "trend7d": null,
+    "trend7d": 0,
     "trend30d": 46.2,
     "pricePerGb": 91.67,
     "multiGpuScore": 9.9,
@@ -841,9 +841,9 @@ export const GPUS_DATA = [
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=Nvidia+RTX+A5000+24GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=NVIDIA+RTX+A5000+24GB",
-    "priceSampleCount": 103,
-    "priceWindowStart": "2026-05-12",
-    "priceWindowEnd": "2026-12-03"
+    "priceSampleCount": 105,
+    "priceWindowStart": "2026-05-14",
+    "priceWindowEnd": "2026-12-12"
   },
   {
     "id": "mac-studio-m2-ultra",
@@ -854,10 +854,10 @@ export const GPUS_DATA = [
     "tdp": 140,
     "usedStreetPrice": 3100,
     "usedPriceLow": 2700,
-    "usedPriceHigh": 3499,
+    "usedPriceHigh": 3390,
     "newPrice": null,
-    "trend7d": null,
-    "trend30d": -6.1,
+    "trend7d": 0,
+    "trend30d": -3.1,
     "pricePerGb": 48.44,
     "multiGpuScore": 10,
     "aiRating": "Unified Memory Champion",
@@ -921,9 +921,9 @@ export const GPUS_DATA = [
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=Mac+Studio+M2+Ultra+unified+memory&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=Apple+Mac+Studio+M2+Ultra",
-    "priceSampleCount": 46,
+    "priceSampleCount": 44,
     "priceWindowStart": "2026-05-07",
-    "priceWindowEnd": "2026-12-03"
+    "priceWindowEnd": "2026-12-12"
   },
   {
     "id": "rtx-5090",
@@ -932,14 +932,14 @@ export const GPUS_DATA = [
     "vramType": "GDDR7",
     "bandwidth": 1792,
     "tdp": 575,
-    "usedStreetPrice": 6250,
-    "usedPriceLow": 4999,
-    "usedPriceHigh": 6900,
+    "usedStreetPrice": 6800,
+    "usedPriceLow": 5778,
+    "usedPriceHigh": 7400,
     "newPrice": null,
     "soldNew": true,
-    "trend7d": null,
-    "trend30d": -3.1,
-    "pricePerGb": 195.31,
+    "trend7d": 8.8,
+    "trend30d": 13.3,
+    "pricePerGb": 212.5,
     "multiGpuScore": 5,
     "aiRating": "Fastest 32GB Consumer Card",
     "summary": "The fastest consumer card for local AI: 32GB of GDDR7 at 1,792 GB/s, nearly double a 3090's bandwidth. Fits 30B-class models at Q8 and MoE models like Qwen 3 30B-A3B with long context on one card. It has sold far above its launch MSRP through 2026, so the price here comes from current listings.",
@@ -965,14 +965,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 6250
+        "price": 6800
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RTX+5090+32GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+5090+32GB",
     "priceSampleCount": 58,
-    "priceWindowStart": "2026-04-20",
-    "priceWindowEnd": "2026-12-03",
+    "priceWindowStart": "2026-05-15",
+    "priceWindowEnd": "2026-12-13",
     "buyingChecklist": {
       "intro": "RTX 5090 cards draw up to 575W over a single 12V-2x6 cable and sell well above MSRP; verify silicon integrity and power delivery immediately.",
       "items": [
@@ -1014,14 +1014,14 @@ export const GPUS_DATA = [
     "vramType": "GDDR7",
     "bandwidth": 960,
     "tdp": 360,
-    "usedStreetPrice": 1900,
-    "usedPriceLow": 1698,
-    "usedPriceHigh": 2300,
+    "usedStreetPrice": 1810,
+    "usedPriceLow": 1589,
+    "usedPriceHigh": 2199,
     "newPrice": null,
     "soldNew": true,
-    "trend7d": null,
-    "trend30d": 0.1,
-    "pricePerGb": 118.75,
+    "trend7d": -4.7,
+    "trend30d": -9.5,
+    "pricePerGb": 113.13,
     "multiGpuScore": 5,
     "aiRating": "Fast but 16GB-Limited",
     "summary": "16GB of GDDR7 at 960 GB/s: about as fast as a 3090 for models that fit, but 16GB tops out around 14B dense models at high quants, or MoE models such as gpt-oss-20b and Gemma 4 26B MoE at Q4.",
@@ -1046,14 +1046,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 1900
+        "price": 1810
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RTX+5080+16GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+5080+16GB",
-    "priceSampleCount": 52,
-    "priceWindowStart": "2026-11-07",
-    "priceWindowEnd": "2026-12-03"
+    "priceSampleCount": 51,
+    "priceWindowStart": "2026-06-12",
+    "priceWindowEnd": "2026-12-13"
   },
   {
     "id": "rtx-5060-ti-16gb",
@@ -1062,14 +1062,14 @@ export const GPUS_DATA = [
     "vramType": "GDDR7",
     "bandwidth": 448,
     "tdp": 180,
-    "usedStreetPrice": 749,
-    "usedPriceLow": 660,
-    "usedPriceHigh": 850,
+    "usedStreetPrice": 750,
+    "usedPriceLow": 630,
+    "usedPriceHigh": 800,
     "newPrice": null,
     "soldNew": true,
-    "trend7d": null,
-    "trend30d": 7.8,
-    "pricePerGb": 46.81,
+    "trend7d": 0.1,
+    "trend30d": 3.4,
+    "pricePerGb": 46.88,
     "multiGpuScore": 7,
     "aiRating": "Cheapest New 16GB NVIDIA",
     "summary": "The cheapest current-generation 16GB NVIDIA card: 448 GB/s at 180W. Runs 8-14B models at Q8 and small-active MoE models such as gpt-oss-20b comfortably. Check listings are the 16GB card; an 8GB version uses the same name.",
@@ -1094,14 +1094,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 749
+        "price": 750
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RTX+5060+Ti+16GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=RTX+5060+Ti+16GB",
-    "priceSampleCount": 57,
-    "priceWindowStart": "2026-05-11",
-    "priceWindowEnd": "2026-12-03"
+    "priceSampleCount": 60,
+    "priceWindowStart": "2026-11-15",
+    "priceWindowEnd": "2026-12-13"
   },
   {
     "id": "rtx-pro-6000-blackwell",
@@ -1110,14 +1110,14 @@ export const GPUS_DATA = [
     "vramType": "GDDR7 ECC",
     "bandwidth": 1792,
     "tdp": 600,
-    "usedStreetPrice": 15500,
+    "usedStreetPrice": 15600,
     "usedPriceLow": 13000,
-    "usedPriceHigh": 16850,
+    "usedPriceHigh": 16999,
     "newPrice": null,
     "soldNew": true,
-    "trend7d": null,
-    "trend30d": -1.6,
-    "pricePerGb": 161.46,
+    "trend7d": 0.6,
+    "trend30d": -1.9,
+    "pricePerGb": 162.5,
     "multiGpuScore": 8,
     "aiRating": "One-Card 96GB Answer",
     "summary": "One card with 96GB of ECC GDDR7 at 1,792 GB/s: runs 70B at Q8, gpt-oss-120b at native precision and Llama 4 Scout at Q4 on a single GPU, with no multi-card setup. A workstation card whose price has climbed sharply through 2026, so this row goes stale fastest. The 300W Max-Q version is a different card and is excluded from the price.",
@@ -1143,14 +1143,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 15500
+        "price": 15600
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=RTX+PRO+6000+Blackwell+96GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=NVIDIA+RTX+PRO+6000+Blackwell",
-    "priceSampleCount": 51,
-    "priceWindowStart": "2026-05-01",
-    "priceWindowEnd": "2026-12-03"
+    "priceSampleCount": 53,
+    "priceWindowStart": "2026-05-30",
+    "priceWindowEnd": "2026-12-12"
   },
   {
     "id": "arc-pro-b60",
@@ -1161,11 +1161,11 @@ export const GPUS_DATA = [
     "tdp": 200,
     "usedStreetPrice": 850,
     "usedPriceLow": 650,
-    "usedPriceHigh": 920,
+    "usedPriceHigh": 926,
     "newPrice": null,
     "soldNew": true,
-    "trend7d": null,
-    "trend30d": 6.6,
+    "trend7d": 0,
+    "trend30d": -3.4,
     "pricePerGb": 35.42,
     "multiGpuScore": 7,
     "aiRating": "Budget 24GB, Linux Dual-Card",
@@ -1196,9 +1196,9 @@ export const GPUS_DATA = [
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=Arc+Pro+B60+24GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=Intel+Arc+Pro+B60+24GB",
-    "priceSampleCount": 27,
-    "priceWindowStart": "2026-09-09",
-    "priceWindowEnd": "2026-11-30"
+    "priceSampleCount": 33,
+    "priceWindowStart": "2026-09-16",
+    "priceWindowEnd": "2026-12-13"
   },
   {
     "id": "radeon-ai-pro-r9700",
@@ -1207,14 +1207,14 @@ export const GPUS_DATA = [
     "vramType": "GDDR6",
     "bandwidth": 640,
     "tdp": 300,
-    "usedStreetPrice": 1967,
+    "usedStreetPrice": 1930,
     "usedPriceLow": 1750,
     "usedPriceHigh": 2247,
     "newPrice": null,
     "soldNew": true,
-    "trend7d": null,
-    "trend30d": 12.4,
-    "pricePerGb": 61.47,
+    "trend7d": -1.9,
+    "trend30d": 7.2,
+    "pricePerGb": 60.31,
     "multiGpuScore": 9,
     "aiRating": "32GB Blower for Multi-GPU",
     "summary": "32GB of GDDR6 at 640 GB/s in a two-slot blower card designed for multi-GPU workstations, with ROCm support. Same VRAM as an RTX 5090 at a fraction of the price, though about a third of its bandwidth and without CUDA.",
@@ -1239,14 +1239,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 1967
+        "price": 1930
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=Radeon+AI+PRO+R9700+32GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=AMD+Radeon+AI+PRO+R9700+32GB",
-    "priceSampleCount": 52,
-    "priceWindowStart": "2026-09-09",
-    "priceWindowEnd": "2026-12-02"
+    "priceSampleCount": 58,
+    "priceWindowStart": "2026-06-06",
+    "priceWindowEnd": "2026-12-13"
   },
   {
     "id": "strix-halo-128gb",
@@ -1256,11 +1256,11 @@ export const GPUS_DATA = [
     "bandwidth": 256,
     "tdp": 120,
     "usedStreetPrice": 3200,
-    "usedPriceLow": 2975,
-    "usedPriceHigh": 3800,
+    "usedPriceLow": 2799,
+    "usedPriceHigh": 3650,
     "newPrice": null,
     "soldNew": true,
-    "trend7d": null,
+    "trend7d": 0,
     "trend30d": 3.2,
     "pricePerGb": 25,
     "multiGpuScore": 3,
@@ -1292,9 +1292,9 @@ export const GPUS_DATA = [
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=Ryzen+AI+Max++395+128GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=AMD+Ryzen+AI+Max%2B+395",
-    "priceSampleCount": 37,
-    "priceWindowStart": "2026-05-07",
-    "priceWindowEnd": "2026-12-01"
+    "priceSampleCount": 39,
+    "priceWindowStart": "2026-08-28",
+    "priceWindowEnd": "2026-12-13"
   },
   {
     "id": "dgx-spark",
@@ -1303,14 +1303,14 @@ export const GPUS_DATA = [
     "vramType": "Unified LPDDR5X",
     "bandwidth": 273,
     "tdp": 140,
-    "usedStreetPrice": 6300,
+    "usedStreetPrice": 6299,
     "usedPriceLow": 5957,
-    "usedPriceHigh": 7399,
+    "usedPriceHigh": 6900,
     "newPrice": null,
     "soldNew": true,
-    "trend7d": null,
-    "trend30d": -8.7,
-    "pricePerGb": 49.22,
+    "trend7d": 0,
+    "trend30d": -6,
+    "pricePerGb": 49.21,
     "multiGpuScore": 6,
     "aiRating": "CUDA in a 128GB Box",
     "summary": "A complete desktop AI system, not a graphics card: NVIDIA's GB10 Grace Blackwell chip with 128GB of unified LPDDR5X and the full CUDA stack in a small box. The catch is bandwidth: 273 GB/s is under a third of a 3090's, so large dense models generate slowly for the price; MoE models suit it better.",
@@ -1335,14 +1335,14 @@ export const GPUS_DATA = [
       },
       {
         "date": "Dec 2026",
-        "price": 6300
+        "price": 6299
       }
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=NVIDIA+DGX+Spark&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=NVIDIA+DGX+Spark",
-    "priceSampleCount": 40,
+    "priceSampleCount": 36,
     "priceWindowStart": "2026-10-04",
-    "priceWindowEnd": "2026-12-03"
+    "priceWindowEnd": "2026-12-12"
   },
   {
     "id": "mac-studio-m3-ultra",
@@ -1356,8 +1356,8 @@ export const GPUS_DATA = [
     "usedPriceHigh": 5100,
     "newPrice": null,
     "soldNew": false,
-    "trend7d": null,
-    "trend30d": -3.8,
+    "trend7d": 0,
+    "trend30d": -2.2,
     "pricePerGb": 45.83,
     "multiGpuScore": 9,
     "aiRating": "Silent 96GB Unified Box",
@@ -1388,8 +1388,8 @@ export const GPUS_DATA = [
     ],
     "ebaySoldUrl": "https://www.ebay.com/sch/i.html?_nkw=Mac+Studio+M3+Ultra+96GB&LH_Sold=1&LH_Complete=1",
     "amazonSearchUrl": "https://www.amazon.com/s?k=Apple+Mac+Studio+M3+Ultra",
-    "priceSampleCount": 59,
-    "priceWindowStart": "2026-04-26",
-    "priceWindowEnd": "2026-12-02"
+    "priceSampleCount": 58,
+    "priceWindowStart": "2026-05-20",
+    "priceWindowEnd": "2026-12-12"
   }
 ];
