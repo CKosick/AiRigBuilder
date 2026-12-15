@@ -1425,5 +1425,147 @@
         "note": "Exact match at $22,299"
       }
     ]
+  },
+  {
+    "appliedAt": "2026-12-15T02:08:25.679Z",
+    "measuredDate": "2026-12-14",
+    "asOf": "December 2026",
+    "run": "run8-parts-apply",
+    "summary": {
+      "updatedParts": 6,
+      "updatedBuildRows": 7,
+      "heldUnavailable": 2,
+      "gpuPricesChanged": 0
+    },
+    "updates": [
+      {
+        "index": 1,
+        "category": "Case & Spacing",
+        "oldName": "Fractal Design Meshify 2 or Phanteks Enthoo Pro 2",
+        "newName": "Fractal Design Meshify 2 or Phanteks Enthoo Pro 2",
+        "oldPrice": 131,
+        "measuredPrice": 192.12,
+        "newPrice": 192,
+        "diff": 61,
+        "pctChange": 46.6,
+        "status": "IN_STOCK",
+        "source": "Amazon DP B0822ZD9NP",
+        "oldUrl": "https://www.amazon.com/dp/B0822ZD9NP",
+        "newUrl": "https://www.amazon.com/dp/B0822ZD9NP",
+        "note": "Run 8 parts apply: B0822ZD9NP repriced ($131 -> $192.12 measured, $192 applied)"
+      },
+      {
+        "index": 2,
+        "category": "Case",
+        "oldName": "Fractal Design Meshify 2 Black",
+        "newName": "Fractal Design Meshify 2 Black",
+        "oldPrice": 131,
+        "measuredPrice": 192.12,
+        "newPrice": 192,
+        "diff": 61,
+        "pctChange": 46.6,
+        "status": "IN_STOCK",
+        "source": "Amazon DP B0822ZD9NP",
+        "oldUrl": "https://www.amazon.com/dp/B0822ZD9NP",
+        "newUrl": "https://www.amazon.com/dp/B0822ZD9NP",
+        "note": "Run 8 parts apply: B0822ZD9NP repriced ($131 -> $192.12 measured, $192 applied; both template rows)"
+      },
+      {
+        "index": 3,
+        "category": "Case",
+        "oldName": "Montech Air 903 Max",
+        "newName": "Montech Air 903 Max",
+        "oldPrice": 118,
+        "measuredPrice": 79.9,
+        "newPrice": 80,
+        "diff": -38,
+        "pctChange": -32.2,
+        "status": "IN_STOCK",
+        "source": "Amazon DP B0CB26ZFKV",
+        "oldUrl": "https://www.amazon.com/dp/B0CB26ZFKV",
+        "newUrl": "https://www.amazon.com/dp/B0CB26ZFKV",
+        "note": "Run 8 parts apply: $118 -> $79.90 measured ($80 applied)"
+      },
+      {
+        "index": 4,
+        "category": "Power Supply (PSU)",
+        "oldName": "Thermaltake Toughpower GT 750W 80+ Gold (ATX 3.1)",
+        "newName": "Thermaltake Toughpower GT 750W 80+ Gold (ATX 3.1)",
+        "oldPrice": 70,
+        "measuredPrice": 84.99,
+        "newPrice": 85,
+        "diff": 15,
+        "pctChange": 21.4,
+        "status": "IN_STOCK",
+        "source": "Amazon DP B0DJ6BM9X8",
+        "oldUrl": "https://www.amazon.com/dp/B0DJ6BM9X8",
+        "newUrl": "https://www.amazon.com/dp/B0DJ6BM9X8",
+        "note": "Run 8 parts apply: $70 -> $84.99 measured ($85 applied)"
+      },
+      {
+        "index": 5,
+        "category": "Case",
+        "oldName": "DeepCool CC560 V2 / Montech X3 Mesh",
+        "newName": "DeepCool CC560 V2 / Montech X3 Mesh",
+        "oldPrice": 60,
+        "measuredPrice": 69.99,
+        "newPrice": 70,
+        "diff": 10,
+        "pctChange": 16.7,
+        "status": "IN_STOCK",
+        "source": "Amazon DP B09246FCTZ",
+        "oldUrl": "https://www.amazon.com/dp/B09246FCTZ",
+        "newUrl": "https://www.amazon.com/dp/B09246FCTZ",
+        "note": "Run 8 parts apply: $60 -> $69.99 measured ($70 applied)"
+      },
+      {
+        "index": 6,
+        "category": "Power Supply (PSU)",
+        "oldName": "be quiet! Pure Power 13 M 1000W 80+ Gold",
+        "newName": "be quiet! Pure Power 13 M 1000W 80+ Gold",
+        "oldPrice": 112,
+        "measuredPrice": 129.9,
+        "newPrice": 130,
+        "diff": 18,
+        "pctChange": 16.1,
+        "status": "IN_STOCK",
+        "source": "Amazon DP B0FBXX1D17",
+        "oldUrl": "https://www.amazon.com/dp/B0FBXX1D17",
+        "newUrl": "https://www.amazon.com/dp/B0FBXX1D17",
+        "note": "Run 8 parts apply: $112 -> $129.90 measured ($130 applied)"
+      }
+    ],
+    "heldUnavailable": [
+      {
+        "name": "Corsair Vengeance 64GB (2x32GB) DDR5-6000",
+        "asin": "B0C5M7J967",
+        "url": "https://www.amazon.com/dp/B0C5M7J967",
+        "heldPrice": 1400,
+        "status": "UNAVAILABLE_HELD",
+        "verifiedDate": "2026-12-14",
+        "proposedSubstitute": {
+          "name": "G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30",
+          "asin": "B0CGQ3KS8X",
+          "url": "https://www.amazon.com/dp/B0CGQ3KS8X",
+          "measuredPrice": 1299.99,
+          "seller": "RACERSPEED INC (Ships from Amazon)"
+        }
+      },
+      {
+        "name": "Gigabyte B550M DS3H AC",
+        "asin": "B08R5736B3",
+        "url": "https://www.amazon.com/dp/B08R5736B3",
+        "heldPrice": 130,
+        "status": "UNAVAILABLE_HELD",
+        "verifiedDate": "2026-12-14",
+        "proposedSubstitute": {
+          "name": "MSI B550M PRO-VDH WiFi",
+          "asin": "B089D1YG11",
+          "url": "https://www.amazon.com/dp/B089D1YG11",
+          "measuredPrice": 90.99,
+          "seller": "Amazon.com (1P)"
+        }
+      }
+    ]
   }
 ]

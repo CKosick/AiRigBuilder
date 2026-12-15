@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "phase2ConsolidationNote": "88 Phase 1/2 audit rows consolidated into 82 unique priced parts in src/data/builds.js after 6 unavailable-part merges.",
   "parts": {
     "2x NVIDIA GeForce RTX 3090 24GB": {
@@ -207,11 +207,11 @@
         ]
       },
       "baseline": {
-        "price": 131,
-        "measuredPrice": 130.99,
+        "price": 192,
+        "measuredPrice": 192.12,
         "availability": "IN_STOCK",
         "seller": "Amazon.com",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Thermalright Peerless Assassin 120 SE + PCIe 4.0 Riser cable": {
@@ -743,11 +743,11 @@
         ]
       },
       "baseline": {
-        "price": 118,
-        "measuredPrice": 117.68,
+        "price": 80,
+        "measuredPrice": 79.9,
         "availability": "SCARCE",
         "seller": "BeachAudio",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Thermalright Phantom Spirit 120 SE": {
@@ -889,11 +889,11 @@
         ]
       },
       "baseline": {
-        "price": 112,
-        "measuredPrice": 111.9,
+        "price": 130,
+        "measuredPrice": 129.9,
         "availability": "IN_STOCK",
         "seller": "be quiet! / Amazon",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Samsung 990 Pro 2TB NVMe SSD": {
@@ -952,11 +952,11 @@
         ]
       },
       "baseline": {
-        "price": 131,
-        "measuredPrice": 130.99,
+        "price": 192,
+        "measuredPrice": 192.12,
         "availability": "IN_STOCK",
         "seller": "Amazon.com",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Thermalright Peerless Assassin 120 SE": {
@@ -1405,11 +1405,11 @@
         ]
       },
       "baseline": {
-        "price": 60,
-        "measuredPrice": 59.81,
+        "price": 70,
+        "measuredPrice": 69.99,
         "availability": "IN_STOCK",
         "seller": "Amazon.com",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Thermalright Assassin X 120 Refined SE": {
@@ -2144,11 +2144,11 @@
         ]
       },
       "baseline": {
-        "price": 70,
-        "measuredPrice": 69.99,
+        "price": 85,
+        "measuredPrice": 84.99,
         "availability": "IN_STOCK",
         "seller": "Amazon.com",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "MSI PRO B650M-A WiFi": {
