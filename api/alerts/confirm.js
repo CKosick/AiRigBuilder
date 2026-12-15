@@ -49,7 +49,7 @@ export default async function handler(req, res) {
     res,
     200,
     'Alert Confirmed & Activated! 🚀',
-    `Your price drop alert for <strong>${safeGpuName}</strong> at <strong>$${safeTargetPrice}</strong> or lower is now active. We'll email you once our weekly price estimate (from current eBay listings) drops to your target. Alerts are checked daily.`,
+    `Your price drop alert for <strong>${safeGpuName}</strong> at <strong>$${safeTargetPrice}</strong> or lower is now active. We'll email you once our weekly median price (from sold eBay listings) drops to your target. Alerts are checked daily.`,
     true,
     alert
   );

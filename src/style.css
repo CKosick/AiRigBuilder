@@ -4755,3 +4755,13 @@ input[type="range"]::-moz-range-thumb {
   text-decoration: underline;
 }
 /* === END feat/gpu-page-polish === */
+
+/* ==========================================================================
+   Hide unavailable Price Trend KPI card neatly (feat/price-wording-truth)
+   ========================================================================== */
+@media (min-width: 901px) {
+  .kpi-row.kpi-row-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* === END feat/price-wording-truth === */

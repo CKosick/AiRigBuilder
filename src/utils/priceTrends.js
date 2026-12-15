@@ -1,6 +1,6 @@
 // 7-day and 30-day price trends from the apply audit log (data/price_history_log.json).
 // A trend is only reported when the log holds a price observed roughly that long before the
-// latest one; otherwise it is null, so the site shows "n/a" instead of an invented number.
+// latest one; otherwise it is null, and unavailable trends are suppressed on display.
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -58,10 +58,10 @@ export function computePriceTrends(auditLog, gpuId, currentPrice) {
   return result;
 }
 
-/** Trend badge HTML for the tracker and GPU pages; "n/a" when the trend is unavailable. */
+/** Trend badge HTML for the tracker and GPU pages; empty when the trend is unavailable. */
 export function trendBadgeHtml(pct) {
-  if (typeof pct !== 'number') {
-    return '<span class="trend-badge trend-na" title="Not enough price history yet for this period">n/a</span>';
+  if (typeof pct !== 'number' || Number.isNaN(pct)) {
+    return '';
   }
   const down = pct <= 0;
   return `<span class="trend-badge ${down ? 'trend-down' : 'trend-up'}">${down ? '▼' : '▲'} ${Math.abs(pct)}%</span>`;

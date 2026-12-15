@@ -1,4 +1,4 @@
-// The GPUs and AI systems tracked for local AI, with used prices estimated from current eBay listings
+// The GPUs and AI systems tracked for local AI, with used prices set to medians of sold eBay listings from the weekly price run
 // Last updated: 2026-12-14T02:28:35.211Z
 export const GPUS_UPDATED_AT = '2026-12-14T02:28:35.211Z';
 export const GPUS_DATA = [

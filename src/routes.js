@@ -172,7 +172,7 @@ export function pageMeta(route) {
     const rtx3090 = GPUS_DATA.find(g => g.id === 'rtx-3090');
     meta = {
       title: formatPageTitle('Used GPU Prices for Local AI: RTX 3090, P40 & More'),
-      description: `Used prices estimated from current eBay listings for the ${GPUS_DATA.length} GPUs that matter for local LLMs, ranked by price per GB of VRAM. RTX 3090 now $${rtx3090.usedStreetPrice} ($${rtx3090.pricePerGb.toFixed(2)}/GB).`
+      description: `Weekly median sold eBay prices for the ${GPUS_DATA.length} GPUs that matter for local LLMs, ranked by price per GB of VRAM. RTX 3090 now $${rtx3090.usedStreetPrice} ($${rtx3090.pricePerGb.toFixed(2)}/GB).`
     };
     crumbs.push({ name: 'GPU Price Tracker', path: '/tracker' });
   } else if (route.view === 'guide') {
