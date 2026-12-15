@@ -1,4 +1,4 @@
-// Monthly average-price line chart shared by the tracker's history modal and the /gpu/:id pages
+// Monthly median-price line chart shared by the tracker's history modal and the /gpu/:id pages
 import { fillMonthGaps } from '../utils/priceHistory.js';
 import { loadChartJs } from '../utils/chartLoader.js';
 import { getChartPalette } from '../utils/theme.js';
@@ -22,7 +22,7 @@ export function drawPriceHistoryChart(canvas, gpu) {
       data: {
         labels: labels,
         datasets: [{
-          label: `${gpu.name} Avg Price`,
+          label: `${gpu.name} Median Price`,
           data: data,
           borderColor: palette.line,
           backgroundColor: palette.fill,
@@ -45,7 +45,7 @@ export function drawPriceHistoryChart(canvas, gpu) {
             borderColor: palette.tooltipBorder,
             borderWidth: 1,
             callbacks: {
-              label: (context) => ` Average: $${context.parsed.y}`
+              label: (context) => ` Median: $${context.parsed.y}`
             }
           }
         },

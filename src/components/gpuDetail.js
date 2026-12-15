@@ -90,6 +90,28 @@ export function renderGpuStickyPriceBarHtml(gpu) {
       </div>`;
 }
 
+/** Price Trend KPI card: omits unavailable periods and hides the card if neither window exists. */
+function renderPriceTrendKpiCard(gpu) {
+  const has7d = typeof gpu.trend7d === 'number' && !Number.isNaN(gpu.trend7d);
+  const has30d = typeof gpu.trend30d === 'number' && !Number.isNaN(gpu.trend30d);
+  if (!has7d && !has30d) return '';
+  if (has7d && has30d) {
+    return `
+        <div class="kpi-card">
+          <div class="kpi-label">Price Trend</div>
+          <div class="kpi-value kpi-value-sm">${trendBadgeHtml(gpu.trend7d)} <span class="kpi-sub">7d</span></div>
+          <div class="kpi-sub">${trendBadgeHtml(gpu.trend30d)} 30d</div>
+        </div>`;
+  }
+  const period = has7d ? '7d' : '30d';
+  const pct = has7d ? gpu.trend7d : gpu.trend30d;
+  return `
+        <div class="kpi-card">
+          <div class="kpi-label">Price Trend</div>
+          <div class="kpi-value kpi-value-sm">${trendBadgeHtml(pct)} <span class="kpi-sub">${period}</span></div>
+        </div>`;
+}
+
 export function renderGpuDetailHtml(gpu) {
   const { missingMonths } = fillMonthGaps(gpu.history);
   const verdict = formatBuyTimingVerdict(gpu);
@@ -112,6 +134,7 @@ export function renderGpuDetailHtml(gpu) {
               </tr>${gapRow}`;
   }).join('');
   const others = nearestAlternativeGpus(gpu, GPUS_DATA, 5);
+  const trendCard = renderPriceTrendKpiCard(gpu);
 
   return `
     <article class="gpu-detail" aria-labelledby="gpu-detail-title">
@@ -141,11 +164,11 @@ export function renderGpuDetailHtml(gpu) {
         </div>
       </div>
 
-      <div class="kpi-row">
+      <div class="kpi-row${trendCard ? '' : ' kpi-row-3'}">
         <div class="kpi-card hero-kpi">
-          <div class="kpi-label">Avg Used Street Price</div>
+          <div class="kpi-label">Used Street Price</div>
           <div class="kpi-value">$${gpu.usedStreetPrice.toLocaleString('en-US')}</div>
-          <div class="kpi-sub">Estimated from current eBay listings</div>
+          <div class="kpi-sub">Median of sold eBay listings</div>
           ${sampleLine ? `<div class="kpi-sub gpu-price-sample">${sampleLine}</div>` : ''}
         </div>
         <div class="kpi-card">
@@ -157,21 +180,16 @@ export function renderGpuDetailHtml(gpu) {
           <div class="kpi-label">Price / GB VRAM</div>
           <div class="kpi-value is-good">$${gpu.pricePerGb.toFixed(2)}</div>
           <div class="kpi-sub">${gpu.vram} GB ${gpu.vramType}</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Price Trend</div>
-          <div class="kpi-value kpi-value-sm">${trendBadgeHtml(gpu.trend7d)} <span class="kpi-sub">7d</span></div>
-          <div class="kpi-sub">${trendBadgeHtml(gpu.trend30d)} 30d</div>
-        </div>
+        </div>${trendCard}
       </div>
       ${verdict ? `<p class="gpu-price-verdict">${verdict}</p>` : ''}
 
       <p class="gpu-detail-summary">${gpuSummary(gpu)}</p>
 
       <section class="gpu-detail-card" aria-labelledby="gpu-chart-title">
-        <h3 id="gpu-chart-title">Monthly Average Price</h3>
+        <h3 id="gpu-chart-title">Monthly Median Price</h3>
         <div class="gpu-detail-chart">
-          <canvas id="gpu-detail-chart" role="img" aria-label="Monthly average price chart for ${gpu.name}. The same data is in the price history table below."></canvas>
+          <canvas id="gpu-detail-chart" role="img" aria-label="Monthly median price chart for ${gpu.name}. The same data is in the price history table below."></canvas>
         </div>
         ${missingMonths > 0 ? `<p class="gpu-detail-note">Gaps in the chart are months with no recorded price data (${missingMonths} months).</p>` : ''}
       </section>
@@ -208,7 +226,7 @@ export function renderGpuDetailHtml(gpu) {
             <thead>
               <tr>
                 <th scope="col">Month</th>
-                <th scope="col">Avg Price</th>
+                <th scope="col">Median Price</th>
                 <th scope="col">Change vs Previous Month on Record</th>
               </tr>
             </thead>

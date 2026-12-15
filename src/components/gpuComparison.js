@@ -150,7 +150,7 @@ export function renderGpuComparisonHtml(gpuIdA, gpuIdB, { cardCount = 1, differe
                 <td class="part-price-cell" data-label="${nameB}">${gpuB.tdp}W</td>
               </tr>
               <tr>
-                <td class="stack-head"><strong>Average Used Street Price</strong></td>
+                <td class="stack-head"><strong>Median Used Street Price</strong></td>
                 <td class="part-price-cell" data-label="${nameA}">$${gpuA.usedStreetPrice.toLocaleString('en-US')}</td>
                 <td class="part-price-cell" data-label="${nameB}">$${gpuB.usedStreetPrice.toLocaleString('en-US')}</td>
               </tr>

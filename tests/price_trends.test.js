@@ -92,9 +92,10 @@ describe('7d / 30d price trends from the apply log', () => {
     assert.ok(apply.includes('computePriceTrends('), 'trends come from the audit log');
   });
 
-  it('renders "n/a" for an unavailable trend and an arrow badge for a number', () => {
-    assert.match(trendBadgeHtml(null), /trend-na[^>]*>n\/a</);
-    assert.match(trendBadgeHtml(undefined), /n\/a/);
+  it('suppresses unavailable trends and renders an arrow badge for a number', () => {
+    assert.equal(trendBadgeHtml(null), '');
+    assert.equal(trendBadgeHtml(undefined), '');
+    assert.equal(trendBadgeHtml(Number.NaN), '');
     assert.match(trendBadgeHtml(-2.5), /trend-down">▼ 2\.5%/);
     assert.match(trendBadgeHtml(0), /trend-down">▼ 0%/);
     assert.match(trendBadgeHtml(3.1), /trend-up">▲ 3\.1%/);

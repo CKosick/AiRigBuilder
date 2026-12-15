@@ -152,17 +152,42 @@ describe('Price-derived copy is generated from the data files', () => {
     }
   });
 
-  it('unavailable trends show as n/a on the tracker, GPU page and header ticker', () => {
-    const gpu = { ...rtx3090, trend7d: null, trend30d: null };
-    const detail = renderGpuDetailHtml(gpu);
-    assert.equal((detail.match(/>n\/a</g) || []).length, 2, '7d and 30d both n/a');
-    assert.ok(!/NaN|null%|undefined%/.test(detail));
+  it('unavailable 7d or 30d trends are suppressed without n/a placeholders on GPU pages, tracker and ticker', () => {
+    // 7d null, 30d numeric: shows 30d trend only, no 7d or n/a
+    const only30d = renderGpuDetailHtml({ ...rtx3090, trend7d: null, trend30d: 4.1 });
+    assert.ok(only30d.includes('Price Trend'));
+    assert.ok(only30d.includes('4.1%') && only30d.includes('>30d<'));
+    assert.ok(!only30d.includes('>7d<'));
+    assert.ok(!/>n\/a<|trend-na/.test(only30d));
+
+    // Both null: omits the Price Trend KPI card completely
+    const bothNull = renderGpuDetailHtml({ ...rtx3090, trend7d: null, trend30d: null });
+    assert.ok(bothNull.includes('kpi-row kpi-row-3'));
+    assert.ok(!bothNull.includes('Price Trend'));
+    assert.ok(!/>n\/a<|trend-na|NaN|null%|undefined%/.test(bothNull));
+
+    // 7d numeric, 30d null: shows 7d trend only, no 30d or n/a
+    const only7d = renderGpuDetailHtml({ ...rtx3090, trend7d: 2.5, trend30d: null });
+    assert.ok(only7d.includes('2.5%') && only7d.includes('>7d<'));
+    assert.ok(!only7d.includes('>30d<'));
+    assert.ok(!/>n\/a<|trend-na/.test(only7d));
 
     const saved = { trend7d: rtx3090.trend7d, trend30d: rtx3090.trend30d };
-    Object.assign(rtx3090, { trend7d: null, trend30d: null });
     try {
-      assert.ok(renderShell(parseRoute('/')).includes('7d trend n/a'));
-      assert.ok(!/NaN|null%/.test(renderPriceTrackerHtml()));
+      Object.assign(rtx3090, { trend7d: null, trend30d: 4.1 });
+      const shell30d = renderShell(parseRoute('/'));
+      assert.ok(shell30d.includes('▲ 4.1% (30d)'));
+      assert.ok(!shell30d.includes('7d trend n/a'));
+
+      Object.assign(rtx3090, { trend7d: null, trend30d: null });
+      const shellNone = renderShell(parseRoute('/'));
+      assert.ok(!shellNone.includes('7d trend n/a'));
+      assert.ok(!shellNone.includes('ticker-trend'));
+      const tracker = renderPriceTrackerHtml();
+      assert.ok(!/>n\/a<|trend-na|NaN|null%/.test(tracker));
+
+      Object.assign(rtx3090, { trend7d: 2.5, trend30d: null });
+      assert.ok(renderShell(parseRoute('/')).includes('▲ 2.5% (7d)'));
     } finally {
       Object.assign(rtx3090, saved);
     }

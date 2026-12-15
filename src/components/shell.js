@@ -23,11 +23,18 @@ const TAB_LABELS = {
   guide: { icon: 'book', text: 'Guide' }
 };
 
-// The 7d trend is null until the price log has a price from about a week earlier
-function tickerTrendHtml(pct) {
-  if (typeof pct !== 'number') return '<span class="ticker-note">7d trend n/a</span>';
-  const up = pct >= 0;
-  return `<span class="ticker-trend ${up ? 'is-up' : 'is-down'}">${up ? '▲' : '▼'} ${Math.abs(pct)}% (7d)</span>`;
+// The 7d trend is null until the price log has a price from about a week earlier;
+// fall back to 30d or suppress rather than showing an "n/a" placeholder.
+export function tickerTrendHtml(trend7d, trend30d) {
+  if (typeof trend7d === 'number') {
+    const up = trend7d >= 0;
+    return `<span class="ticker-trend ${up ? 'is-up' : 'is-down'}">${up ? '▲' : '▼'} ${Math.abs(trend7d)}% (7d)</span>`;
+  }
+  if (typeof trend30d === 'number') {
+    const up = trend30d >= 0;
+    return `<span class="ticker-trend ${up ? 'is-up' : 'is-down'}">${up ? '▲' : '▼'} ${Math.abs(trend30d)}% (30d)</span>`;
+  }
+  return '';
 }
 
 /**
@@ -65,9 +72,9 @@ export function renderShell(route, panels = {}) {
       <div class="market-ticker">
         <div class="ticker-item">
           <span class="ticker-tag">Live Market</span>
-          <span>RTX 3090 24GB Avg:</span>
+          <span>RTX 3090 24GB Median:</span>
           <span class="ticker-val">$${rtx3090.usedStreetPrice}</span>
-          ${tickerTrendHtml(rtx3090.trend7d)}
+          ${tickerTrendHtml(rtx3090.trend7d, rtx3090.trend30d)}
         </div>
         <div class="ticker-item">
           <span>Dual-3090 70B Rig:</span>
@@ -146,7 +153,7 @@ export function renderShell(route, panels = {}) {
           <strong class="footer-title">
             airigbuilder.com — Independent Local AI Hardware Intelligence
           </strong>
-          Used GPU prices are estimated weekly from current eBay listings: asking prices, adjusted down to approximate what cards sell for. When you buy components or rent cloud GPUs through our merchant and referral links (Amazon Associates, B&H Photo, eBay Partner Network, RunPod, Vast.ai), we may earn a small referral commission or credit at no additional cost to you. As an Amazon Associate, AiRigBuilder earns from qualifying purchases. True electricity costs assume continuous model evaluation cycles.
+          Used GPU prices are medians of sold eBay listings from the weekly price run. When you buy components or rent cloud GPUs through our merchant and referral links (Amazon Associates, B&H Photo, eBay Partner Network, RunPod, Vast.ai), we may earn a small referral commission or credit at no additional cost to you. As an Amazon Associate, AiRigBuilder earns from qualifying purchases. True electricity costs assume continuous model evaluation cycles.
         </div>
         <nav aria-label="Footer" class="footer-nav">
           <a href="/builds" class="footer-link">Build Sheets</a>

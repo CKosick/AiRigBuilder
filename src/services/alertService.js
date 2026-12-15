@@ -214,7 +214,7 @@ export async function sendConfirmationEmail(alert, appUrl = APP_URL) {
           <ul style="margin: 0; padding-left: 20px; color: #cbd5e1; font-size: 14px; line-height: 1.6;">
             <li><strong>GPU:</strong> ${alert.gpuName}</li>
             <li><strong>Target Price:</strong> <span style="color: #10b981; font-weight: bold;">$${alert.targetPrice}</span> or lower</li>
-            <li><strong>Current Market Avg:</strong> $${alert.currentPriceAtSignup}</li>
+            <li><strong>Current Tracked Median:</strong> $${alert.currentPriceAtSignup}</li>
           </ul>
         </div>
 
@@ -318,14 +318,14 @@ export async function sendPriceDropNotificationEmail(alert, currentGpu, appUrl =
       <div style="max-width: 560px; margin: 0 auto; background-color: #121824; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 32px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
         <div style="margin-bottom: 24px;">
           <h1 style="font-size: 22px; font-weight: 800; color: #10b981; margin: 0 0 8px 0;">🎉 Price Drop Alert Triggered!</h1>
-          <p style="font-size: 14px; color: #94a3b8; margin: 0;">Our weekly estimate from current eBay listings moved in your favor.</p>
+          <p style="font-size: 14px; color: #94a3b8; margin: 0;">Our weekly median from sold eBay listings moved in your favor.</p>
         </div>
         
         <div style="background-color: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 20px; margin-bottom: 24px;">
           <h2 style="font-size: 18px; margin: 0 0 12px 0; color: #f1f5f9;">${alert.gpuName}</h2>
           <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #cbd5e1;">
             <tr>
-              <td style="padding: 6px 0; color: #94a3b8;">New Average Street Price:</td>
+              <td style="padding: 6px 0; color: #94a3b8;">New Median Street Price:</td>
               <td style="padding: 6px 0; font-weight: bold; color: #10b981; font-size: 18px; text-align: right;">$${currentGpu.usedStreetPrice}</td>
             </tr>
             <tr>

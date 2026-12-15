@@ -44,8 +44,23 @@ function sortGpus(sortBy, sortAsc) {
  */
 export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true } = {}) {
     const gpus = sortGpus(sortBy, sortAsc);
-    // The 7d column appears once the weekly price log has a week of history (see utils/priceTrends.js)
-    const showTrend = GPUS_DATA.some(g => typeof g.trend7d === 'number');
+    // Prefer 7d when available, or fall back to 30d when 7d is unavailable; omit if neither exists
+    const has7dTrend = GPUS_DATA.some(g => typeof g.trend7d === 'number');
+    const has30dTrend = GPUS_DATA.some(g => typeof g.trend30d === 'number');
+    const showTrend = has7dTrend || has30dTrend;
+    const trendHeader = has7dTrend ? '<th scope="col">7d Trend</th>' : (has30dTrend ? '<th scope="col">30d Trend</th>' : '');
+    const renderTrendCell = (gpu) => {
+      if (has7dTrend) {
+        const inner = typeof gpu.trend7d === 'number'
+          ? trendBadgeHtml(gpu.trend7d)
+          : (typeof gpu.trend30d === 'number' ? `${trendBadgeHtml(gpu.trend30d)} <span class="cell-sub">30d</span>` : '');
+        return `<td data-label="7d trend">${inner}</td>`;
+      }
+      if (has30dTrend) {
+        return `<td data-label="30d trend">${trendBadgeHtml(gpu.trend30d)}</td>`;
+      }
+      return '';
+    };
     // Best value is the lowest price per GB of VRAM, whatever the current sort
     const bestValueId = [...GPUS_DATA].sort((a, b) => a.pricePerGb - b.pricePerGb)[0].id;
 
@@ -53,7 +68,7 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
       <div class="tracker-header-row">
         <div class="tracker-title">
           <h1>Used GPU Price Tracker for Local AI</h1>
-          <p>Estimated weekly from current eBay listings. Sorted by the metric that actually matters: <strong>Price per GB of VRAM</strong>.</p>
+          <p>Estimated weekly from sold eBay listings. Sorted by the metric that actually matters: <strong>Price per GB of VRAM</strong>.</p>
         </div>
         <div class="tracker-controls">
           <div class="tracker-filter-group">
@@ -82,10 +97,10 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
               <th scope="col">GPU & AI Suitability</th>
               <th scope="col">VRAM & Bus</th>
               <th scope="col">Bandwidth</th>
-              <th scope="col">Avg Used Street Price</th>
+              <th scope="col">Used Street Price</th>
               <th scope="col">Price / GB</th>
               <th scope="col">Price History</th>
-              ${showTrend ? '<th scope="col">7d Trend</th>' : ''}
+              ${trendHeader}
               <th scope="col" class="col-actions">Action</th>
             </tr>
           </thead>
@@ -107,7 +122,7 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
                     <strong class="cell-figure">${gpu.bandwidth} GB/s</strong>
                     <div class="cell-sub cell-sub-flush">Memory Bus</div>
                   </td>
-                  <td data-label="Avg used price">
+                  <td data-label="Used price">
                     <div class="price-main">$${gpu.usedStreetPrice.toLocaleString()}</div>
                     <div class="price-range-sub">Range: $${gpu.usedPriceLow} - $${gpu.usedPriceHigh}</div>
                   </td>
@@ -120,7 +135,7 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
                   <td data-label="Price history">
                     ${sparklineSvg(gpu.history)}
                   </td>
-                  ${showTrend ? `<td data-label="7d trend">${trendBadgeHtml(gpu.trend7d)}</td>` : ''}
+                  ${renderTrendCell(gpu)}
                   <td class="stack-action col-actions">
                     <button class="btn-secondary btn-sm btn-view-history" data-gpu-id="${gpu.id}" aria-label="Price history for ${gpu.name}">
                       ${icon('history')}History
@@ -196,7 +211,7 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
             <div class="modal-summary" id="modal-gpu-summary"></div>
 
             <div class="modal-chart">
-              <canvas id="modal-history-chart" role="img" aria-label="Monthly average price chart"></canvas>
+              <canvas id="modal-history-chart" role="img" aria-label="Monthly median price chart"></canvas>
             </div>
 
             <!-- Pros & Cons -->
@@ -453,7 +468,7 @@ export function createPriceTracker(container) {
     if (!backdrop) return;
 
     container.querySelector('#modal-gpu-title').textContent = `${gpu.name} (${gpu.vram}GB)`;
-    container.querySelector('#modal-gpu-subtitle').textContent = `Current estimate: $${gpu.usedStreetPrice} ($${gpu.pricePerGb.toFixed(2)} / GB VRAM)`;
+    container.querySelector('#modal-gpu-subtitle').textContent = `Tracked median: $${gpu.usedStreetPrice} ($${gpu.pricePerGb.toFixed(2)} / GB VRAM)`;
     container.querySelector('#modal-gpu-summary').textContent = gpuSummary(gpu);
     container.querySelector('#modal-alert-desc').textContent = `Alert me when ${gpu.name} drops below $${gpu.usedPriceLow}`;
     const targetInput = container.querySelector('#modal-target-price-input');

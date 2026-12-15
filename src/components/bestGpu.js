@@ -352,7 +352,7 @@ export function renderBestGpuHtml(modelId) {
       <!-- Full Ranked Table -->
       <section class="compare-card" aria-labelledby="best-gpu-table-title">
         <h2 id="best-gpu-table-title" class="section-title">All Tracked GPUs: Best Configuration for ${model.name}</h2>
-        <p class="section-desc">Shows each discrete card in its optimal configuration (1x single card or 2x dual identical pair). Dual-card configurations sum usable VRAM and reflect 2x the average used eBay card price.</p>
+        <p class="section-desc">Shows each discrete card in its optimal configuration (1x single card or 2x dual identical pair). Dual-card configurations sum usable VRAM and reflect 2x the median used eBay card price.</p>
         <div class="parts-table-wrap">
           <table class="parts-table stack-table">
             <thead>
