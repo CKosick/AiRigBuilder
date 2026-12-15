@@ -77,10 +77,12 @@ describe('7d / 30d price trends from the apply log', () => {
   });
 
   it('gpus.js trends match what the committed apply log supports', () => {
+    const noNegZero = (v) => (Object.is(v, -0) ? 0 : v);
     for (const gpu of GPUS_DATA) {
+      const computed = computePriceTrends(AUDIT_LOG, gpu.id, gpu.usedStreetPrice);
       assert.deepEqual(
         { trend7d: gpu.trend7d, trend30d: gpu.trend30d },
-        computePriceTrends(AUDIT_LOG, gpu.id, gpu.usedStreetPrice),
+        { trend7d: noNegZero(computed.trend7d), trend30d: noNegZero(computed.trend30d) },
         `${gpu.id} trends must come from data/price_history_log.json (null when there is no ~7/30-day gap)`
       );
     }

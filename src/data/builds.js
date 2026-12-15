@@ -39,7 +39,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB',
             spec: '48GB Total GDDR6X, 936 GB/s, NVLink compatible',
             condition: 'Used (eBay)',
-            price: 1790, // 2x $895
+            price: 1600, // 2x $800
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Look for Founder Edition or EVGA FTW3. Dual 24GB fits Q4_K_M at 16k context with an 8-bit KV cache (or 8k context at FP16).'
@@ -134,7 +134,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB',
             spec: '48GB Total GDDR6X, 936 GB/s',
             condition: 'Used (eBay)',
-            price: 1790,
+            price: 1600,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Proven price-to-VRAM sweet spot.'
@@ -297,7 +297,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB',
             spec: '48GB GDDR6X, 936 GB/s bandwidth',
             condition: 'Used (eBay)',
-            price: 1790,
+            price: 1600,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Exllamav2 4.0bpw runs at ~22 tok/s with 16k context for long reasoning traces.'
@@ -392,7 +392,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB (or 2x RTX A5000)',
             spec: '48GB Total VRAM, 936 GB/s',
             condition: 'Used (eBay)',
-            price: 1790,
+            price: 1600,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Fits DeepSeek-R1-70B Q4_K_M + 32K context window.'
@@ -545,7 +545,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB',
             spec: '48GB GDDR6X, 936 GB/s',
             condition: 'Used (eBay)',
-            price: 1790,
+            price: 1600,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Dual 3090s allow running Qwen 2.5 72B Q4_K_M at 17 tok/s.'
@@ -640,7 +640,7 @@ export const BUILDS_DATA = {
             name: '2x NVIDIA GeForce RTX 3090 24GB',
             spec: '48GB GDDR6X, 936 GB/s',
             condition: 'Used (eBay)',
-            price: 1790,
+            price: 1600,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: 'Dual 3090 setup.'
@@ -793,7 +793,7 @@ export const BUILDS_DATA = {
             name: '1x NVIDIA GeForce RTX 3090 24GB',
             spec: '24GB GDDR6X, 936 GB/s bandwidth',
             condition: 'Used (eBay)',
-            price: 895,
+            price: 800,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
             notes: '24GB fits Mistral NeMo 12B at FP16 or Mistral Small 24B at Q5_K_M with 32K context.'
@@ -888,7 +888,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 4060 Ti 16GB',
             spec: '16GB GDDR6, 165W TDP, Ada Lovelace',
             condition: 'New (Amazon / B&H)',
-            price: 485,
+            price: 500,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/s?k=RTX+4060+Ti+16GB',
             notes: '16GB runs Mistral NeMo at Q6_K (12 GB) with ~16K context, all under 165W. Q8_0 (15 GB) leaves almost no room for context on this card.'
@@ -1091,7 +1091,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 3060 12GB',
             spec: '12GB GDDR6, 170W TDP, 360 GB/s bandwidth',
             condition: 'Used (eBay)',
-            price: 345,
+            price: 350,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3060+12GB&LH_Sold=1&LH_Complete=1',
             notes: 'The cheapest card that can run 8B models at full Q8 precision completely in VRAM.'
@@ -1281,7 +1281,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 4060 Ti 16GB',
             spec: '16GB GDDR6, 165W TDP, Ada Lovelace architecture',
             condition: 'New (Amazon / B&H)',
-            price: 485,
+            price: 500,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/s?k=RTX+4060+Ti+16GB',
             notes: '16GB VRAM allows running Llama 8B unquantized FP16 with 64K context.'
@@ -1404,7 +1404,7 @@ export const TIER_RTX_PRO_6000 = {
       name: 'NVIDIA RTX PRO 6000 Blackwell (96GB)',
       spec: '96GB GDDR7 ECC, 1792 GB/s bandwidth, 600W TDP',
       condition: 'New (Enterprise)',
-      price: 15500,
+      price: 15600,
       merchant: 'eBay / Enterprise',
       url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+PRO+6000+Blackwell+96GB&LH_Sold=1&LH_Complete=1',
       notes: '96GB GDDR7 ECC on a single card with 1,792 GB/s bandwidth.'
@@ -1684,7 +1684,7 @@ export const TIER_RTX_5090 = {
       name: 'NVIDIA GeForce RTX 5090 32GB',
       spec: '32GB GDDR7, 1792 GB/s bandwidth, 575W TDP',
       condition: 'New',
-      price: 6250,
+      price: 6800,
       merchant: 'eBay / Retail',
       url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+5090+32GB&LH_Sold=1&LH_Complete=1',
       notes: 'Fastest 32GB consumer card for local AI with 1,792 GB/s memory bandwidth. (Alternative: AMD Radeon AI PRO R9700 32GB offers 32GB VRAM in a dual-slot blower for less, at 640 GB/s without CUDA).'
@@ -1780,7 +1780,7 @@ export const TIER_RAM_OFFLOAD = {
       name: '1x NVIDIA GeForce RTX 3090 24GB',
       spec: '24GB GDDR6X, 936 GB/s bandwidth (partial layer & KV/prompt offload accelerator)',
       condition: 'Used (eBay)',
-      price: 895,
+      price: 800,
       merchant: 'eBay Sold',
       url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3090+24GB&LH_Sold=1&LH_Complete=1',
       notes: 'Holds shared attention/shared layers and accelerates prompt processing; the 192GB system RAM pool holds the full MoE weights.'
