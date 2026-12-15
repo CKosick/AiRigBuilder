@@ -1567,5 +1567,50 @@
         }
       }
     ]
+  },
+  {
+    "appliedAt": "2026-12-15T02:23:23.024Z",
+    "measuredDate": "2026-12-14",
+    "asOf": "December 2026",
+    "run": "run8-parts-swaps",
+    "summary": {
+      "swappedUnavailable": 2,
+      "syncedExistingOccurrences": 5,
+      "gpuPricesChanged": 0
+    },
+    "updates": [
+      {
+        "index": 1,
+        "category": "RAM",
+        "oldName": "Corsair Vengeance 64GB (2x32GB) DDR5-6000",
+        "newName": "G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30",
+        "oldPrice": 1400,
+        "measuredPrice": 1299.99,
+        "newPrice": 1300,
+        "diff": -100,
+        "pctChange": -7.1,
+        "status": "UNAVAILABLE_SWAPPED",
+        "source": "Amazon DP B0CGQ3KS8X (RACERSPEED INC., Ships from Amazon)",
+        "oldUrl": "https://www.amazon.com/dp/B0C5M7J967",
+        "newUrl": "https://www.amazon.com/dp/B0CGQ3KS8X",
+        "note": "Cliff ruling: swapped unavailable B0C5M7J967 ($1,400) to G.Skill Flare X5 B0CGQ3KS8X ($1,299.99 measured, $1,300 applied across all 5 occurrences)"
+      },
+      {
+        "index": 2,
+        "category": "Motherboard",
+        "oldName": "Gigabyte B550M DS3H AC",
+        "newName": "MSI B550M PRO-VDH WiFi",
+        "oldPrice": 130,
+        "measuredPrice": 90.99,
+        "newPrice": 91,
+        "diff": -39,
+        "pctChange": -30,
+        "status": "UNAVAILABLE_SWAPPED",
+        "source": "Amazon DP B089D1YG11 (Amazon.com)",
+        "oldUrl": "https://www.amazon.com/dp/B08R5736B3",
+        "newUrl": "https://www.amazon.com/dp/B089D1YG11",
+        "note": "Cliff ruling: swapped unavailable B08R5736B3 ($130) to MSI B550M PRO-VDH WiFi B089D1YG11 ($90.99 measured, $91 applied across both occurrences)"
+      }
+    ]
   }
 ]

@@ -164,7 +164,7 @@ export const BUILDS_DATA = {
             name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
             spec: 'DDR5-6000 low latency',
             condition: 'New (Amazon)',
-            price: 1285,
+            price: 1300,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
             notes: 'Fast memory bandwidth speeds up CPU-offloaded layers if testing 120B+ models.'
@@ -419,12 +419,12 @@ export const BUILDS_DATA = {
           },
           {
             category: 'RAM',
-            name: 'Corsair Vengeance 64GB (2x32GB) DDR5-6000',
+            name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
             spec: '64GB DDR5 CL30',
             condition: 'New (Amazon)',
-            price: 1400,
+            price: 1300,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B0C5M7J967',
+            url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
             notes: 'High speed DDR5.'
           },
           {
@@ -810,12 +810,12 @@ export const BUILDS_DATA = {
           },
           {
             category: 'Motherboard',
-            name: 'Gigabyte B550M DS3H AC',
+            name: 'MSI B550M PRO-VDH WiFi',
             spec: 'Micro-ATX with WiFi & PCIe 4.0 x16',
             condition: 'New (Amazon)',
-            price: 130,
+            price: 91,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B08R5736B3',
+            url: 'https://www.amazon.com/dp/B089D1YG11',
             notes: 'Budget board with solid PCIe 4.0 slot support.'
           },
           {
@@ -1013,7 +1013,7 @@ export const BUILDS_DATA = {
             name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
             spec: '64GB DDR5 CL30',
             condition: 'New (Amazon)',
-            price: 1285,
+            price: 1300,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
             notes: 'High speed low latency memory.'
@@ -1206,7 +1206,7 @@ export const BUILDS_DATA = {
             name: 'MSI B550M PRO-VDH WiFi',
             spec: 'Micro-ATX with WiFi & reinforced PCIe 4.0',
             condition: 'New (Amazon)',
-            price: 90,
+            price: 91,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B089D1YG11',
             notes: 'Durable motherboard.'
@@ -1434,7 +1434,7 @@ export const TIER_RTX_PRO_6000 = {
       name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
       spec: 'DDR5-6000 low latency',
       condition: 'New (Amazon)',
-      price: 1285,
+      price: 1300,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
       notes: 'Fast 64GB DDR5 memory allows loading large models and managing system buffers.'
@@ -1714,7 +1714,7 @@ export const TIER_RTX_5090 = {
       name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
       spec: '64GB DDR5 CL30',
       condition: 'New (Amazon)',
-      price: 1285,
+      price: 1300,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
       notes: 'High speed low latency memory.'
