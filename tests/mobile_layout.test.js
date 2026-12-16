@@ -58,9 +58,13 @@ describe('Phone layout: wide tables become labelled cards', () => {
     assert.match(CSS, /#parts-list,\s*#cost-breakdown \{\s*scroll-margin-top: 140px;/);
   });
 
-  it('Items 4, 6, 7: phone tab swipe fade, 0.75rem text floor on .ticker-tag & .tier-badge-label, and desktop nowrap on .brand-tagline & #btn-why-used', () => {
+  it('Items 4, 6, 7: phone tab row hides icons to fit without overflow, reorders home snapshot after picker, preserves 0.75rem floor, and desktop nowrap', () => {
     const phone = CSS.slice(CSS.indexOf('@media (max-width: 640px)'));
-    assert.match(phone, /\.nav-tabs::after \{[\s\S]*?linear-gradient[\s\S]*?pointer-events: none;/);
+    assert.equal(/\.nav-tabs::after/.test(phone), false, 'scroll-fade pseudo-element removed now that all 5 tabs fit');
+    assert.match(phone, /\.nav-tab-btn svg,\s*\.nav-tab-btn \.icon \{\s*display: none;/);
+    assert.match(phone, /#view-builds\.active \{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;/);
+    assert.match(phone, /#model-picker-root \{[^}]*order:\s*1;/);
+    assert.match(phone, /#home-market-snapshot-root \{[^}]*order:\s*2;/);
     assert.match(phone, /\.playground-sticky-summary \{[\s\S]*?position: sticky;[\s\S]*?top: 0;/);
     assert.match(CSS, /\.ticker-tag \{[^}]*font-size: 0\.75rem;/);
     assert.match(CSS, /\.tier-badge-label \{[^}]*font-size: 0\.75rem;/);
