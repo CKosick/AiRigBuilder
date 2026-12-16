@@ -2991,38 +2991,52 @@ input[type="range"]::-moz-range-thumb {
   }
   .nav-tabs {
     grid-area: tabs;
-    position: relative;
     display: flex;
     flex-wrap: nowrap;
     width: 100%;
     min-width: 0;
+    padding: 3px;
+    gap: 2px;
     overflow-x: auto;
     border-radius: var(--radius-md);
     scrollbar-width: none;
-  }
-  .nav-tabs::after {
-    content: '';
-    position: sticky;
-    right: -4px;
-    top: 0;
-    bottom: 0;
-    flex: 0 0 28px;
-    margin-left: -28px;
-    align-self: stretch;
-    background: linear-gradient(90deg, var(--bg-inset-dark-fade), var(--bg-darkest));
-    pointer-events: none;
   }
   .nav-tabs::-webkit-scrollbar {
     display: none;
   }
   .nav-tab-btn {
-    flex: 1 0 auto;
+    flex: 1 1 auto;
+    min-width: 0;
     justify-content: center;
     min-height: 44px;
-    padding: 10px 8px;
-    font-size: 0.78rem;
+    padding: 10px 4px;
+    gap: 0;
+    font-size: 0.75rem;
     border-radius: var(--radius-sm);
     white-space: nowrap;
+  }
+  .nav-tab-btn svg,
+  .nav-tab-btn .icon {
+    display: none;
+  }
+
+  /* Move the home market snapshot strip below the model picker on phones only */
+  #view-builds.active {
+    display: flex;
+    flex-direction: column;
+  }
+  #view-builds.active > * {
+    min-width: 0;
+  }
+  #model-picker-root {
+    order: 1;
+  }
+  #home-market-snapshot-root {
+    order: 2;
+    margin-top: 1.5rem;
+  }
+  #home-faq-root {
+    order: 3;
   }
 
   /* First screen: smaller answer, facts stacked, full-width actions */

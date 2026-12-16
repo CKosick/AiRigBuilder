@@ -138,8 +138,7 @@ export function renderShell(route, panels = {}) {
     <!-- Main Workspace Container -->
     <main class="main-wrapper" id="main-content" tabindex="-1">
       <div id="home-hero-root"${route.home ? '' : ' hidden'}>${route.home ? renderHomeHeroHtml() : ''}</div>
-      <div id="home-market-snapshot-root"${route.home ? '' : ' hidden'}>${route.home ? renderHomeMarketSnapshotHtml() : ''}</div>
-      ${panel('builds', `<div id="builds-index-root"${isBuildsIndex ? '' : ' hidden'}>${panels.buildsIndex || ''}</div><div id="best-gpu-root"${isBestGpu ? '' : ' hidden'}>${panels.bestGpu || ''}</div><div id="vram-root"${isVram ? '' : ' hidden'}>${panels.vram || ''}</div><div id="model-picker-root"${isBuildsIndex || isBestGpu || isVram ? ' hidden' : ''}>${panels.builds || ''}</div><div id="home-faq-root"${route.home ? '' : ' hidden'}>${route.home ? renderHomeFaqHtml() : ''}</div>`)}
+      ${panel('builds', `<div id="home-market-snapshot-root"${route.home ? '' : ' hidden'}>${route.home ? renderHomeMarketSnapshotHtml() : ''}</div><div id="builds-index-root"${isBuildsIndex ? '' : ' hidden'}>${panels.buildsIndex || ''}</div><div id="best-gpu-root"${isBestGpu ? '' : ' hidden'}>${panels.bestGpu || ''}</div><div id="vram-root"${isVram ? '' : ' hidden'}>${panels.vram || ''}</div><div id="model-picker-root"${isBuildsIndex || isBestGpu || isVram ? ' hidden' : ''}>${panels.builds || ''}</div><div id="home-faq-root"${route.home ? '' : ' hidden'}>${route.home ? renderHomeFaqHtml() : ''}</div>`)}
       ${panel('playground', panels.playground || '')}
       ${panel('calculator', panels.calculator || '')}
       ${panel('tracker', `<div id="tracker-root"${isGpu || isCompare || isBadges ? ' hidden' : ''}>${panels.tracker || ''}</div><div id="gpu-detail-root"${isGpu ? '' : ' hidden'}>${panels.gpu || ''}</div><div id="compare-root"${isCompare ? '' : ' hidden'}>${panels.compare || ''}</div><div id="badges-root"${isBadges ? '' : ' hidden'}>${panels.badges || ''}</div>`)}
@@ -182,19 +181,19 @@ export function renderShell(route, panels = {}) {
           <nav aria-label="Best GPU guides by model">
             <h2>Best GPU Guides</h2>
             <ul>${BEST_GPU_MODELS.map(id => {
-              const m = modelById.get(id);
-              return `<li><a href="${bestGpuPath(id)}">Best GPU for ${m ? m.name : id}</a></li>`;
-            }).join('')}</ul>
+    const m = modelById.get(id);
+    return `<li><a href="${bestGpuPath(id)}">Best GPU for ${m ? m.name : id}</a></li>`;
+  }).join('')}</ul>
           </nav>
           <nav aria-label="GPU comparisons">
             <h2>GPU Comparisons</h2>
             <ul>${COMPARISON_PAIRS.map(([a, b]) => {
-              const gpuA = gpuById.get(a);
-              const gpuB = gpuById.get(b);
-              const labelA = gpuA ? shortGpuName(gpuA) : a;
-              const labelB = gpuB ? shortGpuName(gpuB) : b;
-              return `<li><a href="${comparePath(a, b)}">${labelA} vs ${labelB}</a></li>`;
-            }).join('')}</ul>
+    const gpuA = gpuById.get(a);
+    const gpuB = gpuById.get(b);
+    const labelA = gpuA ? shortGpuName(gpuA) : a;
+    const labelB = gpuB ? shortGpuName(gpuB) : b;
+    return `<li><a href="${comparePath(a, b)}">${labelA} vs ${labelB}</a></li>`;
+  }).join('')}</ul>
           </nav>
         </div>
       </details>

@@ -172,9 +172,12 @@ describe('Items 6, 7, 8: Playwright browser verification at 1440px, 1024px, and 
       await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
 
       const navMetrics = await page.evaluate(() => {
-        const navTabsRect = document.querySelector('.nav-tabs').getBoundingClientRect();
+        const navTabsEl = document.querySelector('.nav-tabs');
+        const navTabsRect = navTabsEl.getBoundingClientRect();
         const tabs = [...document.querySelectorAll('.nav-tab-btn')].map((btn) => {
           const span = btn.querySelector('span');
+          const iconEl = btn.querySelector('svg');
+          const iconRect = iconEl ? iconEl.getBoundingClientRect() : null;
           const r = btn.getBoundingClientRect();
           let textLines = 0;
           if (span) {
@@ -191,12 +194,17 @@ describe('Items 6, 7, 8: Playwright browser verification at 1440px, 1024px, and 
             text: btn.textContent.trim(),
             top: Math.round(r.top * 10) / 10,
             height: Math.round(r.height * 10) / 10,
+            iconWidth: iconRect ? Math.round(iconRect.width * 10) / 10 : 0,
             textLines,
           };
         });
+        const snapshot = document.querySelector('.market-snapshot')?.getBoundingClientRect();
+        const picker = document.querySelector('.model-selector-bar')?.getBoundingClientRect();
         return {
           navTabsHeight: Math.round(navTabsRect.height * 10) / 10,
           tabs,
+          snapshotBottom: snapshot ? Math.round(snapshot.bottom * 10) / 10 : null,
+          pickerTop: picker ? Math.round(picker.top * 10) / 10 : null,
         };
       });
 
@@ -209,10 +217,15 @@ describe('Items 6, 7, 8: Playwright browser verification at 1440px, 1024px, and 
       for (const tab of navMetrics.tabs) {
         assert.equal(tab.textLines, 1, `Tab ${tab.id} ("${tab.text}") at ${width}px must render on 1 line, got ${tab.textLines}`);
         assert.equal(tab.top, navMetrics.tabs[0].top, `Tab ${tab.id} at ${width}px must share the same top y (${navMetrics.tabs[0].top}), got ${tab.top}`);
+        assert.ok(tab.iconWidth > 0, `Tab ${tab.id} keeps its icon visible on desktop at ${width}px`);
       }
 
       // Single-line pill container is ~41px tall (31px buttons + 2*4px padding + 2*1px border)
       assert.ok(navMetrics.navTabsHeight <= 44, `Expected single-line .nav-tabs height <= 44px at ${width}px, got ${navMetrics.navTabsHeight}px`);
+      assert.ok(
+        navMetrics.snapshotBottom !== null && navMetrics.pickerTop !== null && navMetrics.snapshotBottom <= navMetrics.pickerTop,
+        `Desktop (${width}px) keeps market snapshot (${navMetrics.snapshotBottom}) above model picker (${navMetrics.pickerTop})`
+      );
 
       await context.close();
     }
@@ -248,13 +261,39 @@ describe('Items 6, 7, 8: Playwright browser verification at 1440px, 1024px, and 
         const homeLayout = await page.evaluate(() => {
           const header = document.querySelector('.header-container').getBoundingClientRect();
           const heroHeadline = document.querySelector('.hero-answer').getBoundingClientRect();
-          const tabs = [...document.querySelectorAll('.nav-tab-btn')].map(b => Math.round(b.getBoundingClientRect().top * 10) / 10);
+          const navTabs = document.querySelector('.nav-tabs');
+          const navTabsRect = navTabs.getBoundingClientRect();
+          const tabs = [...document.querySelectorAll('.nav-tab-btn')].map((b) => {
+            const r = b.getBoundingClientRect();
+            const iconEl = b.querySelector('svg');
+            const ir = iconEl ? iconEl.getBoundingClientRect() : null;
+            return {
+              text: b.textContent.trim(),
+              top: Math.round(r.top * 10) / 10,
+              left: Math.round(r.left * 10) / 10,
+              right: Math.round(r.right * 10) / 10,
+              height: Math.round(r.height * 10) / 10,
+              iconWidth: ir ? Math.round(ir.width * 10) / 10 : 0,
+            };
+          });
+          const pickerRect = document.querySelector('.model-selector-bar').getBoundingClientRect();
+          const pickerRootRect = document.getElementById('model-picker-root').getBoundingClientRect();
+          const snapshotRect = document.querySelector('.market-snapshot').getBoundingClientRect();
+          const snapshotRootRect = document.getElementById('home-market-snapshot-root').getBoundingClientRect();
           return {
             headerHeight: Math.round(header.height * 10) / 10,
             heroTop: Math.round(heroHeadline.top * 10) / 10,
             heroBottom: Math.round(heroHeadline.bottom * 10) / 10,
             viewportHeight: window.innerHeight,
-            tabTops: tabs,
+            navTabsClientWidth: navTabs.clientWidth,
+            navTabsScrollWidth: navTabs.scrollWidth,
+            navTabsLeft: Math.round(navTabsRect.left * 10) / 10,
+            navTabsRight: Math.round(navTabsRect.right * 10) / 10,
+            tabs,
+            pickerTop: Math.round(pickerRect.top * 10) / 10,
+            pickerRootBottom: Math.round(pickerRootRect.bottom * 10) / 10,
+            snapshotTop: Math.round(snapshotRect.top * 10) / 10,
+            snapshotRootTop: Math.round(snapshotRootRect.top * 10) / 10,
           };
         });
 
@@ -262,12 +301,26 @@ describe('Items 6, 7, 8: Playwright browser verification at 1440px, 1024px, and 
           homeLayout.headerHeight <= 200,
           `Expected stacked phone header height <= 200px at 375x812, got ${homeLayout.headerHeight}px`
         );
-        // Phone tab strip is a single horizontal row
-        for (const top of homeLayout.tabTops) {
-          assert.equal(top, homeLayout.tabTops[0], `All phone tabs must sit on a single row, got tops: ${homeLayout.tabTops.join(', ')}`);
+        // Phone tab strip fits all 5 tabs on one horizontal row with no horizontal scroll or clipping
+        assert.ok(
+          homeLayout.navTabsScrollWidth <= homeLayout.navTabsClientWidth,
+          `Phone .nav-tabs scrollWidth (${homeLayout.navTabsScrollWidth}) must fit clientWidth (${homeLayout.navTabsClientWidth})`
+        );
+        assert.deepEqual(homeLayout.tabs.map(t => t.text), ['Builds', 'Playground', 'Break-Even', 'Prices', 'Guide']);
+        for (const tab of homeLayout.tabs) {
+          assert.equal(tab.top, homeLayout.tabs[0].top, `All phone tabs must sit on a single row`);
+          assert.equal(tab.iconWidth, 0, `Phone tab "${tab.text}" icon must be hidden`);
+          assert.ok(tab.height >= 44, `Phone tab "${tab.text}" height (${tab.height}px) >= 44px`);
+          assert.ok(tab.left >= homeLayout.navTabsLeft - 0.5 && tab.right <= homeLayout.navTabsRight + 0.5 && tab.right <= 375, `Phone tab "${tab.text}" (${tab.left}..${tab.right}) fits within 375px row (${homeLayout.navTabsLeft}..${homeLayout.navTabsRight})`);
         }
         // Hero headline is completely visible in the first 375x812 viewport
         assert.ok(homeLayout.heroTop >= 0 && homeLayout.heroBottom <= homeLayout.viewportHeight, `Hero headline (${homeLayout.heroTop}..${homeLayout.heroBottom}) must be visible in 812px viewport`);
+        // Model picker appears before market snapshot and within first viewport
+        assert.ok(homeLayout.pickerTop < homeLayout.viewportHeight, `Phone model picker top (${homeLayout.pickerTop}px) should sit within first viewport (${homeLayout.viewportHeight}px)`);
+        assert.ok(
+          homeLayout.pickerRootBottom <= homeLayout.snapshotRootTop && homeLayout.pickerRootBottom <= homeLayout.snapshotTop,
+          `Phone model picker bottom (${homeLayout.pickerRootBottom}) must sit above market snapshot top (${homeLayout.snapshotTop})`
+        );
       }
     }
 
