@@ -25,6 +25,7 @@ export const KNOWN_MERCHANTS = new Set([
   'B&H',
   'B&H / Amazon',
   'B&H / Apple',
+  'eBay',
   'eBay Sold',
   'eBay / Amazon',
   'eBay / Enterprise',

@@ -567,7 +567,7 @@ describe('Rig Playground: Phone Length & Polish (Group Split, Sticky Summary, Pi
     assert.ok(allFitHtml.includes(`All ${MODELS_DATA.length} models fit in this configuration!`));
   });
 
-  it('links upgrade GPU names to /gpu/:id and renders tracked eBay Sold and Buy on Amazon actions in pick cards and ranked table, omitting links when no GPU page exists', () => {
+  it('links upgrade GPU names to /gpu/:id and renders tracked eBay active, Amazon, and secondary eBay Sold actions in pick cards and ranked table, omitting links when no GPU page exists', () => {
     const html = renderRigPlaygroundHtml({ gpuId: 'rtx-3080-10gb', count: 1 });
     const upgradeSection = html.slice(
       html.indexOf('playground-upgrade-section'),
@@ -578,16 +578,20 @@ describe('Rig Playground: Phone Length & Polish (Group Split, Sticky Summary, Pi
     for (const id of ['rtx-pro-6000-blackwell', 'tesla-p40']) {
       const gpu = GPUS_DATA.find(g => g.id === id);
       assert.ok(upgradeSection.includes(`<a href="/gpu/${id}">${gpu.name}</a>`), `Link to /gpu/${id}`);
-      assert.ok(upgradeSection.includes(`rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay Sold" data-click-id="gpu:${id}:ebay-sold" data-gpu-id="${id}" data-link-kind="ebay-sold"`), `Pick card eBay Sold click attrs for ${id}`);
+      assert.ok(upgradeSection.includes(`rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay" data-click-id="gpu:${id}:ebay-active" data-gpu-id="${id}" data-link-kind="ebay-active"`), `Pick card eBay active click attrs for ${id}`);
+      assert.ok(upgradeSection.includes(`data-click-merchant="eBay Sold" data-click-id="gpu:${id}:ebay-sold" data-gpu-id="${id}" data-link-kind="ebay-sold">See recent sold prices</a>`), `Pick card secondary sold link for ${id}`);
       assert.ok(upgradeSection.includes(`rel="${AFFILIATE_LINK_REL}" class="btn-secondary" data-click-merchant="Amazon" data-click-id="gpu:${id}:amazon" data-gpu-id="${id}" data-link-kind="amazon"`), `Pick card Amazon click attrs for ${id}`);
     }
 
     // Ranked upgrade table has Check Prices column and links for every tracked candidate
     const tablePart = upgradeSection.slice(upgradeSection.indexOf('<table'));
     assert.ok(tablePart.includes('<th scope="col">Check Prices</th>'));
+    assert.ok(tablePart.includes('eBay →'), 'Compact playground cards use "eBay →" label');
+    assert.ok(!tablePart.includes('eBay Sold →'), 'No compact card uses old "eBay Sold →" label');
     for (const gpu of GPUS_DATA.filter(g => !isIntegratedSystem(g.id) && gpuVendor(g) === 'NVIDIA')) {
       assert.ok(tablePart.includes(`<a href="/gpu/${gpu.id}">${gpu.name}</a>`), `Table links ${gpu.id}`);
-      assert.ok(tablePart.includes(`data-click-id="gpu:${gpu.id}:ebay-sold"`), `Table eBay Sold link for ${gpu.id}`);
+      assert.ok(tablePart.includes(`data-click-id="gpu:${gpu.id}:ebay-active"`), `Table eBay active link for ${gpu.id}`);
+      assert.ok(tablePart.includes(`data-click-id="gpu:${gpu.id}:ebay-sold"`), `Table secondary eBay Sold link for ${gpu.id}`);
       assert.ok(tablePart.includes(`data-click-id="gpu:${gpu.id}:amazon"`), `Table Amazon link for ${gpu.id}`);
     }
     assert.ok(tablePart.includes('data-label="Check Prices"'));

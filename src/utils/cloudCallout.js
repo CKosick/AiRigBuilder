@@ -81,7 +81,13 @@ export function matchTierCloudConfig(tier) {
  * Computes the rental-fees-only equivalence and formatted callout lines.
  * months = tierTotal / (rate * 4 hrs/day * 30.44 days)
  */
-export function computeCloudRentalCallout(tierTotal, hourlyRate, label, asOf = CLOUD_RATES_AS_OF) {
+export function computeCloudRentalCallout(
+  tierTotal,
+  hourlyRate,
+  label,
+  asOf = CLOUD_RATES_AS_OF,
+  { includeHeadlineBasis = false, headlineRate = CLOUD_RATES['runpod-dual-3090']?.hourlyRate } = {}
+) {
   const effectiveTotal = Math.max(0, tierTotal);
   const monthlyRental = hourlyRate * CLOUD_CALLOUT_DAILY_HOURS * CLOUD_CALLOUT_DAYS_PER_MONTH;
   const rawMonths = effectiveTotal / monthlyRental;
@@ -89,17 +95,20 @@ export function computeCloudRentalCallout(tierTotal, hourlyRate, label, asOf = C
   let equivalencePhrase;
   let line;
   if (effectiveTotal === 0) {
-    equivalencePhrase = '0 months of rental fees';
-    line = `All parts marked as owned ($0 remaining): 0 months of cloud rental to pay back (${label} at $${hourlyRate.toFixed(2)}/hr, ${CLOUD_CALLOUT_DAILY_HOURS} hrs/day, rental-fees-only).`;
+    equivalencePhrase = '0 months of those rental fees';
+    line = `All parts marked as owned ($0 remaining): 0 months of cloud rental to pay back. Cheapest cloud option: ${label} at $${hourlyRate.toFixed(2)}/hr (${CLOUD_CALLOUT_DAILY_HOURS} hrs/day, rental fees only).`;
   } else {
     if (rawMonths < 12) {
-      equivalencePhrase = `about ${rawMonths.toFixed(1)} months of rental fees`;
+      equivalencePhrase = `about ${rawMonths.toFixed(1)} months of those rental fees`;
     } else if (Math.round(rawMonths) <= 60) {
-      equivalencePhrase = `about ${Math.round(rawMonths)} months of rental fees`;
+      equivalencePhrase = `about ${Math.round(rawMonths)} months of those rental fees`;
     } else {
-      equivalencePhrase = 'more than 5 years of rental fees';
+      equivalencePhrase = 'more than 5 years of those rental fees';
     }
-    line = `Rent the same GPUs instead: this rig's price equals ${equivalencePhrase} (${label} at $${hourlyRate.toFixed(2)}/hr, ${CLOUD_CALLOUT_DAILY_HOURS} hrs/day, rental-fees-only).`;
+    const basisNote = (includeHeadlineBasis && typeof headlineRate === 'number')
+      ? ` (The payback figure above uses RunPod's $${headlineRate.toFixed(2)}/hr rate and includes electricity.)`
+      : '';
+    line = `Cheapest cloud option: ${label} at $${hourlyRate.toFixed(2)}/hr. At ${CLOUD_CALLOUT_DAILY_HOURS} hrs/day, this rig costs ${equivalencePhrase} (rental fees only).${basisNote}`;
   }
 
   const subLine = `Cloud rates checked ${asOf}`;
@@ -119,7 +128,7 @@ export function computeCloudRentalCallout(tierTotal, hourlyRate, label, asOf = C
  * Returns the full cloud callout data for a build-sheet tier, or null if unmatched.
  * When remainingTotal is provided, computes payback from that remaining hardware cost.
  */
-export function getTierCloudCallout(tier, { remainingTotal } = {}) {
+export function getTierCloudCallout(tier, { remainingTotal, includeHeadlineBasis } = {}) {
   const match = matchTierCloudConfig(tier);
   if (!match) return null;
   const effectiveTotal = (typeof remainingTotal === 'number' && Number.isFinite(remainingTotal))
@@ -128,7 +137,11 @@ export function getTierCloudCallout(tier, { remainingTotal } = {}) {
   const callout = computeCloudRentalCallout(
     effectiveTotal,
     match.cheapestOffer.hourlyRate,
-    match.cheapestOffer.label
+    match.cheapestOffer.label,
+    CLOUD_RATES_AS_OF,
+    {
+      includeHeadlineBasis: includeHeadlineBasis ?? (match.configId === 'dual-rtx-3090')
+    }
   );
   return { ...match, ...callout };
 }

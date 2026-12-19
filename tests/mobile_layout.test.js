@@ -58,13 +58,19 @@ describe('Phone layout: wide tables become labelled cards', () => {
     assert.match(CSS, /#parts-list,\s*#cost-breakdown \{\s*scroll-margin-top: 140px;/);
   });
 
-  it('Items 4, 6, 7: phone tab row hides icons to fit without overflow, reorders home snapshot after picker, preserves 0.75rem floor, and desktop nowrap', () => {
+  it('Items 4, 6, 7: phone tab row hides icons to fit without overflow, puts picker before snapshot in DOM with desktop flex reorder, preserves 0.75rem floor, and desktop nowrap', () => {
     const phone = CSS.slice(CSS.indexOf('@media (max-width: 640px)'));
     assert.equal(/\.nav-tabs::after/.test(phone), false, 'scroll-fade pseudo-element removed now that all 5 tabs fit');
     assert.match(phone, /\.nav-tab-btn svg,\s*\.nav-tab-btn \.icon \{\s*display: none;/);
-    assert.match(phone, /#view-builds\.active \{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;/);
-    assert.match(phone, /#model-picker-root \{[^}]*order:\s*1;/);
-    assert.match(phone, /#home-market-snapshot-root \{[^}]*order:\s*2;/);
+    const desktopReorder = CSS.slice(CSS.indexOf('@media (min-width: 641px)'));
+    assert.match(desktopReorder, /#view-builds\.active \{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;/);
+    assert.match(desktopReorder, /#home-market-snapshot-root \{[^}]*order:\s*1;/);
+    assert.match(desktopReorder, /#model-picker-root \{[^}]*order:\s*2;/);
+    const shellSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'components', 'shell.js'), 'utf-8');
+    assert.ok(
+      shellSrc.indexOf('id="model-picker-root"') < shellSrc.indexOf('id="home-market-snapshot-root"'),
+      'DOM puts model picker before home market snapshot for keyboard/screen-reader order on phones'
+    );
     assert.match(phone, /\.playground-sticky-summary \{[\s\S]*?position: sticky;[\s\S]*?top: 0;/);
     assert.match(CSS, /\.ticker-tag \{[^}]*font-size: 0\.75rem;/);
     assert.match(CSS, /\.tier-badge-label \{[^}]*font-size: 0\.75rem;/);

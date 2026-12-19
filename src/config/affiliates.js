@@ -4,8 +4,11 @@ import {
   DEFAULT_EBAY_LOCALE,
   getActiveEbayLocale,
   getEbayLocaleConfig,
-  isEbayHost
+  isEbayHost,
+  toActiveEbayUrl
 } from '../utils/ebayLocale.js';
+
+export { toActiveEbayUrl };
 
 /**
  * Resolves an environment variable across browser/Vite (import.meta.env)
@@ -231,15 +234,31 @@ export function syncEbayLinksInRoot(root, locale = getActiveEbayLocale()) {
     root.querySelectorAll('a[data-ebay-base-url]').forEach(link => {
       const baseUrl = link.getAttribute('data-ebay-base-url');
       const customId = link.getAttribute('data-ebay-custom-id') || '';
+      const merchant = link.getAttribute('data-click-merchant') || 'eBay';
       if (baseUrl) {
-        link.href = formatAffiliateUrl(baseUrl, 'eBay Sold', customId, { locale: resolved });
+        link.href = formatAffiliateUrl(baseUrl, merchant, customId, { locale: resolved });
       }
     });
 
-    root.querySelectorAll('select[data-ebay-locale-picker]').forEach(select => {
-      if (select.value !== resolved) {
-        select.value = resolved;
+    root.querySelectorAll('[data-ebay-locale-picker]').forEach(picker => {
+      if (picker.tagName === 'SELECT') {
+        if (picker.value !== resolved) {
+          picker.value = resolved;
+        }
+        return;
       }
+      picker.setAttribute('data-locale', resolved);
+      const codeEl = picker.querySelector('[data-ebay-locale-code]');
+      if (codeEl) codeEl.textContent = resolved;
+      const trigger = picker.querySelector('.ebay-locale-trigger');
+      if (trigger) {
+        trigger.setAttribute('aria-label', `eBay marketplace region: ${resolved}. Change region`);
+      }
+      picker.querySelectorAll('[data-ebay-locale-option]').forEach(opt => {
+        const isSelected = opt.getAttribute('data-ebay-locale-option') === resolved;
+        opt.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        opt.classList.toggle('is-selected', isSelected);
+      });
     });
   }
 }
