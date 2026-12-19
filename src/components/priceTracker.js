@@ -2,8 +2,8 @@
 // The SEO moat tracking street prices for the GPUs and AI systems that matter for local AI
 import { GPUS_DATA } from '../data/gpus.js';
 import { COMPARISON_PAIRS, comparePath } from '../data/comparisons.js';
-import { formatAffiliateUrl, AFFILIATE_LINK_REL, syncEbayLinksInRoot } from '../config/affiliates.js';
-import { getActiveEbayLocale, setStoredEbayLocale, renderEbayLocalePickerHtml } from '../utils/ebayLocale.js';
+import { formatAffiliateUrl, AFFILIATE_LINK_REL, syncEbayLinksInRoot, toActiveEbayUrl } from '../config/affiliates.js';
+import { getActiveEbayLocale, renderEbayLocalePickerHtml, attachEbayLocalePicker } from '../utils/ebayLocale.js';
 import { preserveFocus } from '../utils/focus.js';
 import { gpuPath, shortGpuName } from '../routes.js';
 
@@ -245,12 +245,15 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
             </div>
 
             <div class="modal-footer-actions">
-              <a href="#" target="_blank" rel="${AFFILIATE_LINK_REL}" id="modal-ebay-link" class="btn-secondary btn-text-sm" data-click-merchant="eBay Sold" data-link-kind="modal-ebay-sold">
-                ${icon('search')}Check eBay Sold Listings →
-              </a>
-              <a href="#" target="_blank" rel="${AFFILIATE_LINK_REL}" id="modal-amazon-link" class="btn-secondary btn-text-sm" data-click-merchant="Amazon" data-link-kind="modal-amazon">
-                ${icon('cart')}Buy on Amazon →
-              </a>
+              <div class="modal-footer-buttons">
+                <a href="#" target="_blank" rel="${AFFILIATE_LINK_REL}" id="modal-ebay-link" class="btn-primary btn-text-sm" data-click-merchant="eBay" data-link-kind="ebay-active">
+                  ${icon('cart')}Buy used on eBay →
+                </a>
+                <a href="#" target="_blank" rel="${AFFILIATE_LINK_REL}" id="modal-amazon-link" class="btn-secondary btn-text-sm" data-click-merchant="Amazon" data-link-kind="modal-amazon">
+                  ${icon('cart')}Buy on Amazon →
+                </a>
+              </div>
+              <a href="#" target="_blank" rel="${AFFILIATE_LINK_REL}" id="modal-ebay-sold-link" class="ebay-sold-sublink" data-click-merchant="eBay Sold" data-link-kind="ebay-sold">See recent sold prices</a>
             </div>
           </div>
         </div>
@@ -275,13 +278,9 @@ export function createPriceTracker(container) {
   }
 
   function attachEvents() {
-    const localeSelect = container.querySelector('#tracker-ebay-locale-select');
-    if (localeSelect) {
-      localeSelect.addEventListener('change', (e) => {
-        const nextLocale = setStoredEbayLocale(e.target.value);
-        if (nextLocale) syncEbayLinksInRoot(container, nextLocale);
-      });
-    }
+    attachEbayLocalePicker(container, (nextLocale) => {
+      syncEbayLinksInRoot(container, nextLocale);
+    });
 
     // Sort buttons
     container.querySelectorAll('.filter-btn').forEach(btn => {
@@ -482,13 +481,24 @@ export function createPriceTracker(container) {
     const consList = container.querySelector('#modal-cons-list');
     consList.innerHTML = gpu.cons.map(c => `<li>${c}</li>`).join('');
 
-    // eBay Link
+    // eBay Links (active listings primary button + sold listings sublink)
+    const activeEbayUrl = toActiveEbayUrl(gpu.ebaySoldUrl);
+    const activeLocale = getActiveEbayLocale();
     const ebayLink = container.querySelector('#modal-ebay-link');
-    ebayLink.setAttribute('data-ebay-base-url', gpu.ebaySoldUrl);
+    ebayLink.setAttribute('data-ebay-base-url', activeEbayUrl);
     ebayLink.setAttribute('data-ebay-custom-id', `gpu-${gpu.id}`);
-    ebayLink.href = formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`, { locale: getActiveEbayLocale() });
-    ebayLink.setAttribute('data-click-id', `gpu:${gpu.id}:modal-ebay-sold`);
+    ebayLink.href = formatAffiliateUrl(activeEbayUrl, 'eBay', `gpu-${gpu.id}`, { locale: activeLocale });
+    ebayLink.setAttribute('data-click-id', `gpu:${gpu.id}:ebay-active`);
     ebayLink.setAttribute('data-gpu-id', gpu.id);
+
+    const ebaySoldLink = container.querySelector('#modal-ebay-sold-link');
+    if (ebaySoldLink) {
+      ebaySoldLink.setAttribute('data-ebay-base-url', gpu.ebaySoldUrl);
+      ebaySoldLink.setAttribute('data-ebay-custom-id', `gpu-${gpu.id}`);
+      ebaySoldLink.href = formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`, { locale: activeLocale });
+      ebaySoldLink.setAttribute('data-click-id', `gpu:${gpu.id}:ebay-sold`);
+      ebaySoldLink.setAttribute('data-gpu-id', gpu.id);
+    }
 
     // Amazon Link
     const amazonLink = container.querySelector('#modal-amazon-link');

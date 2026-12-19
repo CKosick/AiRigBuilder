@@ -14,7 +14,8 @@ import {
   sanitizeEpnCustomId,
   attachAmazonAffiliateTag,
   attachEbayAffiliateParams,
-  formatAffiliateUrl
+  formatAffiliateUrl,
+  toActiveEbayUrl
 } from '../src/config/affiliates.js';
 import { BUILDS_DATA } from '../src/data/builds.js';
 import { GPUS_DATA } from '../src/data/gpus.js';
@@ -316,16 +317,24 @@ describe('Affiliate Configuration & Attribution System', () => {
       }
     });
 
-    it('renders Buy on Amazon button carrying airigbuilder-20 tag exactly once, beside unchanged eBay button', () => {
+    it('renders Buy on Amazon button carrying airigbuilder-20 tag exactly once, beside active eBay button and secondary sold link', () => {
       for (const gpu of GPUS_DATA) {
         const html = renderGpuDetailHtml(gpu);
 
-        // eBay button remains intact and unchanged
-        const expectedEbayHref = formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`);
-        assert.ok(html.includes(`href="${expectedEbayHref}"`), `${gpu.id} detail page has eBay link`);
-        assert.ok(html.includes('data-click-merchant="eBay Sold"'), `${gpu.id} detail page has eBay click merchant`);
-        assert.ok(html.includes(`data-click-id="gpu:${gpu.id}:ebay-sold"`), `${gpu.id} detail page has eBay click id`);
-        assert.ok(html.includes('Check eBay Sold Listings →'), `${gpu.id} detail page has eBay button label`);
+        // Main eBay button points at active buyable listings
+        const activeUrl = toActiveEbayUrl(gpu.ebaySoldUrl);
+        const expectedActiveHref = formatAffiliateUrl(activeUrl, 'eBay', `gpu-${gpu.id}`);
+        assert.ok(html.includes(`href="${expectedActiveHref}"`), `${gpu.id} detail page has active eBay link`);
+        assert.ok(html.includes('data-click-merchant="eBay"'), `${gpu.id} detail page has eBay click merchant`);
+        assert.ok(html.includes(`data-click-id="gpu:${gpu.id}:ebay-active"`), `${gpu.id} detail page has ebay-active click id`);
+        assert.ok(html.includes('Buy used on eBay →'), `${gpu.id} detail page has active eBay button label`);
+
+        // Secondary sold-listings link stays available below
+        const expectedSoldHref = formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`);
+        assert.ok(html.includes(`href="${expectedSoldHref}"`), `${gpu.id} detail page keeps sold eBay link`);
+        assert.ok(html.includes('data-click-merchant="eBay Sold"'), `${gpu.id} detail page keeps eBay Sold click merchant`);
+        assert.ok(html.includes(`data-click-id="gpu:${gpu.id}:ebay-sold"`), `${gpu.id} detail page keeps ebay-sold click id`);
+        assert.ok(html.includes('See recent sold prices'), `${gpu.id} detail page has secondary sold link label`);
 
         // Amazon button is rendered beside eBay button with exact tagging and tracking
         const expectedAmazonHref = formatAffiliateUrl(gpu.amazonSearchUrl, 'Amazon', `gpu-${gpu.id}`);
@@ -353,10 +362,12 @@ describe('Affiliate Configuration & Attribution System', () => {
           `${gpu.id} detail page has Buy on Amazon button label`
         );
 
-        // Position: Amazon button appears after the eBay button
-        const ebayPos = html.indexOf('Check eBay Sold Listings →');
+        // Position: Amazon button appears after the main eBay button, sold link below
+        const ebayPos = html.indexOf('Buy used on eBay →');
         const amazonPos = html.indexOf('Buy on Amazon →');
+        const soldPos = html.indexOf('See recent sold prices');
         assert.ok(ebayPos !== -1 && amazonPos !== -1 && amazonPos > ebayPos, `${gpu.id} Amazon button sits after eBay button`);
+        assert.ok(soldPos !== -1 && soldPos > amazonPos, `${gpu.id} secondary sold link sits under buttons`);
       }
     });
 

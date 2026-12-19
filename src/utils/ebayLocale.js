@@ -56,6 +56,28 @@ export function isEbayHost(hostname) {
 }
 
 /**
+ * Derives an active buyable eBay search URL from a sold-listings URL by removing
+ * LH_Sold and LH_Complete while preserving the search keywords and other parameters.
+ */
+export function toActiveEbayUrl(soldUrl) {
+  if (!soldUrl || typeof soldUrl !== 'string') return '';
+  try {
+    const parsed = new URL(soldUrl);
+    parsed.searchParams.delete('LH_Sold');
+    parsed.searchParams.delete('LH_Complete');
+    return parsed.toString();
+  } catch {
+    return soldUrl
+      .replace(/([?&])LH_(?:Sold|Complete)=[^&]*(&?)/gi, (_, lead, tail) => {
+        if (lead === '?' && tail) return '?';
+        if (lead === '&' && tail) return '&';
+        return '';
+      })
+      .replace(/\?$/, '');
+  }
+}
+
+/**
  * Normalizes a region/locale code to one of US, UK, DE, CA, AU, or returns null.
  * Accepts common ISO alias 'GB' -> 'UK'.
  */
@@ -147,18 +169,112 @@ export function getEbayLocaleConfig(code) {
   return EBAY_LOCALES[normalized];
 }
 
-/** Pure HTML for the compact region selector shown on the tracker and GPU pages. */
+/** Pure HTML for the compact inline region picker trigger and popover menu shown on tracker and GPU pages. */
 export function renderEbayLocalePickerHtml({ id = 'ebay-locale-select', locale = getActiveEbayLocale() } = {}) {
   const active = normalizeEbayLocale(locale) || DEFAULT_EBAY_LOCALE;
   return `
-    <div class="ebay-locale-picker">
-      <label class="ebay-locale-label" for="${id}">eBay Region</label>
-      <select id="${id}" class="ebay-locale-select" data-ebay-locale-picker aria-label="eBay marketplace region">
+    <div class="ebay-locale-picker" data-ebay-locale-picker data-locale="${active}">
+      <button type="button" id="${id}" class="ebay-locale-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="${id}-menu" aria-label="eBay marketplace region: ${active}. Change region">
+        <span class="ebay-locale-status">eBay: <strong data-ebay-locale-code>${active}</strong></span>
+        <span class="ebay-locale-sep" aria-hidden="true">·</span>
+        <span class="ebay-locale-action">Change</span>
+      </button>
+      <div id="${id}-menu" class="ebay-locale-menu" role="menu" aria-label="eBay marketplace region" hidden>
         ${EBAY_LOCALE_CODES.map(code => {
           const cfg = EBAY_LOCALES[code];
-          return `<option value="${code}"${code === active ? ' selected' : ''}>${cfg.shortLabel}</option>`;
+          return `<button type="button" role="menuitemradio" class="ebay-locale-option${code === active ? ' is-selected' : ''}" data-ebay-locale-option="${code}" aria-checked="${code === active}">${cfg.shortLabel}</button>`;
         }).join('')}
-      </select>
+      </div>
     </div>
   `.trim();
+}
+
+/**
+ * Wires compact eBay locale popover pickers inside `root` with keyboard navigation,
+ * Escape dismissal, outside-click dismissal, focusout closing, and localStorage persistence.
+ */
+export function attachEbayLocalePicker(root, onSelect) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+
+  root.querySelectorAll('[data-ebay-locale-picker]').forEach(picker => {
+    if (picker.dataset.bound === 'true') return;
+    const trigger = picker.querySelector('.ebay-locale-trigger');
+    const menu = picker.querySelector('.ebay-locale-menu');
+    if (!trigger || !menu) return;
+    picker.dataset.bound = 'true';
+
+    const getOptions = () => [...menu.querySelectorAll('[data-ebay-locale-option]')];
+
+    const setOpen = (open, { focusMenu = false } = {}) => {
+      menu.hidden = !open;
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && focusMenu) {
+        const opts = getOptions();
+        const activeOpt = opts.find(o => o.getAttribute('aria-checked') === 'true') || opts[0];
+        if (activeOpt) activeOpt.focus();
+      }
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(menu.hidden, { focusMenu: true });
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        setOpen(true, { focusMenu: true });
+      } else if (e.key === 'Escape' && !menu.hidden) {
+        e.preventDefault();
+        setOpen(false);
+      }
+    });
+
+    menu.addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-ebay-locale-option]');
+      if (!opt) return;
+      const code = opt.getAttribute('data-ebay-locale-option');
+      const nextLocale = setStoredEbayLocale(code);
+      setOpen(false);
+      trigger.focus();
+      if (nextLocale && typeof onSelect === 'function') onSelect(nextLocale);
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const opts = getOptions();
+      if (!opts.length) return;
+      const idx = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        opts[(idx + 1) % opts.length].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        opts[(idx - 1 + opts.length) % opts.length].focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        opts[0].focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        opts[opts.length - 1].focus();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+
+    picker.addEventListener('focusout', (e) => {
+      if (!menu.hidden && (!e.relatedTarget || !picker.contains(e.relatedTarget))) {
+        setOpen(false);
+      }
+    });
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && !picker.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+    }
+  });
 }

@@ -338,12 +338,15 @@ describe('First-Party Outbound Click Tracking', () => {
 
       const gpu = GPUS_DATA.find(g => g.id === 'rtx-3090');
       const gpuHtml = renderGpuDetailHtml(gpu);
+      assert.match(gpuHtml, /data-click-merchant="eBay"/);
+      assert.match(gpuHtml, /data-click-id="gpu:rtx-3090:ebay-active"/);
       assert.match(gpuHtml, /data-click-merchant="eBay Sold"/);
       assert.match(gpuHtml, /data-click-id="gpu:rtx-3090:ebay-sold"/);
       assert.match(gpuHtml, /customid=gpu-rtx-3090/);
 
       const trackerHtml = renderPriceTrackerHtml();
-      assert.match(trackerHtml, /id="modal-ebay-link"[^>]*data-click-merchant="eBay Sold"/);
+      assert.match(trackerHtml, /id="modal-ebay-link"[^>]*data-click-merchant="eBay"[^>]*data-link-kind="ebay-active"/);
+      assert.match(trackerHtml, /id="modal-ebay-sold-link"[^>]*data-click-merchant="eBay Sold"[^>]*data-link-kind="ebay-sold"/);
       assert.match(gpuHtml, /data-click-merchant="Amazon"/);
       assert.match(gpuHtml, /data-click-id="gpu:rtx-3090:amazon"/);
       assert.match(gpuHtml, /tag=airigbuilder-20/);
@@ -420,13 +423,19 @@ describe('First-Party Outbound Click Tracking', () => {
       // Compare page Check Prices actions match gpuDetail click tracking
       const compareHtml = renderGpuComparisonHtml('rtx-3090', 'rtx-4090');
       const compareActionMatches = [...compareHtml.matchAll(/<a href="([^"]+)"[^>]*rel="([^"]+)"[^>]*data-click-merchant="([^"]+)" data-click-id="([^"]+)" data-gpu-id="([^"]+)" data-link-kind="([^"]+)">/g)];
-      assert.equal(compareActionMatches.length, 4, 'rtx-3090 vs rtx-4090 renders 4 buy actions (eBay Sold + Amazon per GPU)');
+      assert.equal(compareActionMatches.length, 6, 'rtx-3090 vs rtx-4090 renders 6 actions (eBay active + Amazon + eBay Sold per GPU)');
       for (const [, href, rel, merchant, linkId, gpuId, linkKind] of compareActionMatches) {
         assert.equal(rel, AFFILIATE_LINK_REL);
-        if (linkKind === 'ebay-sold') {
+        if (linkKind === 'ebay-active') {
+          assert.equal(merchant, 'eBay');
+          assert.equal(linkId, `gpu:${gpuId}:ebay-active`);
+          assert.ok(href.includes('campid=5339219563') && href.includes(`customid=gpu-${gpuId}`));
+          assert.equal(href.includes('LH_Sold'), false);
+        } else if (linkKind === 'ebay-sold') {
           assert.equal(merchant, 'eBay Sold');
           assert.equal(linkId, `gpu:${gpuId}:ebay-sold`);
           assert.ok(href.includes('campid=5339219563') && href.includes(`customid=gpu-${gpuId}`));
+          assert.ok(href.includes('LH_Sold=1'));
         } else {
           assert.equal(linkKind, 'amazon');
           assert.equal(merchant, 'Amazon');

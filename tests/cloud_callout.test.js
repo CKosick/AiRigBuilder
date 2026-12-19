@@ -1,5 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { BUILDS_DATA } from '../src/data/builds.js';
 import { CLOUD_RATES, CLOUD_RATES_AS_OF } from '../src/data/providers.js';
 import {
@@ -14,7 +17,13 @@ import {
   getTierCloudCallout,
   renderTierCloudCalloutHtml
 } from '../src/utils/cloudCallout.js';
+import { siteFacts } from '../src/utils/siteFacts.js';
 import { renderModelPickerHtml } from '../src/components/modelPicker.js';
+import { renderPage } from '../scripts/prerender.js';
+import { parseRoute } from '../src/routes.js';
+
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TEMPLATE = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf-8');
 
 describe('Cloud rental callout on tier cards', () => {
   it('classifies every tier in BUILDS_DATA: 140 of 284 matched, all 70 sheets have >= 1 match, and offload/Mac/Strix/5090/PRO6000/4060Ti are unmatched', () => {
@@ -87,42 +96,61 @@ describe('Cloud rental callout on tier cards', () => {
     // Golden Llama 3.3 70B budget dual-3090 tier ($3,090 at $0.42/hr -> ~60 months)
     const llamaBudget = BUILDS_DATA['llama-3.3-70b'].tiers.find(t => t.id === 'tier-budget-used');
     const llamaCallout = getTierCloudCallout(llamaBudget);
+    const runpodRate = CLOUD_RATES['runpod-dual-3090'].hourlyRate.toFixed(2);
     assert.equal(llamaCallout.tierTotal, 3090);
     assert.equal(Math.round(llamaCallout.rawMonths), 60);
     assert.equal(
       llamaCallout.line,
-      "Rent the same GPUs instead: this rig's price equals about 60 months of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
+      `Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs about 60 months of those rental fees (rental fees only). (The payback figure above uses RunPod's $${runpodRate}/hr rate and includes electricity.)`
     );
     assert.equal(llamaCallout.subLine, `Cloud rates checked ${CLOUD_RATES_AS_OF}`);
 
-    // Bounded 12-60 months wording ("about 39 months of rental fees")
+    // Bounded 12-60 months wording ("about 39 months of those rental fees")
     const midRange = computeCloudRentalCallout(2000, 0.42, 'Vast.ai 2x RTX 3090');
     assert.equal(
       midRange.line,
-      "Rent the same GPUs instead: this rig's price equals about 39 months of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
+      'Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs about 39 months of those rental fees (rental fees only).'
     );
 
-    // Under 12 months: one decimal ("about 8.4 months of rental fees")
+    // Under 12 months: one decimal ("about 8.4 months of those rental fees")
     const under12 = computeCloudRentalCallout(430, 0.42, 'Vast.ai 2x RTX 3090');
     assert.equal(
       under12.line,
-      "Rent the same GPUs instead: this rig's price equals about 8.4 months of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
+      'Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs about 8.4 months of those rental fees (rental fees only).'
     );
 
-    // Over 60 months: "more than 5 years of rental fees"
+    // Over 60 months: "more than 5 years of those rental fees"
     const over60 = computeCloudRentalCallout(3373, 0.42, 'Vast.ai 2x RTX 3090');
     assert.equal(
       over60.line,
-      "Rent the same GPUs instead: this rig's price equals more than 5 years of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
+      'Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs more than 5 years of those rental fees (rental fees only).'
+    );
+  });
+
+  it('home page shows both payback figures derived from shared data and explains the top headline basis', () => {
+    const facts = siteFacts();
+    const llamaBudget = BUILDS_DATA['llama-3.3-70b'].tiers.find(t => t.id === 'tier-budget-used');
+    const llamaCallout = getTierCloudCallout(llamaBudget);
+    const homeHtml = renderPage(TEMPLATE, parseRoute('/'));
+
+    assert.ok(homeHtml.includes(`~${facts.payoffMonths4h} months`), 'top headline payback figure present');
+    assert.ok(
+      homeHtml.includes(`about ${Math.round(llamaCallout.rawMonths)} months of those rental fees`),
+      'bottom cheapest-cloud comparison figure present'
+    );
+    assert.ok(
+      homeHtml.includes(`The payback figure above uses RunPod's $${facts.runpodDual3090.hourlyRate.toFixed(2)}/hr rate and includes electricity.`),
+      'bottom line names top figure RunPod + electricity basis'
     );
   });
 
   it('renders in prerendered HTML for matched default tiers, updates on tier switch, renders tracked referral links, and preserves the Cloud Alternative badge', () => {
+    const runpodRate = CLOUD_RATES['runpod-dual-3090'].hourlyRate.toFixed(2);
     const llamaDefaultHtml = renderModelPickerHtml({ activeModelId: 'llama-3.3-70b' });
     assert.ok(llamaDefaultHtml.includes('class="tier-cloud-callout"'));
     assert.ok(
       llamaDefaultHtml.includes(
-        "Rent the same GPUs instead: this rig's price equals about 60 months of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
+        `Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs about 60 months of those rental fees (rental fees only). (The payback figure above uses RunPod's $${runpodRate}/hr rate and includes electricity.)`
       )
     );
     assert.ok(llamaDefaultHtml.includes(`Cloud rates checked ${CLOUD_RATES_AS_OF}`));
@@ -174,7 +202,7 @@ describe('Cloud rental callout on tier cards', () => {
     });
     assert.ok(
       llamaBalancedHtml.includes(
-        "Rent the same GPUs instead: this rig's price equals more than 5 years of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
+        `Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs more than 5 years of those rental fees (rental fees only). (The payback figure above uses RunPod's $${runpodRate}/hr rate and includes electricity.)`
       )
     );
   });

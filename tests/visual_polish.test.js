@@ -322,6 +322,67 @@ describe('Items 6, 7, 8: Playwright browser verification at 1440px, 1024px, and 
           `Phone model picker bottom (${homeLayout.pickerRootBottom}) must sit above market snapshot top (${homeLayout.snapshotTop})`
         );
       }
+
+      if (route === '/gpu/rtx-3090') {
+        const gpuCheck = await page.evaluate(() => {
+          const actions = document.querySelector('.tracker-header-actions').getBoundingClientRect();
+          const kpi = document.querySelector('#gpu-detail-root .kpi-row').getBoundingClientRect();
+          const trigger = document.querySelector('#gpu-ebay-locale-select');
+          const hasSelect = Boolean(document.querySelector('select#gpu-ebay-locale-select'));
+          const activeLink = document.querySelector('a[data-link-kind="ebay-active"]');
+          const soldLink = document.querySelector('a[data-link-kind="ebay-sold"]');
+          return {
+            actionsBottom: Math.round(actions.bottom * 10) / 10,
+            kpiTop: Math.round(kpi.top * 10) / 10,
+            gap: Math.round((kpi.top - actions.bottom) * 10) / 10,
+            triggerText: trigger ? trigger.textContent.replace(/\s+/g, ' ').trim() : '',
+            hasSelect,
+            activeHref: activeLink ? activeLink.href : '',
+            soldHref: soldLink ? soldLink.href : ''
+          };
+        });
+        assert.equal(gpuCheck.hasSelect, false, 'GPU page replaces dropdown with compact button trigger');
+        assert.match(gpuCheck.triggerText, /eBay:\s*US\s*·\s*Change/);
+        assert.ok(gpuCheck.gap >= 0 && gpuCheck.gap <= 32, `GPU price KPI (${gpuCheck.kpiTop}) sits directly under buttons (${gpuCheck.actionsBottom}), gap=${gpuCheck.gap}px`);
+        assert.equal(gpuCheck.activeHref.includes('LH_Sold'), false, 'Active eBay button has no LH_Sold');
+        assert.ok(gpuCheck.soldHref.includes('LH_Sold=1'), 'Secondary sold link keeps LH_Sold=1');
+
+        // Open compact region menu, choose UK, verify both links update with campid & persist
+        await page.click('#gpu-ebay-locale-select');
+        const openOverflow = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+          menuHidden: document.querySelector('#gpu-ebay-locale-select-menu').hidden
+        }));
+        assert.equal(openOverflow.menuHidden, false, 'region menu opens on click');
+        assert.ok(openOverflow.scrollWidth <= openOverflow.innerWidth, 'no horizontal overflow with region menu open at 375px');
+
+        await page.click('#gpu-ebay-locale-select-menu [data-ebay-locale-option="UK"]');
+        const afterUk = await page.evaluate(() => {
+          const active = new URL(document.querySelector('a[data-link-kind="ebay-active"]').href);
+          const sold = new URL(document.querySelector('a[data-link-kind="ebay-sold"]').href);
+          return {
+            stored: localStorage.getItem('airigbuilder:ebay-locale'),
+            triggerText: document.querySelector('#gpu-ebay-locale-select').textContent.replace(/\s+/g, ' ').trim(),
+            activeHost: active.hostname,
+            activeCamp: active.searchParams.get('campid'),
+            activeSold: active.searchParams.get('LH_Sold'),
+            soldHost: sold.hostname,
+            soldCamp: sold.searchParams.get('campid'),
+            soldParam: sold.searchParams.get('LH_Sold'),
+            menuHidden: document.querySelector('#gpu-ebay-locale-select-menu').hidden
+          };
+        });
+        assert.equal(afterUk.menuHidden, true, 'region menu closes after selection');
+        assert.equal(afterUk.stored, 'UK');
+        assert.match(afterUk.triggerText, /eBay:\s*UK\s*·\s*Change/);
+        assert.equal(afterUk.activeHost, 'www.ebay.co.uk');
+        assert.equal(afterUk.soldHost, 'www.ebay.co.uk');
+        assert.equal(afterUk.activeCamp, '5339219563');
+        assert.equal(afterUk.soldCamp, '5339219563');
+        assert.equal(afterUk.activeSold, null);
+        assert.equal(afterUk.soldParam, '1');
+      }
     }
 
     await context.close();

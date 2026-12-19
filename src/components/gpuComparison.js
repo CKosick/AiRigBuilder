@@ -4,21 +4,23 @@ import { GPUS_DATA } from '../data/gpus.js';
 import { MODELS_DATA } from '../data/models.js';
 import { tierFit } from '../utils/tierFit.js';
 import { estimateSpeedToks } from '../utils/speedEstimate.js';
-import { formatAffiliateUrl, AFFILIATE_LINK_REL } from '../config/affiliates.js';
+import { formatAffiliateUrl, AFFILIATE_LINK_REL, toActiveEbayUrl } from '../config/affiliates.js';
 import { preserveFocus } from '../utils/focus.js';
 import { gpuPath, buildPath, shortGpuName } from '../routes.js';
 import { icon } from './icons.js';
 
 function renderGpuBuyActions(gpu) {
+  const activeUrl = toActiveEbayUrl(gpu.ebaySoldUrl);
   return `
     <div class="compare-gpu-actions">
-      <a href="${formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`)}" data-ebay-base-url="${gpu.ebaySoldUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay Sold" data-click-id="gpu:${gpu.id}:ebay-sold" data-gpu-id="${gpu.id}" data-link-kind="ebay-sold">
-        ${icon('search')}Check eBay Sold Listings →
+      <a href="${formatAffiliateUrl(activeUrl, 'eBay', `gpu-${gpu.id}`)}" data-ebay-base-url="${activeUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay" data-click-id="gpu:${gpu.id}:ebay-active" data-gpu-id="${gpu.id}" data-link-kind="ebay-active">
+        ${icon('cart')}Buy used on eBay →
       </a>
       ${gpu.amazonSearchUrl ? `
       <a href="${formatAffiliateUrl(gpu.amazonSearchUrl, 'Amazon', `gpu-${gpu.id}`)}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-secondary" data-click-merchant="Amazon" data-click-id="gpu:${gpu.id}:amazon" data-gpu-id="${gpu.id}" data-link-kind="amazon">
         ${icon('cart')}Buy on Amazon →
       </a>` : ''}
+      <a href="${formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`)}" data-ebay-base-url="${gpu.ebaySoldUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="ebay-sold-sublink" data-click-merchant="eBay Sold" data-click-id="gpu:${gpu.id}:ebay-sold" data-gpu-id="${gpu.id}" data-link-kind="ebay-sold">See recent sold prices</a>
     </div>
   `;
 }

@@ -6,7 +6,7 @@ import { TIER_MAC_M5_ULTRA_256, TIER_MAC_M5_ULTRA_512 } from '../data/builds.js'
 import { tierFit } from '../utils/tierFit.js';
 import { estimateSpeedToks } from '../utils/speedEstimate.js';
 import { buildPath, gpuPath } from '../routes.js';
-import { formatAffiliateUrl, AFFILIATE_LINK_REL } from '../config/affiliates.js';
+import { formatAffiliateUrl, AFFILIATE_LINK_REL, toActiveEbayUrl } from '../config/affiliates.js';
 import { icon } from './icons.js';
 import { preserveFocus } from '../utils/focus.js';
 import { CONTEXT_STEPS, KV_PRECISION_OPTIONS, KV_PRECISION_SCALES } from './modelPicker.js';
@@ -19,16 +19,19 @@ const hasGpuPage = (gpu) => Boolean(gpu && TRACKED_GPU_IDS.has(gpu.id));
 function renderUpgradeBuyActions(gpu, { compact = false } = {}) {
   if (!hasGpuPage(gpu)) return '';
   const btnCls = compact ? ' btn-text-sm' : '';
-  const ebayBtn = gpu.ebaySoldUrl ? `
-        <a href="${formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`)}" data-ebay-base-url="${gpu.ebaySoldUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-primary${btnCls}" data-click-merchant="eBay Sold" data-click-id="gpu:${gpu.id}:ebay-sold" data-gpu-id="${gpu.id}" data-link-kind="ebay-sold">
-          ${icon('search')}${compact ? 'eBay Sold →' : 'Check eBay Sold Listings →'}
+  const activeUrl = toActiveEbayUrl(gpu.ebaySoldUrl);
+  const ebayBtn = activeUrl ? `
+        <a href="${formatAffiliateUrl(activeUrl, 'eBay', `gpu-${gpu.id}`)}" data-ebay-base-url="${activeUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-primary${btnCls}" data-click-merchant="eBay" data-click-id="gpu:${gpu.id}:ebay-active" data-gpu-id="${gpu.id}" data-link-kind="ebay-active">
+          ${icon('cart')}${compact ? 'eBay →' : 'Buy used on eBay →'}
         </a>` : '';
   const amazonBtn = gpu.amazonSearchUrl ? `
         <a href="${formatAffiliateUrl(gpu.amazonSearchUrl, 'Amazon', `gpu-${gpu.id}`)}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-secondary${btnCls}" data-click-merchant="Amazon" data-click-id="gpu:${gpu.id}:amazon" data-gpu-id="${gpu.id}" data-link-kind="amazon">
           ${icon('cart')}Buy on Amazon →
         </a>` : '';
+  const soldSublink = gpu.ebaySoldUrl ? `
+        <a href="${formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`)}" data-ebay-base-url="${gpu.ebaySoldUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="ebay-sold-sublink" data-click-merchant="eBay Sold" data-click-id="gpu:${gpu.id}:ebay-sold" data-gpu-id="${gpu.id}" data-link-kind="ebay-sold">See recent sold prices</a>` : '';
   if (!ebayBtn && !amazonBtn) return '';
-  return `<div class="${compact ? 'playground-table-actions' : 'playground-upgrade-actions'}">${ebayBtn}${amazonBtn}</div>`;
+  return `<div class="${compact ? 'playground-table-actions' : 'playground-upgrade-actions'}">${ebayBtn}${amazonBtn}${soldSublink}</div>`;
 }
 
 export const INTEGRATED_SYSTEM_IDS = [

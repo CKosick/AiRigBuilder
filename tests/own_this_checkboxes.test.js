@@ -51,7 +51,7 @@ describe('"I already own this" build-sheet checkboxes', () => {
     assert.equal(callout.tierTotal, 1490);
     assert.equal(
       callout.line,
-      "Rent the same GPUs instead: this rig's price equals about 29 months of rental fees (Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only)."
+      "Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs about 29 months of those rental fees (rental fees only). (The payback figure above uses RunPod's $1.00/hr rate and includes electricity.)"
     );
 
     // Rendered HTML shows reduced tier total, owned row, checked checkbox, reduced calc cost, and reduced payback
@@ -62,7 +62,7 @@ describe('"I already own this" build-sheet checkboxes', () => {
     assert.ok(html.includes('Already Owned (1 part):'));
     assert.ok(html.includes('−$1,600'));
     assert.ok(html.includes(`href="/calculator?cost=1490&watts=${llamaBudgetWatts}"`));
-    assert.ok(html.includes('about 29 months of rental fees'));
+    assert.ok(html.includes('about 29 months of those rental fees'));
     assert.ok(html.includes('<span class="tier-price-big">1,490</span>'));
   });
 
@@ -71,7 +71,7 @@ describe('"I already own this" build-sheet checkboxes', () => {
     assert.equal(html.includes('part-row-owned'), false);
     assert.equal(html.includes('Already Owned'), false);
     assert.ok(html.includes(`href="/calculator?cost=3090&watts=${llamaBudgetWatts}"`));
-    assert.ok(html.includes('about 60 months of rental fees'));
+    assert.ok(html.includes('about 60 months of those rental fees'));
     assert.equal(serializeBuildSearchParams({ ...BUILD_URL_DEFAULTS, ownedParts: [] }), '');
   });
 
@@ -93,7 +93,7 @@ describe('"I already own this" build-sheet checkboxes', () => {
     assert.equal(callout.tierTotal, 0);
     assert.equal(callout.rawMonths, 0);
     assert.ok(callout.line.includes('$0 remaining'));
-    assert.ok(callout.line.includes('Vast.ai 2x RTX 3090 at $0.42/hr, 4 hrs/day, rental-fees-only'));
+    assert.ok(callout.line.includes('Vast.ai 2x RTX 3090 at $0.42/hr (4 hrs/day, rental fees only)'));
 
     const html = renderModelPickerHtml({ activeModelId: 'llama-3.3-70b', ownedParts: allIndices });
     const checkedCount = (html.match(/class="part-own-checkbox" data-part-index="\d+" checked/g) || []).length;

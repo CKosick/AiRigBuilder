@@ -1,8 +1,8 @@
 // GPU detail page (/gpu/:id): price, range, $/GB, history and build notes for one tracked GPU.
 // Rendered at build time into a static page; in the browser the chart is drawn on top.
 import { GPUS_DATA, GPUS_UPDATED_AT } from '../data/gpus.js';
-import { formatAffiliateUrl, AFFILIATE_LINK_REL, syncEbayLinksInRoot } from '../config/affiliates.js';
-import { getActiveEbayLocale, setStoredEbayLocale, renderEbayLocalePickerHtml } from '../utils/ebayLocale.js';
+import { formatAffiliateUrl, AFFILIATE_LINK_REL, syncEbayLinksInRoot, toActiveEbayUrl } from '../config/affiliates.js';
+import { getActiveEbayLocale, renderEbayLocalePickerHtml, attachEbayLocalePicker } from '../utils/ebayLocale.js';
 import { fillMonthGaps, historyGapBetween } from '../utils/priceHistory.js';
 import { trendBadgeHtml } from '../utils/priceTrends.js';
 import { formatBuyTimingVerdict } from '../utils/buyTimingVerdict.js';
@@ -116,6 +116,7 @@ export function renderGpuDetailHtml(gpu) {
   const { missingMonths } = fillMonthGaps(gpu.history);
   const verdict = formatBuyTimingVerdict(gpu);
   const sampleLine = formatPriceSampleLine(gpu);
+  const activeEbayUrl = toActiveEbayUrl(gpu.ebaySoldUrl);
   const historyRows = [...gpu.history].reverse().map((h, i, rows) => {
     const prev = rows[i + 1];
     const change = prev ? h.price - prev.price : null;
@@ -153,14 +154,19 @@ export function renderGpuDetailHtml(gpu) {
           <p>${gpu.aiRating} · ${gpu.vram} GB ${gpu.vramType} · Prices last updated ${formatDate(GPUS_UPDATED_AT)}</p>
         </div>
         <div class="tracker-header-actions">
-        <a href="${formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`)}" data-ebay-base-url="${gpu.ebaySoldUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay Sold" data-click-id="gpu:${gpu.id}:ebay-sold" data-gpu-id="${gpu.id}" data-link-kind="ebay-sold">
-          ${icon('search')}Check eBay Sold Listings →
-        </a>
-        ${gpu.amazonSearchUrl ? `
-        <a href="${formatAffiliateUrl(gpu.amazonSearchUrl, 'Amazon', `gpu-${gpu.id}`)}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-secondary" data-click-merchant="Amazon" data-click-id="gpu:${gpu.id}:amazon" data-gpu-id="${gpu.id}" data-link-kind="amazon">
-          ${icon('cart')}Buy on Amazon →
-        </a>` : ''}
-        ${renderEbayLocalePickerHtml({ id: 'gpu-ebay-locale-select' })}
+          <div class="tracker-header-buttons">
+            <a href="${formatAffiliateUrl(activeEbayUrl, 'eBay', `gpu-${gpu.id}`)}" data-ebay-base-url="${activeEbayUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay" data-click-id="gpu:${gpu.id}:ebay-active" data-gpu-id="${gpu.id}" data-link-kind="ebay-active">
+              ${icon('cart')}Buy used on eBay →
+            </a>
+            ${gpu.amazonSearchUrl ? `
+            <a href="${formatAffiliateUrl(gpu.amazonSearchUrl, 'Amazon', `gpu-${gpu.id}`)}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-secondary" data-click-merchant="Amazon" data-click-id="gpu:${gpu.id}:amazon" data-gpu-id="${gpu.id}" data-link-kind="amazon">
+              ${icon('cart')}Buy on Amazon →
+            </a>` : ''}
+          </div>
+          <div class="ebay-secondary-row">
+            <a href="${formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`)}" data-ebay-base-url="${gpu.ebaySoldUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="ebay-sold-sublink" data-click-merchant="eBay Sold" data-click-id="gpu:${gpu.id}:ebay-sold" data-gpu-id="${gpu.id}" data-link-kind="ebay-sold">See recent sold prices</a>
+            ${renderEbayLocalePickerHtml({ id: 'gpu-ebay-locale-select' })}
+          </div>
         </div>
       </div>
 
@@ -359,13 +365,9 @@ export function createGpuDetail(container) {
       if (shownId !== gpuId) {
         container.innerHTML = renderGpuDetailHtml(gpu);
         shownId = gpuId;
-        const localeSelect = container.querySelector('#gpu-ebay-locale-select');
-        if (localeSelect) {
-          localeSelect.addEventListener('change', (e) => {
-            const nextLocale = setStoredEbayLocale(e.target.value);
-            if (nextLocale) syncEbayLinksInRoot(container, nextLocale);
-          });
-        }
+        attachEbayLocalePicker(container, (nextLocale) => {
+          syncEbayLinksInRoot(container, nextLocale);
+        });
       }
       initStickyObserver();
       syncEbayLinksInRoot(container, getActiveEbayLocale());

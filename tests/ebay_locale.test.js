@@ -10,9 +10,10 @@ import {
   getStoredEbayLocale,
   setStoredEbayLocale,
   getActiveEbayLocale,
+  toActiveEbayUrl,
   renderEbayLocalePickerHtml
 } from '../src/utils/ebayLocale.js';
-import { formatAffiliateUrl, attachEbayAffiliateParams, AFFILIATE_CONFIG } from '../src/config/affiliates.js';
+import { formatAffiliateUrl, attachEbayAffiliateParams, syncEbayLinksInRoot, AFFILIATE_CONFIG } from '../src/config/affiliates.js';
 import { GPUS_DATA } from '../src/data/gpus.js';
 import { renderPriceTrackerHtml } from '../src/components/priceTracker.js';
 import { renderGpuDetailHtml } from '../src/components/gpuDetail.js';
@@ -88,6 +89,21 @@ describe('Regional eBay Locale & EPN Attribution', () => {
     }
   });
 
+  it('derives active buyable URLs by stripping LH_Sold and LH_Complete while preserving search terms', () => {
+    for (const gpu of GPUS_DATA) {
+      const activeUrl = toActiveEbayUrl(gpu.ebaySoldUrl);
+      const soldParsed = new URL(gpu.ebaySoldUrl);
+      const activeParsed = new URL(activeUrl);
+      assert.equal(activeParsed.hostname, soldParsed.hostname);
+      assert.equal(activeParsed.pathname, soldParsed.pathname);
+      assert.equal(activeParsed.searchParams.get('_nkw'), soldParsed.searchParams.get('_nkw'));
+      assert.equal(activeParsed.searchParams.get('LH_Sold'), null, `${gpu.id} active URL removes LH_Sold`);
+      assert.equal(activeParsed.searchParams.get('LH_Complete'), null, `${gpu.id} active URL removes LH_Complete`);
+    }
+    assert.equal(toActiveEbayUrl(''), '');
+    assert.equal(toActiveEbayUrl(null), '');
+  });
+
   it('detects visitor locale from browser languages with US fallback', () => {
     assert.equal(detectEbayLocaleFromLanguages(['en-GB', 'en']), 'UK');
     assert.equal(detectEbayLocaleFromLanguages(['de-DE']), 'DE');
@@ -127,20 +143,74 @@ describe('Regional eBay Locale & EPN Attribution', () => {
     assert.equal(getActiveEbayLocale({ storage: corruptStore, languages: ['fr-FR'] }), 'US');
   });
 
-  it('renders the compact country picker on both the price tracker and GPU detail pages', () => {
+  it('renders the compact region trigger and menu on tracker and GPU detail pages with active + sold eBay links', () => {
     const pickerHtml = renderEbayLocalePickerHtml({ id: 'test-picker', locale: 'CA' });
-    assert.ok(pickerHtml.includes('value="CA" selected'));
+    assert.ok(pickerHtml.includes('eBay: <strong data-ebay-locale-code>CA</strong>'));
+    assert.ok(pickerHtml.includes('Change'));
+    assert.ok(pickerHtml.includes('role="menu"'));
+    assert.ok(!pickerHtml.includes('<select'));
+    assert.ok(pickerHtml.includes('data-ebay-locale-option="CA" aria-checked="true"'));
     for (const code of EBAY_LOCALE_CODES) {
-      assert.ok(pickerHtml.includes(`value="${code}"`), `picker includes ${code}`);
+      assert.ok(pickerHtml.includes(`data-ebay-locale-option="${code}"`), `picker includes ${code}`);
     }
 
     const trackerHtml = renderPriceTrackerHtml();
-    assert.ok(trackerHtml.includes('id="tracker-ebay-locale-select"'), 'tracker renders country picker');
+    assert.ok(trackerHtml.includes('id="tracker-ebay-locale-select"'), 'tracker renders compact region picker');
     assert.ok(trackerHtml.includes('data-ebay-locale-picker'), 'tracker picker has sync hook attribute');
 
     const rtx3090 = GPUS_DATA.find(g => g.id === 'rtx-3090');
+    const activeUrl = toActiveEbayUrl(rtx3090.ebaySoldUrl);
     const gpuHtml = renderGpuDetailHtml(rtx3090);
-    assert.ok(gpuHtml.includes('id="gpu-ebay-locale-select"'), 'GPU detail renders country picker');
-    assert.ok(gpuHtml.includes(`data-ebay-base-url="${rtx3090.ebaySoldUrl}"`), 'GPU eBay link stores raw sold URL for live localization');
+    assert.ok(gpuHtml.includes('id="gpu-ebay-locale-select"'), 'GPU detail renders compact region picker');
+    assert.ok(!gpuHtml.includes('<select id="gpu-ebay-locale-select"'), 'GPU detail replaces dropdown with compact button trigger');
+
+    // Main GPU-page link has NO LH_Sold / LH_Complete
+    const activeMatch = gpuHtml.match(/<a href="([^"]+)"[^>]*data-ebay-base-url="([^"]+)"[^>]*data-click-merchant="eBay"[^>]*data-link-kind="ebay-active"[^>]*>/);
+    assert.ok(activeMatch, 'GPU detail renders primary ebay-active button');
+    const activeHref = new URL(activeMatch[1].replace(/&amp;/g, '&'));
+    assert.equal(activeHref.searchParams.get('LH_Sold'), null, 'main GPU-page link has no LH_Sold');
+    assert.equal(activeHref.searchParams.get('LH_Complete'), null, 'main GPU-page link has no LH_Complete');
+    assert.equal(activeHref.searchParams.get('campid'), AFFILIATE_CONFIG.ebayCampaignId);
+    assert.equal(activeMatch[2], activeUrl, 'active link stores active base URL');
+
+    // Secondary link keeps LH_Sold=1 and LH_Complete=1
+    const soldMatch = gpuHtml.match(/<a href="([^"]+)"[^>]*data-ebay-base-url="([^"]+)"[^>]*data-click-merchant="eBay Sold"[^>]*data-link-kind="ebay-sold"[^>]*>See recent sold prices<\/a>/);
+    assert.ok(soldMatch, 'GPU detail renders secondary "See recent sold prices" link');
+    const soldHref = new URL(soldMatch[1].replace(/&amp;/g, '&'));
+    assert.equal(soldHref.searchParams.get('LH_Sold'), '1', 'secondary link keeps LH_Sold=1');
+    assert.equal(soldHref.searchParams.get('LH_Complete'), '1', 'secondary link keeps LH_Complete=1');
+    assert.equal(soldHref.searchParams.get('campid'), AFFILIATE_CONFIG.ebayCampaignId);
+    assert.equal(soldMatch[2], rtx3090.ebaySoldUrl, 'sold link stores sold base URL');
+
+    // Region change via syncEbayLinksInRoot keeps campid and customid on BOTH links
+    const fakeActiveLink = {
+      href: '',
+      attrs: { 'data-ebay-base-url': activeUrl, 'data-ebay-custom-id': 'gpu-rtx-3090', 'data-click-merchant': 'eBay' },
+      getAttribute(k) { return this.attrs[k] || null; }
+    };
+    const fakeSoldLink = {
+      href: '',
+      attrs: { 'data-ebay-base-url': rtx3090.ebaySoldUrl, 'data-ebay-custom-id': 'gpu-rtx-3090', 'data-click-merchant': 'eBay Sold' },
+      getAttribute(k) { return this.attrs[k] || null; }
+    };
+    const fakeRoot = {
+      querySelectorAll(sel) {
+        if (sel === 'a[data-ebay-base-url]') return [fakeActiveLink, fakeSoldLink];
+        return [];
+      }
+    };
+    for (const locale of ['UK', 'DE', 'CA', 'AU']) {
+      syncEbayLinksInRoot(fakeRoot, locale);
+      const a = new URL(fakeActiveLink.href);
+      const s = new URL(fakeSoldLink.href);
+      assert.equal(a.hostname, EBAY_LOCALES[locale].domain);
+      assert.equal(s.hostname, EBAY_LOCALES[locale].domain);
+      assert.equal(a.searchParams.get('campid'), AFFILIATE_CONFIG.ebayCampaignId);
+      assert.equal(s.searchParams.get('campid'), AFFILIATE_CONFIG.ebayCampaignId);
+      assert.equal(a.searchParams.get('customid'), 'gpu-rtx-3090');
+      assert.equal(s.searchParams.get('customid'), 'gpu-rtx-3090');
+      assert.equal(a.searchParams.get('LH_Sold'), null, `${locale} active stays without LH_Sold`);
+      assert.equal(s.searchParams.get('LH_Sold'), '1', `${locale} sold stays on LH_Sold=1`);
+    }
   });
 });

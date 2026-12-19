@@ -276,15 +276,19 @@ describe('Internal Links', () => {
     assert.ok(!otherHtml.includes('/best-gpu/llama-3.1-8b'));
   });
 
-  it('adds eBay Sold and Amazon buy actions to the Check Prices row across all comparison pairs matching gpuDetail', () => {
+  it('adds eBay active, Amazon, and secondary eBay Sold actions to the Check Prices row across all comparison pairs matching gpuDetail', () => {
     for (const [a, b] of COMPARISON_PAIRS) {
       const html = renderGpuComparisonHtml(a, b);
       assert.ok(html.includes('<strong>Check Prices</strong>'), `${a}-vs-${b} renders Check Prices row`);
       const specTable = html.slice(html.indexOf('Hardware Specifications'), html.indexOf('Model Support Summary'));
       for (const gpuId of [a, b]) {
         assert.ok(
-          specTable.includes(`rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay Sold" data-click-id="gpu:${gpuId}:ebay-sold" data-gpu-id="${gpuId}" data-link-kind="ebay-sold"`),
-          `${a}-vs-${b} renders eBay Sold action for ${gpuId}`
+          specTable.includes(`rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay" data-click-id="gpu:${gpuId}:ebay-active" data-gpu-id="${gpuId}" data-link-kind="ebay-active"`),
+          `${a}-vs-${b} renders eBay active action for ${gpuId}`
+        );
+        assert.ok(
+          specTable.includes(`rel="${AFFILIATE_LINK_REL}" class="ebay-sold-sublink" data-click-merchant="eBay Sold" data-click-id="gpu:${gpuId}:ebay-sold" data-gpu-id="${gpuId}" data-link-kind="ebay-sold">See recent sold prices</a>`),
+          `${a}-vs-${b} renders secondary eBay Sold sublink for ${gpuId}`
         );
         assert.ok(specTable.includes(`customid=gpu-${gpuId}`), `${a}-vs-${b} carries customid=gpu-${gpuId}`);
         assert.ok(
