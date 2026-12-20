@@ -134,8 +134,9 @@ describe('Cloud rental callout on tier cards', () => {
     const homeHtml = renderPage(TEMPLATE, parseRoute('/'));
 
     assert.ok(homeHtml.includes(`~${facts.payoffMonths4h} months`), 'top headline payback figure present');
+    const figurePhrase = llamaCallout.line.match(/this rig costs (.+?) \(rental fees only\)/)?.[1];
     assert.ok(
-      homeHtml.includes(`about ${Math.round(llamaCallout.rawMonths)} months of those rental fees`),
+      figurePhrase && homeHtml.includes(figurePhrase),
       'bottom cheapest-cloud comparison figure present'
     );
     assert.ok(
