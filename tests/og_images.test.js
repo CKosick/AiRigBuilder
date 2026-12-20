@@ -96,11 +96,11 @@ describe('Dynamic Open Graph Images', () => {
       assert.ok(svg.includes('24 GB') && svg.includes('936 GB/s'), 'Should contain specs');
     });
 
-    it('Llama 3.3 70B build card carries cheapest tier total $3,090 and min VRAM', () => {
+    it('Llama 3.3 70B build card carries cheapest tier total $3,151 and min VRAM', () => {
       const route = { view: 'builds', path: '/builds/llama-3.3-70b', modelId: 'llama-3.3-70b' };
       const svg = generateOgSvg(route);
       assert.ok(svg.includes('Llama 3.3 70B'));
-      assert.ok(svg.includes('$3,090'), 'Should display cheapest fitting build total $3,090');
+      assert.ok(svg.includes('$3,151'), 'Should display cheapest fitting build total $3,151');
       assert.ok(svg.includes('42 GB'), 'Should display minimum required VRAM (42 GB)');
     });
 

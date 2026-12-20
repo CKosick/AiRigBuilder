@@ -23,20 +23,33 @@ describe('Part prices stamp, audit log, and GPU sync parity', () => {
     assert.equal(pickerSrc.includes(PART_PRICES_AS_OF), false, 'modelPicker.js reads PART_PRICES_AS_OF from builds.js');
   });
 
-  it('records all 88 unique parts in data/part_price_log.json matching current builds.js prices', () => {
+  it('records part price applies in data/part_price_log.json matching current builds.js prices', () => {
     const logPath = path.join(ROOT_DIR, 'data', 'part_price_log.json');
     assert.ok(fs.existsSync(logPath), 'data/part_price_log.json exists');
     const log = JSON.parse(fs.readFileSync(logPath, 'utf8'));
     assert.ok(Array.isArray(log) && log.length >= 1, 'part_price_log.json is a non-empty array');
+    assert.equal(log[0].updates.length, 88, 'Initial applied baseline entry covers all 88 Phase 2 priced parts');
 
     const latestApplied = [...log].reverse().find(e => !e.reportOnly);
-    assert.ok(latestApplied, 'part_price_log.json contains an applied baseline entry');
+    assert.ok(latestApplied, 'part_price_log.json contains an applied entry');
     assert.equal(latestApplied.asOf, PART_PRICES_AS_OF);
     assert.equal(latestApplied.measuredDate, PART_PRICES_AS_OF_DATE);
-    assert.equal(latestApplied.updates.length, 88, 'Latest applied log entry covers all 88 Phase 2 priced parts');
+    assert.ok(Array.isArray(latestApplied.updates) && latestApplied.updates.length >= 1);
+
+    const buildPricesByName = new Map();
+    for (const sheet of Object.values(BUILDS_DATA)) {
+      for (const tier of sheet.tiers) {
+        for (const part of tier.parts) {
+          buildPricesByName.set(part.name, part.price);
+        }
+      }
+    }
 
     for (const u of latestApplied.updates) {
       assert.ok(Number.isInteger(u.newPrice) && u.newPrice > 0, `${u.newName} has positive integer newPrice`);
+      if (buildPricesByName.has(u.newName)) {
+        assert.equal(buildPricesByName.get(u.newName), u.newPrice, `${u.newName} matches BUILDS_DATA price`);
+      }
     }
 
     const latest = log[log.length - 1];

@@ -93,15 +93,15 @@ describe('Cloud rental callout on tier cards', () => {
   });
 
   it('formats rental-fees equivalence across <12m (1 decimal), 12-60m (whole months), and >60m (more than 5 years)', () => {
-    // Golden Llama 3.3 70B budget dual-3090 tier ($3,090 at $0.42/hr -> ~60 months)
+    // Golden Llama 3.3 70B budget dual-3090 tier ($3,151 at $0.42/hr -> > 60 months)
     const llamaBudget = BUILDS_DATA['llama-3.3-70b'].tiers.find(t => t.id === 'tier-budget-used');
     const llamaCallout = getTierCloudCallout(llamaBudget);
     const runpodRate = CLOUD_RATES['runpod-dual-3090'].hourlyRate.toFixed(2);
-    assert.equal(llamaCallout.tierTotal, 3090);
-    assert.equal(Math.round(llamaCallout.rawMonths), 60);
+    assert.equal(llamaCallout.tierTotal, 3151);
+    assert.equal(Math.round(llamaCallout.rawMonths), 62);
     assert.equal(
       llamaCallout.line,
-      `Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs about 60 months of those rental fees (rental fees only). (The payback figure above uses RunPod's $${runpodRate}/hr rate and includes electricity.)`
+      `Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs more than 5 years of those rental fees (rental fees only). (The payback figure above uses RunPod's $${runpodRate}/hr rate and includes electricity.)`
     );
     assert.equal(llamaCallout.subLine, `Cloud rates checked ${CLOUD_RATES_AS_OF}`);
 
@@ -150,7 +150,7 @@ describe('Cloud rental callout on tier cards', () => {
     assert.ok(llamaDefaultHtml.includes('class="tier-cloud-callout"'));
     assert.ok(
       llamaDefaultHtml.includes(
-        `Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs about 60 months of those rental fees (rental fees only). (The payback figure above uses RunPod's $${runpodRate}/hr rate and includes electricity.)`
+        `Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs more than 5 years of those rental fees (rental fees only). (The payback figure above uses RunPod's $${runpodRate}/hr rate and includes electricity.)`
       )
     );
     assert.ok(llamaDefaultHtml.includes(`Cloud rates checked ${CLOUD_RATES_AS_OF}`));

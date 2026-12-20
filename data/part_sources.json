@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30",
-  "phase2ConsolidationNote": "88 Phase 1/2 audit rows consolidated into 82 unique priced parts in src/data/builds.js after 6 unavailable-part merges.",
+  "updatedAt": "2026-12-14",
+  "phase2ConsolidationNote": "88 Phase 1/2 audit rows consolidated into 80 unique priced parts in src/data/builds.js after 6 Phase 2 merges and 2 Run 8 unavailable-part swaps.",
   "parts": {
     "2x NVIDIA GeForce RTX 3090 24GB": {
       "category": "GPU (Primary + Secondary)",
@@ -207,11 +207,11 @@
         ]
       },
       "baseline": {
-        "price": 131,
-        "measuredPrice": 130.99,
+        "price": 192,
+        "measuredPrice": 192.12,
         "availability": "IN_STOCK",
         "seller": "Amazon.com",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Thermalright Peerless Assassin 120 SE + PCIe 4.0 Riser cable": {
@@ -375,11 +375,11 @@
         ]
       },
       "baseline": {
-        "price": 1285,
-        "measuredPrice": 1284.77,
+        "price": 1300,
+        "measuredPrice": 1299.99,
         "availability": "SCARCE",
-        "seller": "Square Four (SN recorded)",
-        "date": "2026-11-30"
+        "seller": "RACERSPEED INC.",
+        "date": "2026-12-14"
       }
     },
     "Corsair RM1200e (2025) 1200W 80+ Gold (ATX 3.1)": {
@@ -743,11 +743,11 @@
         ]
       },
       "baseline": {
-        "price": 118,
-        "measuredPrice": 117.68,
+        "price": 80,
+        "measuredPrice": 79.9,
         "availability": "SCARCE",
         "seller": "BeachAudio",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Thermalright Phantom Spirit 120 SE": {
@@ -832,39 +832,6 @@
         "date": "2026-11-30"
       }
     },
-    "Corsair Vengeance 64GB (2x32GB) DDR5-6000": {
-      "category": "RAM",
-      "merchant": "Amazon",
-      "asin": "B0C5M7J967",
-      "sku": null,
-      "gpuId": null,
-      "gpuMultiplier": null,
-      "url": "https://www.amazon.com/dp/B0C5M7J967",
-      "condition": "New",
-      "basis": "lowest_credible_new",
-      "noDataReason": null,
-      "components": null,
-      "expectedTokens": {
-        "required": [
-          "Vengeance",
-          "64GB",
-          "DDR5",
-          "6000MHz"
-        ],
-        "forbidden": [
-          "DDR4",
-          "32GB",
-          "96GB"
-        ]
-      },
-      "baseline": {
-        "price": 1400,
-        "measuredPrice": 1399.99,
-        "availability": "SCARCE",
-        "seller": "Bow's Outlet (S/N Recorded)",
-        "date": "2026-11-30"
-      }
-    },
     "be quiet! Pure Power 13 M 1000W 80+ Gold": {
       "category": "Power Supply (PSU)",
       "merchant": "Amazon",
@@ -889,11 +856,11 @@
         ]
       },
       "baseline": {
-        "price": 112,
-        "measuredPrice": 111.9,
+        "price": 130,
+        "measuredPrice": 129.9,
         "availability": "IN_STOCK",
         "seller": "be quiet! / Amazon",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Samsung 990 Pro 2TB NVMe SSD": {
@@ -952,11 +919,11 @@
         ]
       },
       "baseline": {
-        "price": 131,
-        "measuredPrice": 130.99,
+        "price": 192,
+        "measuredPrice": 192.12,
         "availability": "IN_STOCK",
         "seller": "Amazon.com",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Thermalright Peerless Assassin 120 SE": {
@@ -1255,37 +1222,6 @@
         "date": "2026-11-30"
       }
     },
-    "Gigabyte B550M DS3H AC": {
-      "category": "Motherboard",
-      "merchant": "Amazon",
-      "asin": "B08R5736B3",
-      "sku": null,
-      "gpuId": null,
-      "gpuMultiplier": null,
-      "url": "https://www.amazon.com/dp/B08R5736B3",
-      "condition": "New",
-      "basis": "lowest_credible_new",
-      "noDataReason": null,
-      "components": null,
-      "expectedTokens": {
-        "required": [
-          "B550M",
-          "DS3H"
-        ],
-        "forbidden": [
-          "A520M",
-          "B450M",
-          "B650M"
-        ]
-      },
-      "baseline": {
-        "price": 130,
-        "measuredPrice": 129.99,
-        "availability": "SCARCE",
-        "seller": "JTBuysEnterprise",
-        "date": "2026-11-30"
-      }
-    },
     "Silicon Power 32GB (2x16GB) DDR4-3200": {
       "category": "RAM",
       "merchant": "Amazon",
@@ -1405,11 +1341,11 @@
         ]
       },
       "baseline": {
-        "price": 60,
-        "measuredPrice": 59.81,
+        "price": 70,
+        "measuredPrice": 69.99,
         "availability": "IN_STOCK",
         "seller": "Amazon.com",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Thermalright Assassin X 120 Refined SE": {
@@ -2080,11 +2016,11 @@
         ]
       },
       "baseline": {
-        "price": 90,
-        "measuredPrice": 89.99,
+        "price": 91,
+        "measuredPrice": 90.99,
         "availability": "IN_STOCK",
         "seller": "Amazon.com",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "Corsair Vengeance LPX 32GB (2x16GB) DDR4-3200": {
@@ -2144,11 +2080,11 @@
         ]
       },
       "baseline": {
-        "price": 70,
-        "measuredPrice": 69.99,
+        "price": 85,
+        "measuredPrice": 84.99,
         "availability": "IN_STOCK",
         "seller": "Amazon.com",
-        "date": "2026-11-30"
+        "date": "2026-12-14"
       }
     },
     "MSI PRO B650M-A WiFi": {

@@ -36,10 +36,10 @@ describe('Copyable Markdown Parts List Export', () => {
       '| RAM: Patriot Viper Steel 64GB (2x32GB) DDR4-3200 | 64GB DDR4-3200 CL16 dual channel | $455 | [Amazon](https://www.amazon.com/dp/B08689HC45) |',
       '| Power Supply (PSU): EVGA SuperNOVA 1000 G6 (or Corsair RM1000e 1000W 80+ Gold) | 1000W 80+ Gold, 4-6 dedicated 8-pin PCIe cables | $122 | [Amazon / B&H](https://www.amazon.com/dp/B0DPR5RZ1T) |',
       '| Storage (SSD): Crucial P3 Plus 2TB NVMe M.2 SSD | Up to 5000 MB/s read, PCIe 4.0 | $419 | [Amazon](https://www.amazon.com/dp/B0B25ML2FH) |',
-      '| Case & Spacing: Fractal Design Meshify 2 or Phanteks Enthoo Pro 2 | Spacious full tower, support for multi-GPU & 3-slot cards | $131 | [Amazon](https://www.amazon.com/dp/B0822ZD9NP) |',
+      '| Case & Spacing: Fractal Design Meshify 2 or Phanteks Enthoo Pro 2 | Spacious full tower, support for multi-GPU & 3-slot cards | $192 | [Amazon](https://www.amazon.com/dp/B0822ZD9NP) |',
       '| Cooling & Accessories: Thermalright Peerless Assassin 120 SE + PCIe 4.0 Riser cable | Dual-tower CPU cooler + 20cm x16 shielded riser | $57 | [Amazon](https://www.amazon.com/s?k=Thermalright+Peerless+Assassin+120) |',
       '',
-      '**Total:** $3,090',
+      '**Total:** $3,151',
       '',
       `Prices as of ${dataDate}. Full build: https://airigbuilder.com/`
     ].join('\n');
@@ -51,8 +51,8 @@ describe('Copyable Markdown Parts List Export', () => {
 
     // Total equals sheet displayed total
     const displayedTotal = tier.parts.reduce((s, p) => s + p.price, 0);
-    assert.equal(displayedTotal, 3090);
-    assert.match(actual, /\*\*Total:\*\* \$3,090/);
+    assert.equal(displayedTotal, 3151);
+    assert.match(actual, /\*\*Total:\*\* \$3,151/);
   });
 
   it('catalog consistency: total equals parts sum, all URLs carry over, and no extraneous figures across all 56 models', () => {

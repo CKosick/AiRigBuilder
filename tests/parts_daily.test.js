@@ -35,7 +35,7 @@ describe('Daily parts registry & collector architecture (fixture-only)', () => {
   const buildsParts = collectBuildsParts(buildsMod);
 
   it('registry covers every priced part in builds.js (BUILDS_DATA + TIER_* templates) with no gaps or stale entries', () => {
-    assert.equal(buildsParts.size, 82, 'Expected 82 unique live priced parts after Phase 2 consolidation');
+    assert.equal(buildsParts.size, 80, 'Expected 80 unique live priced parts after Phase 2 and Run 8 consolidation');
     const { missingFromRegistry, staleInRegistry } = findRegistryGaps(buildsParts, registry);
     assert.deepEqual(missingFromRegistry, [], 'Every builds.js part must have a data/part_sources.json entry');
     assert.deepEqual(staleInRegistry, [], 'No stale entries in data/part_sources.json');
@@ -286,9 +286,9 @@ describe('Daily parts registry & collector architecture (fixture-only)', () => {
 
     // 4. End-to-end baseline dry-run (0 diffs, 0 suspect, 0 GPU divergence, no disk writes)
     const dryRes = await runPartsDaily({ dryRun: true, baselineDryRun: true, runDate: '2026-11-30' });
-    assert.equal(dryRes.diffResult.summary.totalParts, 82);
+    assert.equal(dryRes.diffResult.summary.totalParts, 80);
     assert.equal(dryRes.diffResult.summary.inStock, 52);
-    assert.equal(dryRes.diffResult.summary.scarce, 16);
+    assert.equal(dryRes.diffResult.summary.scarce, 14);
     assert.equal(dryRes.diffResult.summary.unavailable, 0);
     assert.equal(dryRes.diffResult.summary.noData, 2);
     assert.equal(dryRes.diffResult.summary.variantSuspect, 0);

@@ -4,8 +4,8 @@ import { MODELS_DATA } from './models.js';
 import { tierFit, fitHeadline, fitDetail } from '../utils/tierFit.js';
 import { estimateSpeedToks, formatTierSpeedLine } from '../utils/speedEstimate.js';
 
-export const PART_PRICES_AS_OF = 'November 2026';
-export const PART_PRICES_AS_OF_DATE = '2026-11-30';
+export const PART_PRICES_AS_OF = 'December 2026';
+export const PART_PRICES_AS_OF_DATE = '2026-12-14';
 
 // Speed is stored once, on the model (models.js typicalSpeedDual3090); build sheets read it
 const speedOf = (modelId) => MODELS_DATA.find(m => m.id === modelId).typicalSpeedDual3090;
@@ -99,7 +99,7 @@ export const BUILDS_DATA = {
             name: 'Fractal Design Meshify 2 or Phanteks Enthoo Pro 2',
             spec: 'Spacious full tower, support for multi-GPU & 3-slot cards',
             condition: 'New (Amazon)',
-            price: 131,
+            price: 192,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0822ZD9NP',
             notes: 'High airflow mesh front panel keeps both 3090s below 74°C during sustained generation.'
@@ -164,7 +164,7 @@ export const BUILDS_DATA = {
             name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
             spec: 'DDR5-6000 low latency',
             condition: 'New (Amazon)',
-            price: 1285,
+            price: 1300,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
             notes: 'Fast memory bandwidth speeds up CPU-offloaded layers if testing 120B+ models.'
@@ -357,7 +357,7 @@ export const BUILDS_DATA = {
             name: 'Montech Air 903 Max',
             spec: 'High-airflow mesh front with 4x 140mm fans included',
             condition: 'New (Amazon)',
-            price: 118,
+            price: 80,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CB26ZFKV',
             notes: 'Unbeatable budget airflow case. Plenty of depth for 330mm long RTX 3090s.'
@@ -419,12 +419,12 @@ export const BUILDS_DATA = {
           },
           {
             category: 'RAM',
-            name: 'Corsair Vengeance 64GB (2x32GB) DDR5-6000',
+            name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
             spec: '64GB DDR5 CL30',
             condition: 'New (Amazon)',
-            price: 1400,
+            price: 1300,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B0C5M7J967',
+            url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
             notes: 'High speed DDR5.'
           },
           {
@@ -432,7 +432,7 @@ export const BUILDS_DATA = {
             name: 'be quiet! Pure Power 13 M 1000W 80+ Gold',
             spec: '1000W ATX 3.1 / PCIe 5.1, Cybenetics Platinum rated',
             condition: 'New (Amazon)',
-            price: 112,
+            price: 130,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0FBXX1D17',
             notes: 'Cybenetics Platinum / 80+ Gold efficiency keeps heat and noise low on long inference runs.'
@@ -452,7 +452,7 @@ export const BUILDS_DATA = {
             name: 'Fractal Design Meshify 2 Black',
             spec: 'High-airflow ATX mid-tower, spacious multi-GPU clearance',
             condition: 'New (Amazon)',
-            price: 131,
+            price: 192,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0822ZD9NP',
             notes: 'The highest air-velocity case on the market for multi-GPU setups.'
@@ -605,7 +605,7 @@ export const BUILDS_DATA = {
             name: 'Fractal Design Meshify 2 Black',
             spec: 'High-airflow ATX mid-tower, spacious multi-GPU clearance',
             condition: 'New (Amazon)',
-            price: 131,
+            price: 192,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0822ZD9NP',
             notes: 'Accommodates two full-length 3090s with front intake clearance.'
@@ -810,12 +810,12 @@ export const BUILDS_DATA = {
           },
           {
             category: 'Motherboard',
-            name: 'Gigabyte B550M DS3H AC',
+            name: 'MSI B550M PRO-VDH WiFi',
             spec: 'Micro-ATX with WiFi & PCIe 4.0 x16',
             condition: 'New (Amazon)',
-            price: 130,
+            price: 91,
             merchant: 'Amazon',
-            url: 'https://www.amazon.com/dp/B08R5736B3',
+            url: 'https://www.amazon.com/dp/B089D1YG11',
             notes: 'Budget board with solid PCIe 4.0 slot support.'
           },
           {
@@ -853,7 +853,7 @@ export const BUILDS_DATA = {
             name: 'DeepCool CC560 V2 / Montech X3 Mesh',
             spec: 'Mid-tower with pre-installed fans',
             condition: 'New (Amazon)',
-            price: 60,
+            price: 70,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B09246FCTZ',
             notes: 'Good front mesh ventilation.'
@@ -1013,7 +1013,7 @@ export const BUILDS_DATA = {
             name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
             spec: '64GB DDR5 CL30',
             condition: 'New (Amazon)',
-            price: 1285,
+            price: 1300,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
             notes: 'High speed low latency memory.'
@@ -1206,7 +1206,7 @@ export const BUILDS_DATA = {
             name: 'MSI B550M PRO-VDH WiFi',
             spec: 'Micro-ATX with WiFi & reinforced PCIe 4.0',
             condition: 'New (Amazon)',
-            price: 90,
+            price: 91,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B089D1YG11',
             notes: 'Durable motherboard.'
@@ -1226,7 +1226,7 @@ export const BUILDS_DATA = {
             name: 'Thermaltake Toughpower GT 750W 80+ Gold (ATX 3.1)',
             spec: '750W 80+ Gold ATX 3.1 with native PCIe 5.1 connector',
             condition: 'New (Amazon)',
-            price: 70,
+            price: 85,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0DJ6BM9X8',
             notes: 'Powers 320W RTX 3080 with ease.'
@@ -1434,7 +1434,7 @@ export const TIER_RTX_PRO_6000 = {
       name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
       spec: 'DDR5-6000 low latency',
       condition: 'New (Amazon)',
-      price: 1285,
+      price: 1300,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
       notes: 'Fast 64GB DDR5 memory allows loading large models and managing system buffers.'
@@ -1714,7 +1714,7 @@ export const TIER_RTX_5090 = {
       name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30',
       spec: '64GB DDR5 CL30',
       condition: 'New (Amazon)',
-      price: 1285,
+      price: 1300,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0CGQ3KS8X',
       notes: 'High speed low latency memory.'
