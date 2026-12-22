@@ -287,8 +287,8 @@ describe('Daily parts registry & collector architecture (fixture-only)', () => {
     // 4. End-to-end baseline dry-run (0 diffs, 0 suspect, 0 GPU divergence, no disk writes)
     const dryRes = await runPartsDaily({ dryRun: true, baselineDryRun: true, runDate: '2026-11-30' });
     assert.equal(dryRes.diffResult.summary.totalParts, 80);
-    assert.equal(dryRes.diffResult.summary.inStock, 52);
-    assert.equal(dryRes.diffResult.summary.scarce, 14);
+    assert.equal(dryRes.diffResult.summary.inStock, 50);
+    assert.equal(dryRes.diffResult.summary.scarce, 16);
     assert.equal(dryRes.diffResult.summary.unavailable, 0);
     assert.equal(dryRes.diffResult.summary.noData, 2);
     assert.equal(dryRes.diffResult.summary.variantSuspect, 0);

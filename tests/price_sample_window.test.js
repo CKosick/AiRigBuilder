@@ -59,15 +59,15 @@ describe('Sold-listing sample count and window persistence & rendering', () => {
     const rtx3090 = GPUS_DATA.find(g => g.id === 'rtx-3090');
     const html3090 = renderGpuDetailHtml(rtx3090);
     assert.ok(
-      html3090.includes('<div class="kpi-sub gpu-price-sample">Based on 14 sold listings, May 26 to Dec 13</div>'),
+      html3090.includes('<div class="kpi-sub gpu-price-sample">Based on 31 sold listings, May 26 to Dec 21</div>'),
       'RTX 3090 renders provenance line beside price',
     );
 
     const rtx3080 = GPUS_DATA.find(g => g.id === 'rtx-3080-10gb');
     const html3080 = renderGpuDetailHtml(rtx3080);
     assert.ok(
-      html3080.includes('<div class="kpi-sub gpu-price-sample">Based on 45 sold listings, Jun 1 to Dec 13</div>'),
-      'RTX 3080 renders Jun 1 to Dec 13 provenance line',
+      html3080.includes('<div class="kpi-sub gpu-price-sample">Based on 44 sold listings, May 25 to Dec 21</div>'),
+      'RTX 3080 renders May 25 to Dec 21 provenance line',
     );
 
     const noSampleGpu = { ...rtx3090, priceSampleCount: undefined, priceWindowStart: undefined, priceWindowEnd: undefined };

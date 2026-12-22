@@ -1612,5 +1612,83 @@
         "note": "Cliff ruling: swapped unavailable B08R5736B3 ($130) to MSI B550M PRO-VDH WiFi B089D1YG11 ($90.99 measured, $91 applied across both occurrences)"
       }
     ]
+  },
+  {
+    "appliedAt": "2026-12-22T06:24:47.673Z",
+    "measuredDate": "2026-12-21",
+    "asOf": "December 2026",
+    "run": "run9-parts-apply",
+    "summary": {
+      "repricedOver15Pct": 3,
+      "updatedPartEntries": 4,
+      "updatedBuildRows": 6,
+      "gpuPricesChanged": 12
+    },
+    "updates": [
+      {
+        "index": 1,
+        "category": "Case & Spacing",
+        "oldName": "Fractal Design Meshify 2 or Phanteks Enthoo Pro 2",
+        "newName": "Fractal Design Meshify 2 or Phanteks Enthoo Pro 2",
+        "oldPrice": 192,
+        "measuredPrice": 157.99,
+        "newPrice": 158,
+        "diff": -34,
+        "pctChange": -17.7,
+        "status": "SCARCE",
+        "source": "Amazon DP B0822ZD9NP (Newegg Business, AOD lowest credible New)",
+        "oldUrl": "https://www.amazon.com/dp/B0822ZD9NP",
+        "newUrl": "https://www.amazon.com/dp/B0822ZD9NP",
+        "note": "Run 9 parts apply: B0822ZD9NP repriced ($192 -> $157.99 measured, $158 applied)"
+      },
+      {
+        "index": 2,
+        "category": "Case",
+        "oldName": "Fractal Design Meshify 2 Black",
+        "newName": "Fractal Design Meshify 2 Black",
+        "oldPrice": 192,
+        "measuredPrice": 157.99,
+        "newPrice": 158,
+        "diff": -34,
+        "pctChange": -17.7,
+        "status": "SCARCE",
+        "source": "Amazon DP B0822ZD9NP (Newegg Business, AOD lowest credible New)",
+        "oldUrl": "https://www.amazon.com/dp/B0822ZD9NP",
+        "newUrl": "https://www.amazon.com/dp/B0822ZD9NP",
+        "note": "Run 9 parts apply: B0822ZD9NP repriced ($192 -> $157.99 measured, $158 applied; both template rows)"
+      },
+      {
+        "index": 3,
+        "category": "Case",
+        "oldName": "Lian Li LANCOOL 216 RGB",
+        "newName": "Lian Li LANCOOL 216 RGB",
+        "oldPrice": 103,
+        "measuredPrice": 137,
+        "newPrice": 137,
+        "diff": 34,
+        "pctChange": 33,
+        "status": "IN_STOCK",
+        "source": "Amazon DP B0BN3SY5XW (Amazon.com)",
+        "oldUrl": "https://www.amazon.com/dp/B0BN3SY5XW",
+        "newUrl": "https://www.amazon.com/dp/B0BN3SY5XW",
+        "note": "Run 9 parts apply: B0BN3SY5XW repriced ($103 -> $137.00 measured, $137 applied; both rows)"
+      },
+      {
+        "index": 4,
+        "category": "CPU",
+        "oldName": "AMD Ryzen 5 5600X (6C / 12T)",
+        "newName": "AMD Ryzen 5 5600X (6C / 12T)",
+        "oldPrice": 127,
+        "measuredPrice": 153.31,
+        "newPrice": 153,
+        "diff": 26,
+        "pctChange": 20.5,
+        "status": "IN_STOCK",
+        "source": "Amazon DP B08166SLDF (Amazon.com)",
+        "oldUrl": "https://www.amazon.com/dp/B08166SLDF",
+        "newUrl": "https://www.amazon.com/dp/B08166SLDF",
+        "note": "Run 9 parts apply: B08166SLDF repriced ($127 -> $153.31 measured, $153 applied)"
+      }
+    ]
   }
 ]

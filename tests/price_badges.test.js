@@ -51,7 +51,7 @@ describe('GPU Price Badges (/api/badge/:gpuId and /badges)', () => {
     assert.equal(resSvg.headers['Content-Type'], 'image/svg+xml; charset=utf-8');
     assert.equal(resSvg.headers['Access-Control-Allow-Origin'], '*');
     assert.match(resSvg.headers['Cache-Control'], /s-maxage=3600/);
-    assert.ok(typeof resSvg.body === 'string' && resSvg.body.includes('$800'));
+    assert.ok(typeof resSvg.body === 'string' && resSvg.body.includes('$860'));
 
     // Dynamic Next/Vercel param without .svg
     const resQuery = createMockRes();
