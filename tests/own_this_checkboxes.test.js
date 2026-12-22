@@ -23,32 +23,32 @@ describe('"I already own this" build-sheet checkboxes', () => {
       kwhRate: 0.14,
       ownedParts: []
     });
-    assert.equal(base.fullPartsSubtotal, 3151);
-    assert.equal(base.partsSubtotal, 3151);
+    assert.equal(base.fullPartsSubtotal, 3237);
+    assert.equal(base.partsSubtotal, 3237);
     assert.equal(base.ownedSubtotal, 0);
     assert.equal(base.ownedCount, 0);
-    assert.equal(base.taxAmount, Math.round(3151 * 0.07));
-    assert.equal(base.firstYearTrueTotal, 3151 + base.taxAmount + base.firstYearPowerCost);
+    assert.equal(base.taxAmount, Math.round(3237 * 0.07));
+    assert.equal(base.firstYearTrueTotal, 3237 + base.taxAmount + base.firstYearPowerCost);
 
-    // Exclude part 0 (GPUs: $1,600) -> remaining = $1,551
+    // Exclude part 0 (GPUs: $1,720) -> remaining = $1,517
     const gpuPrice = llamaBudgetTier.parts[0].price;
-    assert.equal(gpuPrice, 1600);
+    assert.equal(gpuPrice, 1720);
     const partial = computeTierCosts(llamaBudgetTier, {
       salesTaxRate: 7,
       dailyUsageHours: 4,
       kwhRate: 0.14,
       ownedParts: [0]
     });
-    assert.equal(partial.partsSubtotal, 1551);
-    assert.equal(partial.ownedSubtotal, 1600);
+    assert.equal(partial.partsSubtotal, 1517);
+    assert.equal(partial.ownedSubtotal, 1720);
     assert.equal(partial.ownedCount, 1);
-    assert.equal(partial.taxAmount, Math.round(1551 * 0.07));
+    assert.equal(partial.taxAmount, Math.round(1517 * 0.07));
     assert.equal(partial.firstYearPowerCost, base.firstYearPowerCost, '1-year power unchanged when owning parts');
-    assert.equal(partial.firstYearTrueTotal, 1551 + partial.taxAmount + base.firstYearPowerCost);
+    assert.equal(partial.firstYearTrueTotal, 1517 + partial.taxAmount + base.firstYearPowerCost);
 
-    // Cloud payback recomputes from remaining $1,551 (~30 months at $0.42/hr * 4h * 30.44d)
+    // Cloud payback recomputes from remaining $1,517 (~30 months at $0.42/hr * 4h * 30.44d)
     const callout = getTierCloudCallout(llamaBudgetTier, { remainingTotal: partial.partsSubtotal });
-    assert.equal(callout.tierTotal, 1551);
+    assert.equal(callout.tierTotal, 1517);
     assert.equal(
       callout.line,
       "Cheapest cloud option: Vast.ai 2x RTX 3090 at $0.42/hr. At 4 hrs/day, this rig costs about 30 months of those rental fees (rental fees only). (The payback figure above uses RunPod's $1.00/hr rate and includes electricity.)"
@@ -60,17 +60,17 @@ describe('"I already own this" build-sheet checkboxes', () => {
     assert.match(html, /class="part-own-checkbox" data-part-index="0" checked/);
     assert.ok(html.includes('Hardware Parts (remaining):'));
     assert.ok(html.includes('Already Owned (1 part):'));
-    assert.ok(html.includes('−$1,600'));
-    assert.ok(html.includes(`href="/calculator?cost=1551&watts=${llamaBudgetWatts}"`));
+    assert.ok(html.includes('−$1,720'));
+    assert.ok(html.includes(`href="/calculator?cost=1517&watts=${llamaBudgetWatts}"`));
     assert.ok(html.includes('about 30 months of those rental fees'));
-    assert.ok(html.includes('<span class="tier-price-big">1,551</span>'));
+    assert.ok(html.includes('<span class="tier-price-big">1,517</span>'));
   });
 
   it('handles the none-ticked edge cleanly with full totals and omitted URL param', () => {
     const html = renderModelPickerHtml({ activeModelId: 'llama-3.3-70b', ownedParts: [] });
     assert.equal(html.includes('part-row-owned'), false);
     assert.equal(html.includes('Already Owned'), false);
-    assert.ok(html.includes(`href="/calculator?cost=3151&watts=${llamaBudgetWatts}"`));
+    assert.ok(html.includes(`href="/calculator?cost=3237&watts=${llamaBudgetWatts}"`));
     assert.ok(html.includes('more than 5 years of those rental fees'));
     assert.equal(serializeBuildSearchParams({ ...BUILD_URL_DEFAULTS, ownedParts: [] }), '');
   });
@@ -84,7 +84,7 @@ describe('"I already own this" build-sheet checkboxes', () => {
       ownedParts: allIndices
     });
     assert.equal(allCosts.partsSubtotal, 0);
-    assert.equal(allCosts.ownedSubtotal, 3151);
+    assert.equal(allCosts.ownedSubtotal, 3237);
     assert.equal(allCosts.ownedCount, llamaBudgetTier.parts.length);
     assert.equal(allCosts.taxAmount, 0);
     assert.equal(allCosts.firstYearTrueTotal, allCosts.firstYearPowerCost);

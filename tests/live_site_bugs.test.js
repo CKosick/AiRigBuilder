@@ -16,7 +16,7 @@ describe('Item 5: GPU page titles and descriptions carry $ and thousands separat
     const meta = pageMeta(parseRoute('/gpu/rtx-5090'));
     assert.ok(meta.title.includes('($6,800)'), `Expected ($6,800) in title, got: ${meta.title}`);
     assert.ok(meta.description.includes('about $6,800 on eBay'), `Expected 'about $6,800 on eBay' in description, got: ${meta.description}`);
-    assert.ok(meta.description.includes('(range $5,778–$7,400, $212.50/GB VRAM)'), `Expected formatted range and $/GB in description, got: ${meta.description}`);
+    assert.ok(meta.description.includes('(range $5,920–$7,300, $212.50/GB VRAM)'), `Expected formatted range and $/GB in description, got: ${meta.description}`);
   });
 
   it('formats every GPU page title and description with dollar signs and thousands separators', () => {

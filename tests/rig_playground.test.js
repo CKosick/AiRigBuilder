@@ -133,11 +133,11 @@ describe('Rig Playground: Known Answers from Brief', () => {
     assert.equal(topUpgrade.unlocked, 45);
     assert.equal(topUpgrade.improved, 5);
 
-    // Tesla P40 unlocks 26 at $295
+    // Tesla P40 unlocks 26 at $311
     const p40 = upgrades.find(u => u.candidate.id === 'tesla-p40');
     assert.ok(p40);
     assert.equal(p40.unlocked, 26);
-    assert.equal(p40.cost, 295);
+    assert.equal(p40.cost, 311);
 
     // A second RTX 3060 unlocks 23 (14 run today, 37 total)
     const second3060 = upgrades.find(u => u.candidate.id === 'rtx-3060-12gb');
@@ -362,12 +362,12 @@ describe('Rig Playground: Same-Vendor Filtering & Value Headline Picks', () => {
     assert.equal(picks.sameCard, false);
     assert.equal(picks.mostUnlocked.candidate.id, 'rtx-pro-6000-blackwell');
     assert.equal(picks.mostUnlocked.unlocked, 49);
-    assert.equal(picks.mostUnlocked.cost, 15600);
+    assert.equal(picks.mostUnlocked.cost, 15750);
 
     assert.equal(picks.bestValue.candidate.id, 'tesla-p40');
     assert.equal(picks.bestValue.unlocked, 28);
-    assert.equal(picks.bestValue.cost, 295);
-    assert.equal(picks.bestValue.unlocksPer1000, 94.92);
+    assert.equal(picks.bestValue.cost, 311);
+    assert.equal(picks.bestValue.unlocksPer1000, 90.03);
 
     const html = renderRigPlaygroundHtml({ gpuId: 'rtx-3080-10gb', count: 1 });
     const upgradeSection = html.slice(
@@ -382,9 +382,9 @@ describe('Rig Playground: Same-Vendor Filtering & Value Headline Picks', () => {
     ]);
     assert.match(upgradeSection, /Most models unlocked/);
     assert.match(upgradeSection, /Best value/);
-    assert.match(upgradeSection, /\$15,600/);
-    assert.match(upgradeSection, /\$295/);
-    assert.match(upgradeSection, /94\.92 models unlocked \/ \$1,000/);
+    assert.match(upgradeSection, /\$15,750/);
+    assert.match(upgradeSection, /\$311/);
+    assert.match(upgradeSection, /90\.03 models unlocked \/ \$1,000/);
     assert.doesNotMatch(upgradeSection, /Radeon|Arc Pro/i);
 
     // Every candidate row in the full ranked table renders in unlocked-first order and includes its / $1,000 figure
@@ -392,8 +392,8 @@ describe('Rig Playground: Same-Vendor Filtering & Value Headline Picks', () => {
     assert.deepEqual(rowIds, candidates.map(c => c.candidate.id));
     const valueCells = [...upgradeSection.matchAll(/<td data-label="Models \/ \$1,000">([^<]+)<\/td>/g)].map(m => m[1]);
     assert.equal(valueCells.length, candidates.length);
-    assert.equal(valueCells[0], '3.14 / $1,000');
-    assert.ok(valueCells.includes('94.92 / $1,000'));
+    assert.equal(valueCells[0], '3.11 / $1,000');
+    assert.ok(valueCells.includes('90.03 / $1,000'));
   });
 
   it('renders a single headline card carrying both labels when one candidate wins both Most models unlocked and Best value', () => {
