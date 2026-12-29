@@ -128,20 +128,20 @@ describe('Computed Spot Check 2: Best GPU for Llama 3.3 70B', () => {
   it('computes correct labeled picks and integrated systems note', () => {
     const html = renderBestGpuHtml('llama-3.3-70b');
 
-    // Cheapest: 2x Tesla P40 ($622)
+    // Cheapest: 2x Tesla P40 ($658)
     assert.ok(html.includes('Cheapest That Runs It'));
     assert.ok(html.includes('2x NVIDIA Tesla P40 24GB'));
-    assert.ok(html.includes('$622'));
+    assert.ok(html.includes('$658'));
 
-    // Best Value Full Fit: 2x Tesla P40 ($622)
+    // Best Value Full Fit: 2x Tesla P40 ($658)
     assert.ok(html.includes('Best Value Full Fit'));
 
-    // Fastest: 2x RTX 5090 ($13,600)
+    // Fastest: 2x RTX 5090 ($13,500)
     assert.ok(html.includes('Fastest Discrete Rig'));
     assert.ok(html.includes('2x NVIDIA GeForce RTX 5090'));
-    assert.ok(html.includes('$13,600'));
+    assert.ok(html.includes('$13,500'));
 
-    // Integrated systems note (aside-only case: discrete $622 < unified $3,065)
+    // Integrated systems note (aside-only case: discrete $658 < unified $3,065)
     assert.ok(!html.includes('Unified-Memory Pick'));
     assert.ok(html.includes('Integrated Unified-Memory Systems'));
     assert.ok(html.includes('Apple Mac Studio M2 Ultra'));
@@ -190,7 +190,7 @@ describe('Best-GPU Unified-Memory Pick & Amazon Action', () => {
       assert.ok(html.includes('Unified-Memory Pick'));
       assert.ok(html.includes(TIER_MAC_M5_ULTRA_256.name));
       assert.ok(html.includes('$9,499'));
-      assert.ok(html.includes('$31,500'));
+      assert.ok(html.includes('$31,998'));
       assert.ok(!html.includes('class="integrated-system-note"'));
     }
 
@@ -204,7 +204,7 @@ describe('Best-GPU Unified-Memory Pick & Amazon Action', () => {
 
   it('renders unified card when unified pick undercuts cheapest discrete pick and drops aside (gpt-oss-120b)', () => {
     const ev = evaluateBestGpu('gpt-oss-120b');
-    assert.equal(ev.cheapestThatRuns.totalPrice, 15750);
+    assert.equal(ev.cheapestThatRuns.totalPrice, 15999);
     assert.equal(ev.unifiedPick.id, 'strix-halo-128gb');
     assert.equal(ev.unifiedPick.totalPrice, 3200);
     assert.equal(ev.showUnifiedPick, true);
@@ -212,13 +212,13 @@ describe('Best-GPU Unified-Memory Pick & Amazon Action', () => {
     const html = renderBestGpuHtml('gpt-oss-120b');
     assert.ok(html.includes('Unified-Memory Pick'));
     assert.ok(html.includes('$3,200'));
-    assert.ok(html.includes('$15,750'));
+    assert.ok(html.includes('$15,999'));
     assert.ok(!html.includes('class="integrated-system-note"'));
   });
 
   it('keeps aside and omits unified card when discrete picks are full and cheaper (llama-3.3-70b)', () => {
     const ev = evaluateBestGpu('llama-3.3-70b');
-    assert.equal(ev.cheapestThatRuns.totalPrice, 622);
+    assert.equal(ev.cheapestThatRuns.totalPrice, 658);
     assert.equal(ev.unifiedPick.totalPrice, 3065);
     assert.equal(ev.showUnifiedPick, false);
 

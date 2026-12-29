@@ -5,7 +5,7 @@ import { tierFit, fitHeadline, fitDetail } from '../utils/tierFit.js';
 import { estimateSpeedToks, formatTierSpeedLine } from '../utils/speedEstimate.js';
 
 export const PART_PRICES_AS_OF = 'December 2026';
-export const PART_PRICES_AS_OF_DATE = '2026-12-21';
+export const PART_PRICES_AS_OF_DATE = '2026-12-28';
 
 // Speed is stored once, on the model (models.js typicalSpeedDual3090); build sheets read it
 const speedOf = (modelId) => MODELS_DATA.find(m => m.id === modelId).typicalSpeedDual3090;
@@ -69,7 +69,7 @@ export const BUILDS_DATA = {
             name: 'Patriot Viper Steel 64GB (2x32GB) DDR4-3200',
             spec: '64GB DDR4-3200 CL16 dual channel',
             condition: 'New (Amazon)',
-            price: 455,
+            price: 529,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B08689HC45',
             notes: '64GB system RAM allows full model loading into system memory before GPU allocation without crashing.'
@@ -79,7 +79,7 @@ export const BUILDS_DATA = {
             name: 'EVGA SuperNOVA 1000 G6 (or Corsair RM1000e 1000W 80+ Gold)',
             spec: '1000W 80+ Gold, 4-6 dedicated 8-pin PCIe cables',
             condition: 'New (Amazon / B&H)',
-            price: 122,
+            price: 140,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/dp/B0DPR5RZ1T',
             notes: 'CRITICAL: Do NOT daisy-chain PCIe cables. Use 4 discrete 8-pin power cables to avoid 3090 transient cutoffs.'
@@ -99,7 +99,7 @@ export const BUILDS_DATA = {
             name: 'Fractal Design Meshify 2 or Phanteks Enthoo Pro 2',
             spec: 'Spacious full tower, support for multi-GPU & 3-slot cards',
             condition: 'New (Amazon)',
-            price: 158,
+            price: 131,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0822ZD9NP',
             notes: 'High airflow mesh front panel keeps both 3090s below 74°C during sustained generation.'
@@ -357,7 +357,7 @@ export const BUILDS_DATA = {
             name: 'Montech Air 903 Max',
             spec: 'High-airflow mesh front with 4x 140mm fans included',
             condition: 'New (Amazon)',
-            price: 80,
+            price: 95,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0CB26ZFKV',
             notes: 'Unbeatable budget airflow case. Plenty of depth for 330mm long RTX 3090s.'
@@ -452,7 +452,7 @@ export const BUILDS_DATA = {
             name: 'Fractal Design Meshify 2 Black',
             spec: 'High-airflow ATX mid-tower, spacious multi-GPU clearance',
             condition: 'New (Amazon)',
-            price: 158,
+            price: 131,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0822ZD9NP',
             notes: 'The highest air-velocity case on the market for multi-GPU setups.'
@@ -487,7 +487,7 @@ export const BUILDS_DATA = {
             name: 'Apple Mac Studio M3 Ultra (96GB)',
             spec: '28-core CPU, 76-core GPU, 96GB unified memory (72GB usable), 819 GB/s',
             condition: 'Used / Refurbished',
-            price: 4350,
+            price: 4360,
             merchant: 'eBay / Apple',
             url: 'https://www.ebay.com/sch/i.html?_nkw=Mac+Studio+M3+Ultra+96GB&LH_Sold=1&LH_Complete=1',
             notes: '72GB usable unified memory with 819 GB/s bandwidth. Fits DeepSeek-R1 70B at Q4_K_M with large context.'
@@ -575,7 +575,7 @@ export const BUILDS_DATA = {
             name: 'Patriot Viper Steel 64GB (2x32GB) DDR4-3200',
             spec: '64GB DDR4-3200 CL16 dual channel',
             condition: 'New (Amazon)',
-            price: 455,
+            price: 529,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B08689HC45',
             notes: 'Ample system memory for KV cache swapping.'
@@ -585,7 +585,7 @@ export const BUILDS_DATA = {
             name: 'Corsair RM1000e (2023) 1000W 80+ Gold (ATX 3.0)',
             spec: '1000W fully modular, PCIe 5.0 ready',
             condition: 'New (Amazon / B&H)',
-            price: 122,
+            price: 140,
             merchant: 'Amazon / B&H',
             url: 'https://www.amazon.com/dp/B0DPR5RZ1T',
             notes: 'Compact length (140mm) leaves plenty of room for case cable routing.'
@@ -605,7 +605,7 @@ export const BUILDS_DATA = {
             name: 'Fractal Design Meshify 2 Black',
             spec: 'High-airflow ATX mid-tower, spacious multi-GPU clearance',
             condition: 'New (Amazon)',
-            price: 158,
+            price: 131,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0822ZD9NP',
             notes: 'Accommodates two full-length 3090s with front intake clearance.'
@@ -735,7 +735,7 @@ export const BUILDS_DATA = {
             name: 'Apple Mac Studio M3 Ultra (96GB)',
             spec: '28-core CPU, 76-core GPU, 96GB unified memory (72GB usable), 819 GB/s',
             condition: 'Used / Refurbished',
-            price: 4350,
+            price: 4360,
             merchant: 'eBay / Apple',
             url: 'https://www.ebay.com/sch/i.html?_nkw=Mac+Studio+M3+Ultra+96GB&LH_Sold=1&LH_Complete=1',
             notes: 'Fits Qwen 72B Q5_K_M or Q8 with gigantic context buffers.'
@@ -918,7 +918,7 @@ export const BUILDS_DATA = {
             name: 'Crucial Pro 32GB (2x16GB) DDR5-5600',
             spec: '32GB DDR5 dual channel',
             condition: 'New (Amazon)',
-            price: 563,
+            price: 700,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0C2B7W1W4',
             notes: 'Fast DDR5 system memory.'
@@ -1043,7 +1043,7 @@ export const BUILDS_DATA = {
             name: 'Lian Li LANCOOL 216 RGB',
             spec: 'High-airflow ATX mid-tower with 2x 160mm ARGB fans & anti-sag clearance',
             condition: 'New (Amazon)',
-            price: 137,
+            price: 103,
             merchant: 'Amazon',
             url: 'https://www.amazon.com/dp/B0BN3SY5XW',
             notes: 'Anti-sag bracket supports 2.2kg RTX 4090.'
@@ -1186,7 +1186,7 @@ export const BUILDS_DATA = {
             name: 'NVIDIA GeForce RTX 3080 10GB',
             spec: '10GB GDDR6X, 760 GB/s bandwidth, 320W TDP',
             condition: 'Used (eBay)',
-            price: 449,
+            price: 460,
             merchant: 'eBay Sold',
             url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+3080+10GB&LH_Sold=1&LH_Complete=1',
             notes: 'Incredible memory bandwidth for the price. 10GB runs 8B at Q6_K (7.8 GB) with ~8K context; Q8_0 (9.2 GB) does not fit once runtime overhead is counted.'
@@ -1404,7 +1404,7 @@ export const TIER_RTX_PRO_6000 = {
       name: 'NVIDIA RTX PRO 6000 Blackwell (96GB)',
       spec: '96GB GDDR7 ECC, 1792 GB/s bandwidth, 600W TDP',
       condition: 'New (Enterprise)',
-      price: 15750,
+      price: 15999,
       merchant: 'eBay / Enterprise',
       url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+PRO+6000+Blackwell+96GB&LH_Sold=1&LH_Complete=1',
       notes: '96GB GDDR7 ECC on a single card with 1,792 GB/s bandwidth.'
@@ -1546,7 +1546,7 @@ export const TIER_MAC_M3_ULTRA = {
       name: 'Apple Mac Studio M3 Ultra (96GB)',
       spec: '28-core CPU, 76-core GPU, 96GB unified memory (72GB usable), 819 GB/s',
       condition: 'Used / Refurbished',
-      price: 4350,
+      price: 4360,
       merchant: 'eBay / Apple',
       url: 'https://www.ebay.com/sch/i.html?_nkw=Mac+Studio+M3+Ultra+96GB&LH_Sold=1&LH_Complete=1',
       notes: '72GB usable unified memory with 819 GB/s bandwidth. Whisper quiet desktop operation.'
@@ -1684,7 +1684,7 @@ export const TIER_RTX_5090 = {
       name: 'NVIDIA GeForce RTX 5090 32GB',
       spec: '32GB GDDR7, 1792 GB/s bandwidth, 575W TDP',
       condition: 'New',
-      price: 6800,
+      price: 6750,
       merchant: 'eBay / Retail',
       url: 'https://www.ebay.com/sch/i.html?_nkw=RTX+5090+32GB&LH_Sold=1&LH_Complete=1',
       notes: 'Fastest 32GB consumer card for local AI with 1,792 GB/s memory bandwidth. (Alternative: AMD Radeon AI PRO R9700 32GB offers 32GB VRAM in a dual-slot blower for less, at 640 GB/s without CUDA).'
@@ -1744,7 +1744,7 @@ export const TIER_RTX_5090 = {
       name: 'Lian Li LANCOOL 216 RGB',
       spec: 'High-airflow ATX mid-tower with 2x 160mm ARGB fans & anti-sag clearance',
       condition: 'New (Amazon)',
-      price: 137,
+      price: 103,
       merchant: 'Amazon',
       url: 'https://www.amazon.com/dp/B0BN3SY5XW',
       notes: 'Anti-sag bracket supports heavy flagship card.'
