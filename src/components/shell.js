@@ -26,12 +26,14 @@ const TAB_LABELS = {
 // The 7d trend is null until the price log has a price from about a week earlier;
 // fall back to 30d or suppress rather than showing an "n/a" placeholder.
 export function tickerTrendHtml(trend7d, trend30d) {
-  if (typeof trend7d === 'number') {
-    const up = trend7d >= 0;
+  if (typeof trend7d === 'number' && Number.isFinite(trend7d)) {
+    if (trend7d === 0) return '<span class="ticker-trend is-flat">No change (7d)</span>';
+    const up = trend7d > 0;
     return `<span class="ticker-trend ${up ? 'is-up' : 'is-down'}">${up ? '▲' : '▼'} ${Math.abs(trend7d)}% (7d)</span>`;
   }
-  if (typeof trend30d === 'number') {
-    const up = trend30d >= 0;
+  if (typeof trend30d === 'number' && Number.isFinite(trend30d)) {
+    if (trend30d === 0) return '<span class="ticker-trend is-flat">No change (30d)</span>';
+    const up = trend30d > 0;
     return `<span class="ticker-trend ${up ? 'is-up' : 'is-down'}">${up ? '▲' : '▼'} ${Math.abs(trend30d)}% (30d)</span>`;
   }
   return '';

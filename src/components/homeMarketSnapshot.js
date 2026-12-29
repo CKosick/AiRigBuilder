@@ -71,7 +71,7 @@ export function renderHomeMarketSnapshotHtml(gpus = GPUS_DATA, updatedAt = GPUS_
   if (!snapshot) return '';
 
   const moverCards = snapshot.movers.map(m => {
-    const dirClass = m.trend30d >= 0 ? 'is-up' : 'is-down';
+    const dirClass = m.trend30d > 0 ? 'is-up' : m.trend30d < 0 ? 'is-down' : 'is-flat';
     return `
           <a href="${m.path}" class="market-snapshot-card">
             <span class="market-snapshot-label">30d Mover</span>

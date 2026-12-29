@@ -51,6 +51,60 @@ export function applyCardSampleMetadata(gpu, update) {
   return gpu;
 }
 
+/**
+ * True only when a review update represents a freshly scraped, approved observation.
+ * Held cards and NO_DATA carry-forwards must never be applied or logged as trend baselines.
+ */
+export function isFreshlyScrapedUpdate(update) {
+  return Boolean(
+    update &&
+    update.held !== true &&
+    update.status === 'APPROVED' &&
+    update.source !== 'NO_DATA' &&
+    update.proposedPrice > 0
+  );
+}
+
+/**
+ * Applies only freshly scraped, approved cards to in-memory GPU records and returns the
+ * audit-log updates array (tagged with status, source, and sampleCount).
+ */
+export function applyApprovedCardsToGpus(gpus, approvedCards) {
+  const appliedSummary = [];
+
+  gpus.forEach(gpu => {
+    const update = (approvedCards || []).find(c => c.id === gpu.id);
+    if (!isFreshlyScrapedUpdate(update)) return;
+
+    const oldPrice = gpu.usedStreetPrice;
+    const newPrice = update.proposedPrice;
+    const diff = newPrice - oldPrice;
+
+    gpu.usedStreetPrice = newPrice;
+    gpu.usedPriceLow = update.priceLow;
+    gpu.usedPriceHigh = update.priceHigh;
+    gpu.pricePerGb = parseFloat((newPrice / gpu.vram).toFixed(2));
+
+    // One history point per month: update this month's point, or start a new one
+    gpu.history = recordMonthlyPrice(gpu.history || [], newPrice);
+    applyCardSampleMetadata(gpu, update);
+
+    appliedSummary.push({
+      id: gpu.id,
+      name: gpu.name,
+      oldPrice,
+      newPrice,
+      diff,
+      pricePerGb: gpu.pricePerGb,
+      status: update.status,
+      source: update.source || null,
+      sampleCount: Number.isInteger(update.sampleCount) ? update.sampleCount : null
+    });
+  });
+
+  return appliedSummary;
+}
+
 export function syncBuildsGpuPrices(buildsContent, approvedCards) {
   const byId = new Map(approvedCards.map(c => [c.id, c]));
   let content = buildsContent;
@@ -128,35 +182,7 @@ export async function applyPrices() {
   console.log(`Applying ${approvedCards.length} approved GPU price update(s)...`);
 
   const currentDateLabel = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }); // e.g. "Oct 2026"
-  const appliedSummary = [];
-
-  // Update in-memory objects
-  GPUS_DATA.forEach(gpu => {
-    const update = approvedCards.find(c => c.id === gpu.id);
-    if (!update) return;
-
-    const oldPrice = gpu.usedStreetPrice;
-    const newPrice = update.proposedPrice;
-    const diff = newPrice - oldPrice;
-
-    gpu.usedStreetPrice = newPrice;
-    gpu.usedPriceLow = update.priceLow;
-    gpu.usedPriceHigh = update.priceHigh;
-    gpu.pricePerGb = parseFloat((newPrice / gpu.vram).toFixed(2));
-
-    // One history point per month: update this month's point, or start a new one
-    gpu.history = recordMonthlyPrice(gpu.history || [], newPrice);
-    applyCardSampleMetadata(gpu, update);
-
-    appliedSummary.push({
-      id: gpu.id,
-      name: gpu.name,
-      oldPrice,
-      newPrice,
-      diff,
-      pricePerGb: gpu.pricePerGb
-    });
-  });
+  const appliedSummary = applyApprovedCardsToGpus(GPUS_DATA, approvedCards);
 
   // Add this run to the audit log, then recompute every GPU's 7d/30d trend from it
   // (null when the log has no price from about that long ago)

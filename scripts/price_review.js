@@ -298,6 +298,7 @@ export function selectApplicable(cards, gpus = GPUS_DATA) {
     let reason = null;
     if (!gpu) reason = 'unknown GPU';
     else if (card.status !== STATUS.APPROVED) reason = card.status;
+    else if (card.source === 'NO_DATA') reason = STATUS.NO_DATA;
     else if (card.currentPrice !== gpu.usedStreetPrice) reason = `stale review: priced against $${card.currentPrice}, site is now $${gpu.usedStreetPrice}`;
     else if (!(card.proposedPrice > 0) || !(card.priceLow > 0) || !(card.priceHigh >= card.priceLow)) reason = 'invalid price or range';
     if (reason) held.push({ card, reason });

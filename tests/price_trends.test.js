@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { computePriceTrends, priceObservations, trendBadgeHtml } from '../src/utils/priceTrends.js';
+import { computePriceTrends, priceObservations, trendBadgeHtml, isHeldObservation } from '../src/utils/priceTrends.js';
+import { tickerTrendHtml } from '../src/components/shell.js';
+import { renderGpuDetailHtml } from '../src/components/gpuDetail.js';
+import { renderPriceTrackerHtml } from '../src/components/priceTracker.js';
+import { selectApplicable } from '../scripts/price_review.js';
+import { applyApprovedCardsToGpus, isFreshlyScrapedUpdate } from '../scripts/apply_prices.js';
 import { GPUS_DATA } from '../src/data/gpus.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -94,12 +99,141 @@ describe('7d / 30d price trends from the apply log', () => {
     assert.ok(apply.includes('computePriceTrends('), 'trends come from the audit log');
   });
 
-  it('suppresses unavailable trends and renders an arrow badge for a number', () => {
+  it('suppresses unavailable trends and renders an arrow badge for a number (No change at 0%)', () => {
     assert.equal(trendBadgeHtml(null), '');
     assert.equal(trendBadgeHtml(undefined), '');
     assert.equal(trendBadgeHtml(Number.NaN), '');
     assert.match(trendBadgeHtml(-2.5), /trend-down">▼ 2\.5%/);
-    assert.match(trendBadgeHtml(0), /trend-down">▼ 0%/);
+    assert.equal(trendBadgeHtml(0), '<span class="trend-badge trend-flat">No change</span>');
+    assert.equal(trendBadgeHtml(-0), '<span class="trend-badge trend-flat">No change</span>');
     assert.match(trendBadgeHtml(3.1), /trend-up">▲ 3\.1%/);
+  });
+
+  it('renders No change without arrow or up/down color at 0% in header ticker (7d and 30d paths)', () => {
+    assert.equal(tickerTrendHtml(0, -5.5), '<span class="ticker-trend is-flat">No change (7d)</span>');
+    assert.equal(tickerTrendHtml(-0, -5.5), '<span class="ticker-trend is-flat">No change (7d)</span>');
+    assert.equal(tickerTrendHtml(null, 0), '<span class="ticker-trend is-flat">No change (30d)</span>');
+    assert.equal(tickerTrendHtml(null, -0), '<span class="ticker-trend is-flat">No change (30d)</span>');
+
+    for (const flatHtml of [tickerTrendHtml(0, -5.5), tickerTrendHtml(null, 0)]) {
+      assert.equal(/[▲▼]/.test(flatHtml), false);
+      assert.equal(/is-up|is-down/.test(flatHtml), false);
+    }
+
+    assert.equal(tickerTrendHtml(2.5, 1), '<span class="ticker-trend is-up">▲ 2.5% (7d)</span>');
+    assert.equal(tickerTrendHtml(-2.5, 1), '<span class="ticker-trend is-down">▼ 2.5% (7d)</span>');
+    assert.equal(tickerTrendHtml(null, 4.1), '<span class="ticker-trend is-up">▲ 4.1% (30d)</span>');
+    assert.equal(tickerTrendHtml(null, -4.1), '<span class="ticker-trend is-down">▼ 4.1% (30d)</span>');
+    assert.equal(tickerTrendHtml(null, null), '');
+
+    // GPU detail page and tracker table render neutral "No change" at 0%
+    const rtx3090 = GPUS_DATA.find(g => g.id === 'rtx-3090');
+    const detailHtml = renderGpuDetailHtml({ ...rtx3090, trend7d: 0, trend30d: -5.5 });
+    assert.ok(detailHtml.includes('<span class="trend-badge trend-flat">No change</span> <span class="kpi-sub">7d</span>'));
+    assert.equal(detailHtml.includes('▼ 0%'), false);
+    assert.equal(detailHtml.includes('▲ 0%'), false);
+
+    const trackerHtml = renderPriceTrackerHtml();
+    assert.ok(trackerHtml.includes('<span class="trend-badge trend-flat">No change</span>'));
+    assert.equal(/[▲▼]\s*0%/.test(trackerHtml), false);
+  });
+
+  it('never uses held or NO_DATA prices as trend baselines (A5000 sequence)', () => {
+    // Sequence A: tagged held points sit inside both the 7d and 30d windows before a fresh higher price
+    const logWithHeld = [
+      {
+        appliedAt: new Date(LATEST - 45 * DAY).toISOString(),
+        updates: [{ id: 'rtx-a5000', newPrice: 1505, status: 'APPROVED', source: 'REAL_EBAY_SOLD', sampleCount: 12 }]
+      },
+      {
+        appliedAt: new Date(LATEST - 30 * DAY).toISOString(),
+        updates: [{ id: 'rtx-a5000', newPrice: 1505, status: 'NO_DATA', source: 'NO_DATA', sampleCount: 0 }]
+      },
+      {
+        appliedAt: new Date(LATEST - 22 * DAY).toISOString(),
+        updates: [{ id: 'rtx-a5000', newPrice: 1505, status: 'FLAGGED_SWING', source: 'REAL_EBAY_SOLD', sampleCount: 20 }]
+      },
+      {
+        appliedAt: new Date(LATEST - 15 * DAY).toISOString(),
+        updates: [{ id: 'rtx-a5000', newPrice: 1505, held: true, status: 'APPROVED', source: 'REAL_EBAY_SOLD', sampleCount: 10 }]
+      },
+      {
+        appliedAt: new Date(LATEST - 7 * DAY).toISOString(),
+        updates: [{ id: 'rtx-a5000', newPrice: 1505, status: 'APPROVED', source: 'NO_DATA', sampleCount: 1 }]
+      },
+      {
+        appliedAt: new Date(LATEST).toISOString(),
+        updates: [{ id: 'rtx-a5000', newPrice: 2200, status: 'APPROVED', source: 'REAL_EBAY_SOLD', sampleCount: 103 }]
+      }
+    ];
+
+    assert.equal(isHeldObservation(logWithHeld[0].updates[0]), false);
+    assert.equal(isHeldObservation(logWithHeld[1].updates[0]), true);
+    assert.equal(isHeldObservation(logWithHeld[2].updates[0]), true);
+    assert.equal(isHeldObservation(logWithHeld[3].updates[0]), true);
+    assert.equal(isHeldObservation(logWithHeld[4].updates[0]), true);
+    assert.equal(isHeldObservation(logWithHeld[5].updates[0]), false);
+
+    assert.deepEqual(priceObservations(logWithHeld, 'rtx-a5000').map(p => p.price), [1505, 2200]);
+    assert.deepEqual(computePriceTrends(logWithHeld, 'rtx-a5000', 2200), { trend7d: null, trend30d: null });
+
+    // Sequence B: end-to-end through selectApplicable -> applyApprovedCardsToGpus -> computePriceTrends
+    const gpus = [{
+      id: 'rtx-a5000',
+      name: 'NVIDIA RTX A5000 24GB',
+      vram: 24,
+      usedStreetPrice: 1505,
+      usedPriceLow: 1400,
+      usedPriceHigh: 1600,
+      history: []
+    }];
+    const auditLog = [];
+    const runApply = (daysAgo, cards) => {
+      const { apply } = selectApplicable(cards, gpus);
+      const updates = applyApprovedCardsToGpus(gpus, apply);
+      auditLog.push({ appliedAt: new Date(LATEST - daysAgo * DAY).toISOString(), updates });
+      return updates;
+    };
+
+    // Run 1: fresh $1,505
+    const u1 = runApply(45, [{
+      id: 'rtx-a5000', currentPrice: 1505, proposedPrice: 1505, priceLow: 1400, priceHigh: 1600,
+      status: 'APPROVED', source: 'REAL_EBAY_SOLD', sampleCount: 15,
+      soldWindowStart: '2026-08-01', soldWindowEnd: '2026-09-05'
+    }]);
+    assert.equal(u1.length, 1);
+    assert.equal(u1[0].status, 'APPROVED');
+    assert.equal(u1[0].source, 'REAL_EBAY_SOLD');
+    assert.equal(u1[0].sampleCount, 15);
+
+    // Runs 2, 3, 4: held (NO_DATA, FLAGGED_SWING, and even forced APPROVED with source: 'NO_DATA')
+    assert.deepEqual(runApply(30, [{
+      id: 'rtx-a5000', currentPrice: 1505, proposedPrice: 1505, priceLow: 1400, priceHigh: 1600,
+      status: 'NO_DATA', source: 'NO_DATA', sampleCount: 0
+    }]), []);
+    assert.deepEqual(runApply(18, [{
+      id: 'rtx-a5000', currentPrice: 1505, proposedPrice: 2199, priceLow: 2000, priceHigh: 2350,
+      status: 'FLAGGED_SWING', source: 'REAL_EBAY_SOLD', sampleCount: 50
+    }]), []);
+    const forcedNoData = {
+      id: 'rtx-a5000', currentPrice: 1505, proposedPrice: 1505, priceLow: 1400, priceHigh: 1600,
+      status: 'APPROVED', source: 'NO_DATA', sampleCount: 0
+    };
+    assert.equal(isFreshlyScrapedUpdate(forcedNoData), false);
+    assert.deepEqual(runApply(7, [forcedNoData]), []);
+    assert.deepEqual(applyApprovedCardsToGpus(gpus, [forcedNoData]), []);
+
+    // Run 5: fresh higher price $2,200 (45d after Run 1, 7d after held Run 4)
+    const u5 = runApply(0, [{
+      id: 'rtx-a5000', currentPrice: 1505, proposedPrice: 2200, priceLow: 2000, priceHigh: 2350,
+      status: 'APPROVED', source: 'REAL_EBAY_SOLD', sampleCount: 103,
+      soldWindowStart: '2026-09-01', soldWindowEnd: '2026-10-20'
+    }]);
+    assert.equal(u5.length, 1);
+    assert.equal(u5[0].newPrice, 2200);
+
+    // No held point was logged or used as a baseline
+    assert.deepEqual(priceObservations(auditLog, 'rtx-a5000').map(p => p.price), [1505, 2200]);
+    assert.deepEqual(computePriceTrends(auditLog, 'rtx-a5000', 2200), { trend7d: null, trend30d: null });
   });
 });
