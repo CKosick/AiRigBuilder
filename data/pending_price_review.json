@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-22T01:29:51.169Z",
+  "scrapedAt": "2026-12-29T01:54:11.438Z",
   "reviewStatus": "APPLIED",
   "fetchedWith": "headless-chrome",
   "note": "Check this file before applying. Change a held card to APPROVED (or edit proposedPrice) to apply it. Then run: npm run prices:apply",
@@ -8,47 +8,47 @@
       "id": "rtx-3090",
       "name": "NVIDIA GeForce RTX 3090",
       "vram": 24,
-      "currentPrice": 800,
-      "sampleCount": 31,
+      "currentPrice": 860,
+      "sampleCount": 25,
       "proposedPrice": 860,
       "priceLow": 675,
-      "priceHigh": 989,
-      "changePct": 7.5,
+      "priceHigh": 960,
+      "changePct": 0,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-05-26",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "31 sold listings (median $859.8).",
+      "soldWindowStart": "2026-06-24",
+      "soldWindowEnd": "2026-12-26",
+      "notes": "25 sold listings (median $859.8).",
       "recentSamples": [
         {
-          "title": "EVGA GeForce RTX 3090 FTW3 Ultra Gaming, 24GB GDDR6X, iCX3 Technology",
-          "price": 860,
-          "itemId": "860249351869",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "EVGA GeForce RTX 3090 FTW3 Ultra Gaming, 24GB GDDR6X, 10496 CUDA CoresOpens in a new window or tab",
+          "price": 899,
+          "itemId": "147745018495",
+          "soldDate": "Sold  Dec 26, 2026"
         },
         {
-          "title": "NVIDIA GeForce RTX 3090 24GB Founders Edition Graphics Card",
-          "price": 989,
-          "itemId": "198883245323",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "EVGA RTX 3090 FTW3 Ultra Gaming  24GB Graphics Card ARGB LED 24G-P5-3987-KROpens in a new window or tab",
+          "price": 899.69,
+          "itemId": "377761556857",
+          "soldDate": "Sold  Dec 24, 2026"
         },
         {
-          "title": "NVIDIA GeForce RTX 3090 24GB GDDR6X PCIe x16 CUDA HDMI/DP Multi-Monitor",
-          "price": 499,
-          "itemId": "117576558375",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "GIGABYTE GeForce RTX 3090 24GB Turbo GPU Graphics Card Server DisassemblyOpens in a new window or tab",
+          "price": 959.6,
+          "itemId": "920289338408",
+          "soldDate": "Sold  Dec 24, 2026"
         },
         {
-          "title": "ZOTAC GeForce RTX 3090 Trinity OC 24GB GDDR6X RGB Ray Tracing DLSS",
-          "price": 750,
-          "itemId": "880216375230",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "ASUS ROG Strix GeForce RTX 3090 OC 24GB GDDR6X Gaming Graphics Card PCIe 4.0Opens in a new window or tab",
+          "price": 849.99,
+          "itemId": "278121723737",
+          "soldDate": "Sold  Jun 24, 2026"
         },
         {
-          "title": "EVGA RTX 3090 FTW3 Ultra Gaming  24GB Graphics Card ARGB LED 24G-P5-3987-KR-Used",
-          "price": 899.59,
-          "itemId": "820505072129",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "EVGA GeForce RTX 3090 FTW3 Ultra Gaming 24GB GDDR6X ARGB 24G-P5-3987-KROpens in a new window or tab",
+          "price": 899.89,
+          "itemId": "860262347321",
+          "soldDate": "Sold  Dec 24, 2026"
         }
       ]
     },
@@ -57,46 +57,46 @@
       "name": "NVIDIA GeForce RTX 4090",
       "vram": 24,
       "currentPrice": 2000,
-      "sampleCount": 24,
+      "sampleCount": 25,
       "proposedPrice": 2000,
-      "priceLow": 1500,
-      "priceHigh": 2199,
+      "priceLow": 1300,
+      "priceHigh": 2200,
       "changePct": 0,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
       "soldWindowStart": "2026-06-10",
-      "soldWindowEnd": "2026-12-16",
-      "notes": "24 sold listings (median $2000).",
+      "soldWindowEnd": "2026-12-26",
+      "notes": "25 sold listings (median $2000).",
       "recentSamples": [
         {
-          "title": "GIGABYTE Windforce V2 GeForce RTX 4090 24GB /Graphics Card - Non- Functional",
-          "price": 2119.99,
-          "itemId": "287663545109",
-          "soldDate": "Sold  Dec 16, 2026"
+          "title": "MSI SUPRIM LIQUID X NVIDIA GeForce RTX 4090 24GB GDDR6 PCI Express 4.0 GPUOpens in a new window or tab",
+          "price": 1900,
+          "itemId": "407458386645",
+          "soldDate": "Sold  Dec 26, 2026"
         },
         {
-          "title": "MSI Gaming GeForce RTX 4090 24GB GDDR6X PCI Express 4.0 x16 ATX Graphics Card RT",
-          "price": 1988.27,
-          "itemId": "820487059387",
-          "soldDate": "Sold  Dec 15, 2026"
+          "title": "MSI GeForce RTX 4090 Gaming X Trio 24GB GDDR6X Graphics CardOpens in a new window or tab",
+          "price": 2200,
+          "itemId": "366899755399",
+          "soldDate": "Sold  Dec 24, 2026"
         },
         {
-          "title": "MSI Suprim GeForce RTX 4090 24GB GDDR6X PCI Express 4.0 Video Card RTX 4090 SUPR",
-          "price": 1700,
-          "itemId": "128248631323",
-          "soldDate": "Sold  Dec 13, 2026"
+          "title": "MSI Gaming GeForce RTX 4090 24GB GDDR6X PCI Express 4.0 x16 ATX Graphics Card RTOpens in a new window or tab",
+          "price": 2093.99,
+          "itemId": "840244009101",
+          "soldDate": "Sold  Dec 23, 2026"
         },
         {
-          "title": "Asus GeForce RTX 4090 ROG Strix OC 24GB GDDR6X Graphics Card RTX4090-O24G-GAMING",
-          "price": 2199,
-          "itemId": "336631624221",
-          "soldDate": "Sold  Jun 10, 2026"
+          "title": "MSI Suprim GeForce RTX 4090 24GB GDDR6X PCI Express 4.0 Graphics Card RTX 4090 SOpens in a new window or tab",
+          "price": 1288,
+          "itemId": "336957156966",
+          "soldDate": "Sold  Dec 23, 2026"
         },
         {
-          "title": "MSI GeForce RTX 4090 Gaming X Trio 24GB GDRR6X Graphics Card",
+          "title": "ASUS ROG STRIX GeForce RTX 4090 24GB GDDR6X Triple Fan RGB CardOpens in a new window or tab",
           "price": 1500,
-          "itemId": "198858382315",
-          "soldDate": "Sold  Dec 9, 2026"
+          "itemId": "860258867937",
+          "soldDate": "Sold  Dec 23, 2026"
         }
       ]
     },
@@ -104,47 +104,47 @@
       "id": "rx-7900-xtx",
       "name": "AMD Radeon RX 7900 XTX",
       "vram": 24,
-      "currentPrice": 1249,
-      "sampleCount": 58,
-      "proposedPrice": 999,
-      "priceLow": 750,
-      "priceHigh": 1300,
-      "changePct": -20,
+      "currentPrice": 999,
+      "sampleCount": 52,
+      "proposedPrice": 1200,
+      "priceLow": 793,
+      "priceHigh": 1325,
+      "changePct": 20.1,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-05-23",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "58 sold listings (median $999).",
+      "soldWindowStart": "2026-07-02",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "52 sold listings (median $1199.99).",
       "recentSamples": [
         {
-          "title": "ASRock Radeon RX 7900 XTX Taichi 24GB OC Graphics Card",
-          "price": 1000,
-          "itemId": "820510662396",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "XFX SPEEDSTER MERC310 RADEON RX 7900XTX BLACK 24GB GDDR6 Graphic Card - USEDOpens in a new window or tab",
+          "price": 1320,
+          "itemId": "840254651231",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "XFX AMD Radeon RX 7900 XTX 24GB GDDR6 Graphics Card",
-          "price": 1350,
-          "itemId": "327505143428",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "GIGABYTE AMD Radeon RX 7900 XTX Gaming OC 24GB GDDR6 PCIe 4.0Opens in a new window or tab",
+          "price": 1150,
+          "itemId": "168952411095",
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "Sapphire Pulse Radeon RX 7900 XTX 24GB GDDR6 (No Display)",
-          "price": 699,
-          "itemId": "800990554852",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "ASRock Radeon RX 7900XTX 24gb GDDR6 Phantom GamingOpens in a new window or tab",
+          "price": 1300,
+          "itemId": "960290084232",
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "XFX AMD Radeon RX 7900 XTX MERC 310 24GB HDMI DisplayPort Multi Monitor",
-          "price": 1149.99,
-          "itemId": "820510013306",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "PowerColor Red Devil AMD Radeon RX 7900 XTX 24GB Limited Edition 1031/1500Opens in a new window or tab",
+          "price": 1295,
+          "itemId": "307352926387",
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "AMD Radeon RX 7900 XTX 24GB Triple Fan GPU LED Lighting Multi-Monitor",
-          "price": 1030,
-          "itemId": "227671128814",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "ASRock Phantom Gaming Radeon RX 7900 XTX 24GB RX7900XTX PG 24GO Graphics CardOpens in a new window or tab",
+          "price": 1299,
+          "itemId": "880227224010",
+          "soldDate": "Sold  Dec 27, 2026"
         }
       ]
     },
@@ -153,7 +153,7 @@
       "name": "NVIDIA GeForce RTX 4060 Ti 16GB",
       "vram": 16,
       "currentPrice": 500,
-      "sampleCount": 9,
+      "sampleCount": 8,
       "proposedPrice": 500,
       "priceLow": 425,
       "priceHigh": 520,
@@ -161,38 +161,38 @@
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
       "soldWindowStart": "2026-06-12",
-      "soldWindowEnd": "2026-12-18",
-      "notes": "9 sold listings (median $499.99).",
+      "soldWindowEnd": "2026-12-26",
+      "notes": "8 sold listings (median $499.99).",
       "recentSamples": [
         {
-          "title": "MSI GeForce RTX 4060 Ti Ventus 2X OC 16GB GDDR6 Graphics Card MS-V517",
+          "title": "ASUS ProArt RTX 4060 Ti Graphics Card | 16GB | EXCELLENTOpens in a new window or tab",
+          "price": 460,
+          "itemId": "138032941252",
+          "soldDate": "Sold  Dec 26, 2026"
+        },
+        {
+          "title": "MSI GeForce RTX 4060 Ti Ventus 2X OC 16GB GDDR6 Graphics Card MS-V517Opens in a new window or tab",
           "price": 399.99,
           "itemId": "801058021033",
           "soldDate": "Sold  Dec 18, 2026"
         },
         {
-          "title": "PNY GeForce RTX 4060 Ti VERTO Dual Fan 16GB GDDR6 Graphics Card",
+          "title": "PNY GeForce RTX 4060 Ti VERTO Dual Fan 16GB GDDR6 Graphics CardOpens in a new window or tab",
           "price": 520,
           "itemId": "880205662536",
           "soldDate": "Sold  Dec 14, 2026"
         },
         {
-          "title": "ZOTAC GAMING GeForce RTX 4060 Ti AMP 16GB GDDR6 RGB Graphics Card",
+          "title": "ZOTAC GAMING GeForce RTX 4060 Ti AMP 16GB GDDR6 RGB Graphics CardOpens in a new window or tab",
           "price": 500,
           "itemId": "307332246532",
           "soldDate": "Sold  Dec 12, 2026"
         },
         {
-          "title": "Asus GeForce RTX 4060 Ti 16GB GDDR6 Graphics Card DUAL-RTX4060TI-O16G-EVO",
+          "title": "Asus GeForce RTX 4060 Ti 16GB GDDR6 Graphics Card DUAL-RTX4060TI-O16G-EVOOpens in a new window or tab",
           "price": 519.99,
           "itemId": "147725230210",
           "soldDate": "Sold  Dec 11, 2026"
-        },
-        {
-          "title": "PNY XLR8 Gaming GeForce RTX 4060 Ti 16GB GDDR6 OC Ray Tracing DLSS 3",
-          "price": 425,
-          "itemId": "237240466583",
-          "soldDate": "Sold  Dec 10, 2026"
         }
       ]
     },
@@ -201,46 +201,46 @@
       "name": "NVIDIA GeForce RTX 3060 12GB",
       "vram": 12,
       "currentPrice": 350,
-      "sampleCount": 58,
+      "sampleCount": 55,
       "proposedPrice": 350,
-      "priceLow": 325,
+      "priceLow": 320,
       "priceHigh": 380,
       "changePct": 0,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-11-13",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "58 sold listings (median $350).",
+      "soldWindowStart": "2026-12-24",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "55 sold listings (median $350).",
       "recentSamples": [
         {
-          "title": "ASUS NVIDIA GeForce RTX 3060 12gb Low-profile",
-          "price": 350,
-          "itemId": "840235404052",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "TUF GAMING Geforce RTX 3060 Graphics Card 12GB GDDR6Opens in a new window or tab",
+          "price": 329.99,
+          "itemId": "820537461816",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "MSI GeForce RTX 3060 VENTUS 2X 12GB OC PCIe Tested w/ Fresh Thermal Paste",
-          "price": 335,
-          "itemId": "900175760365",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "EVGA GeForce RTX 3060 XC GAMING 12GB GDDR6 Graphics Card (12G-P5-3657-KR)Opens in a new window or tab",
+          "price": 360,
+          "itemId": "366909886544",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "EVGA GeForce RTX 3060 XC Gaming 12GB GDDR6 Graphics Card",
-          "price": 349.99,
-          "itemId": "860253515458",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "GIGABYTE Gaming OC 12G GeForce RTX 3060 12GB GDDR6 RGB Ray TracingOpens in a new window or tab",
+          "price": 329.99,
+          "itemId": "860272815733",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "MSI NVIDIA GEFORCE RTX 3060 VENTUS 2X 12G OC GRAPHICS CARD | 12GB GDDR6",
-          "price": 355,
-          "itemId": "206773365590",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "Gainward Pegasus GeForce RTX 3060 12GB Mini-ITX GDDR6 PCIe HDMI DP DLSS RTOpens in a new window or tab",
+          "price": 342.7,
+          "itemId": "820507021835",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "ASUS RTX NVIDIA 3060 12GB GDDR6 Single Fan VR Ready HDMI/DP",
-          "price": 330,
-          "itemId": "860251884645",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "EVGA GeForce RTX 3060 XC 12GB GDDR6 DX12 Ultimate VR Ready HDMI DPOpens in a new window or tab",
+          "price": 380,
+          "itemId": "880238601929",
+          "soldDate": "Sold  Dec 28, 2026"
         }
       ]
     },
@@ -248,47 +248,47 @@
       "id": "tesla-p40",
       "name": "NVIDIA Tesla P40 24GB",
       "vram": 24,
-      "currentPrice": 295,
-      "sampleCount": 53,
-      "proposedPrice": 311,
-      "priceLow": 279,
+      "currentPrice": 311,
+      "sampleCount": 50,
+      "proposedPrice": 329,
+      "priceLow": 294,
       "priceHigh": 389,
-      "changePct": 5.4,
+      "changePct": 5.8,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
       "soldWindowStart": "2026-06-17",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "53 sold listings (median $311).",
+      "soldWindowEnd": "2026-12-27",
+      "notes": "50 sold listings (median $328.88).",
       "recentSamples": [
         {
-          "title": "Nvidia Tesla P40 24GB GPU GDDR5 PCI-E 3.0 x16 Accelerator Graphics Card-",
-          "price": 294.99,
-          "itemId": "307326067281",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "Nvidia Tesla P40 24GB GPU GDDR5 PCIE Graphics Accelerator CardOpens in a new window or tab",
+          "price": 309.99,
+          "itemId": "237205756151",
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "HP NVIDIA Tesla P40 24GB GDDR5 Graphics Card (Q0V80A)",
-          "price": 300,
-          "itemId": "801068615948",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "Nvidia Tesla P40 24GB GPU Card GDDR5 PCI-E KM3C2 Graphics Card -Opens in a new window or tab",
+          "price": 318,
+          "itemId": "178498312977",
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "1PCS Nvidia Tesla P40 24GB GPU GDDR5 PCI-E 3.0 X16 Accelerator Graphics Card",
-          "price": 294,
-          "itemId": "287593878439",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "Nvidia Tesla P40 24GB GPU GDDR5 PCI-E 3.0 x16 Accelerator Graphics CardOpens in a new window or tab",
+          "price": 349,
+          "itemId": "920154807089",
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "Nvidia Tesla P40 24GB GPU Card GDDR5 PCI-E KM3C2 Graphics Card 1PCS-",
-          "price": 389,
-          "itemId": "147665755569",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "NVIDIA Tesla P40 24GB GDDR5 PCI-E 3.0 x 16 GPU Accelerator Graphics Video CardOpens in a new window or tab",
+          "price": 399.99,
+          "itemId": "188927435295",
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "NVIDIA Tesla P40 24GB GDDR5 PCIe 3.0 GPU",
-          "price": 280,
-          "itemId": "137991463018",
-          "soldDate": "Sold  Dec 7, 2026"
+          "title": "Nvidia Tesla P40 24GB DDR5 GPU Accelerator Card Dual PCI-E 3.0 X16 High qualityOpens in a new window or tab",
+          "price": 379.99,
+          "itemId": "318690307877",
+          "soldDate": "Sold  Dec 26, 2026"
         }
       ]
     },
@@ -296,47 +296,47 @@
       "id": "rtx-4080-super",
       "name": "NVIDIA GeForce RTX 4080 Super 16GB",
       "vram": 16,
-      "currentPrice": 1299,
-      "sampleCount": 48,
-      "proposedPrice": 1300,
-      "priceLow": 1000,
-      "priceHigh": 1399,
-      "changePct": 0.1,
+      "currentPrice": 1300,
+      "sampleCount": 49,
+      "proposedPrice": 1250,
+      "priceLow": 999,
+      "priceHigh": 1400,
+      "changePct": -3.8,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
       "soldWindowStart": "2026-05-08",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "48 sold listings (median $1299.95).",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "49 sold listings (median $1250).",
       "recentSamples": [
         {
-          "title": "PNY GeForce RTX 4080 Super Ventus 3X OC 16GB GDDR6X Graphics Card",
-          "price": 1199.99,
-          "itemId": "366893399740",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "ASUS ROG-STRIX-RTX4080S-O16G-White RTX 4080 16GB GDDR6X Super Graphics Card UsedOpens in a new window or tab",
+          "price": 1399.99,
+          "itemId": "307351598415",
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "Lenovo NVIDIA GeForce RTX 4080 Super GDDR6X 16GB Dedicated Graphics Card GPU",
-          "price": 1305,
-          "itemId": "158358427015",
-          "soldDate": "Sold  Dec 21, 2026"
-        },
-        {
-          "title": "Dell Alienware GeForce RTX 4080 Super 16GB GDDR6X Graphics Card",
-          "price": 1249.99,
-          "itemId": "860236612311",
-          "soldDate": "Sold  Dec 18, 2026"
-        },
-        {
-          "title": "GIGABYTE GeForce RTX 4080 Super AERO GAMING OC 16GB GDDR6X Graphics Card",
+          "title": "ASUS ROG Strix GeForce RTX 4080 Super White OC 16GB Graphics CardOpens in a new window or tab",
           "price": 1400,
-          "itemId": "960314164561",
-          "soldDate": "Sold  Dec 20, 2026"
+          "itemId": "257920911986",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "Gigabyte Nvidia RTX 4080 SUPER 16GB Graphics Card GPU PC",
-          "price": 1299.97,
-          "itemId": "117559385695",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "GIGABYTE GeForce RTX 4080 Super Gaming OC 16GB GDDR6X Graphics CardOpens in a new window or tab",
+          "price": 1200,
+          "itemId": "960358566395",
+          "soldDate": "Sold  Dec 27, 2026"
+        },
+        {
+          "title": "rtx 4080 super oc 16gb graphics card USED FREE SHIPPING IN USAOpens in a new window or tab",
+          "price": 823.99,
+          "itemId": "366907618006",
+          "soldDate": "Sold  Dec 27, 2026"
+        },
+        {
+          "title": "ZOTAC GAMING RTX 4080 SUPER Trinity OC White Edition RGB 16GB GDDR6X TestedOpens in a new window or tab",
+          "price": 1369,
+          "itemId": "168880286951",
+          "soldDate": "Sold  Dec 27, 2026"
         }
       ]
     },
@@ -344,47 +344,47 @@
       "id": "rtx-3080-10gb",
       "name": "NVIDIA GeForce RTX 3080 10GB",
       "vram": 10,
-      "currentPrice": 450,
-      "sampleCount": 44,
-      "proposedPrice": 449,
-      "priceLow": 350,
-      "priceHigh": 483,
-      "changePct": -0.2,
+      "currentPrice": 449,
+      "sampleCount": 41,
+      "proposedPrice": 460,
+      "priceLow": 425,
+      "priceHigh": 490,
+      "changePct": 2.4,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-05-25",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "44 sold listings (median $449).",
+      "soldWindowStart": "2026-12-13",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "41 sold listings (median $460).",
       "recentSamples": [
         {
-          "title": "ASUS TUF Gaming GeForce RTX 3080 10GB GPU",
-          "price": 470,
-          "itemId": "267878245705",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "EVGA GeForce RTX 3080 XC3 Black Gaming 10GB GDDR6X Graphics Card 10G-P5-3881-KROpens in a new window or tab",
+          "price": 479.99,
+          "itemId": "327531324367",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "MSI GeForce RTX 3080 VENTUS 3X PLUS 10G OC LHR Gaming Graphics Card - 10GB GDDR6",
-          "price": 339,
-          "itemId": "236863027934",
-          "soldDate": "Sold  Jun 29, 2026"
+          "title": "PNY XLR8 NVIDIA GeForce RTX 3080 10GB GDDR6X Triple Fan GPU - Fully WorkingOpens in a new window or tab",
+          "price": 489.99,
+          "itemId": "327531183959",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "HP OMEN NVIDIA GeForce RTX 3080 10GB GDDR6X Video Graphics Card",
-          "price": 393,
-          "itemId": "206783688173",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "MSI GeForce RTX 3080 Ventus 3X OC 10GB GDDR6X Graphics Card G3080V3X10CLOpens in a new window or tab",
+          "price": 419.99,
+          "itemId": "940201455140",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "HP OEM NVIDIA GeForce RTX 3080 10GB GDDR6X Graphics Card M24412-003",
-          "price": 395,
-          "itemId": "198884115954",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "TESTED WORKING EVGA GeForce RTX 3080 FTW3 Ultra 10gb GDDR6 Graphics CardOpens in a new window or tab",
+          "price": 449.99,
+          "itemId": "960360502315",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "EVGA GeForce RTX 3080 10GB FTW3 10G-P5-3897-KR - B4, No Fans",
-          "price": 289.97,
-          "itemId": "157850888993",
-          "soldDate": "Sold  May 31, 2026"
+          "title": "MSI NVIDIA GeForce RTX 3080 VENTUS 3X PLUS OC LHR 10GB GDDR6XOpens in a new window or tab",
+          "price": 415,
+          "itemId": "257909478299",
+          "soldDate": "Sold  Dec 28, 2026"
         }
       ]
     },
@@ -393,46 +393,46 @@
       "name": "NVIDIA RTX A5000 24GB",
       "vram": 24,
       "currentPrice": 2200,
-      "sampleCount": 95,
-      "proposedPrice": 2200,
+      "sampleCount": 99,
+      "proposedPrice": 2199,
       "priceLow": 2000,
       "priceHigh": 2350,
       "changePct": 0,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-05-14",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "95 sold listings (median $2199.99).",
+      "soldWindowStart": "2026-05-21",
+      "soldWindowEnd": "2026-12-27",
+      "notes": "99 sold listings (median $2199).",
       "recentSamples": [
         {
-          "title": "NVIDIA Quadro RTX A5000 24GB",
-          "price": 1900,
-          "itemId": "147739002133",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "NVIDIA RTX A5000 24GB GDDR6 ECC PCIe 4.0 GPU Graphics CardOpens in a new window or tab",
+          "price": 2199,
+          "itemId": "138033907859",
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "Nvidia RTX A5000 24GB ECC Graphics Card Workstation Server GPU",
-          "price": 2349.97,
-          "itemId": "128251570126",
-          "soldDate": "Sold  Dec 18, 2026"
+          "title": "DELL Quadro RTX A5000 24GB RAM - Graphics Card - Excellent ConditionOpens in a new window or tab",
+          "price": 2199.99,
+          "itemId": "287355327571",
+          "soldDate": "Sold  Jun 10, 2026"
         },
         {
-          "title": "PNY NVIDIA RTX A5000 24GB GDDR6 Graphics Card Ampere",
-          "price": 2150,
-          "itemId": "227662286877",
-          "soldDate": "Sold  Dec 18, 2026"
+          "title": "NVIDIA RTX A5000 PCIe Graphics Card, 4x Display Port, 24GB GDDR6 (ECC)Opens in a new window or tab",
+          "price": 2000,
+          "itemId": "237270283838",
+          "soldDate": "Sold  Dec 26, 2026"
         },
         {
-          "title": "IMMEDIATE SHIP - NVIDIA Quadro RTX A5000 24GB GDDR6 Graphics Card",
-          "price": 2149,
-          "itemId": "287800157936",
-          "soldDate": "Sold  Dec 15, 2026"
+          "title": "HP NVIDIA RTX A5000 24GB GDDR6 ECC PCIe 4.0 GPU Graphics CardOpens in a new window or tab",
+          "price": 2149.96,
+          "itemId": "128268515319",
+          "soldDate": "Sold  Dec 26, 2026"
         },
         {
-          "title": "NVIDIA RTX A5000 24GB GDDR6 VCNRTXA5000-PB Graphics Card",
-          "price": 2279.99,
-          "itemId": "126888400088",
-          "soldDate": "Sold  Dec 12, 2026"
+          "title": "HP NVIDIA RTX A5000 24GB GDDR6 ECC PCIe 4.0 GPU Graphics CardOpens in a new window or tab",
+          "price": 2149.96,
+          "itemId": "128268549204",
+          "soldDate": "Sold  Dec 26, 2026"
         }
       ]
     },
@@ -440,47 +440,47 @@
       "id": "mac-studio-m2-ultra",
       "name": "Apple Mac Studio M2 Ultra (64GB, used)",
       "vram": 64,
-      "currentPrice": 3100,
-      "sampleCount": 41,
+      "currentPrice": 3065,
+      "sampleCount": 44,
       "proposedPrice": 3065,
-      "priceLow": 2750,
+      "priceLow": 2700,
       "priceHigh": 3300,
-      "changePct": -1.1,
+      "changePct": 0,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-09-26",
-      "soldWindowEnd": "2026-12-20",
-      "notes": "41 sold listings (median $3064.5).",
+      "soldWindowStart": "2026-06-26",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "44 sold listings (median $3064.5).",
       "recentSamples": [
         {
-          "title": "Apple Mac Studio 2023 M2 Ultra 24-Core CPU 60-Core GPU 64GB RAM 1TB SSD",
-          "price": 2999,
-          "itemId": "900175335228",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "Apple Mac Studio M2 Ultra 24-Core CPU 60-Core GPU 64GB 1TB MQH63LL/AOpens in a new window or tab",
+          "price": 2779.99,
+          "itemId": "267883010505",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "Mac Studio Silver 2023 3.49 GHz M2 Ultra 24-Core CPU 60-Core GPU 64GB 1TB SSD",
-          "price": 3169.99,
-          "itemId": "277285743265",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "Apple Mac Studio M2 Ultra 24-Core CPU 76-Core GPU 64GB RAM 1TB SSD - NEW SEALED⁠Opens in a new window or tab",
+          "price": 3500,
+          "itemId": "147745310824",
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "Mac Studio M2 Ultra, 24c CPU, 60c GPU, 64GB RAM, 1TB SSD - MINT!!!",
-          "price": 2989,
-          "itemId": "128259266073",
-          "soldDate": "Sold  Dec 19, 2026"
+          "title": "2023 Apple Mac Studio M2 Ultra 60 Core 3.5GHz 64GB RAM 2TB SSD Z1800003ULL/AOpens in a new window or tab",
+          "price": 3065.99,
+          "itemId": "366745583928",
+          "soldDate": "Sold  Dec 26, 2026"
         },
         {
-          "title": "Apple Mac Studio M2 Ultra 24-Core CPU 60-Core GPU 64GB RAM 1TB SSD - Silver",
-          "price": 2850,
-          "itemId": "137996586615",
-          "soldDate": "Sold  Dec 19, 2026"
+          "title": "Apple Mac Studio M2 Ultra 64GB RAM 1TB SSD 24-Core CPU 60-Core GPU - MQH63LL/AOpens in a new window or tab",
+          "price": 2199,
+          "itemId": "137455316230",
+          "soldDate": "Sold  Jun 26, 2026"
         },
         {
-          "title": "Mac Studio Silver 2023 M2 Ultra 24-Core CPU 60-Core GPU 64GB 1TB - Very Good",
-          "price": 3139.99,
-          "itemId": "297575109550",
-          "soldDate": "Sold  Dec 12, 2026"
+          "title": "Apple Mac Studio M2 Ultra 24-Core CPU 60-Core GPU 64GB 1TB MQH63LL/AOpens in a new window or tab",
+          "price": 2779.99,
+          "itemId": "940192395329",
+          "soldDate": "Sold  Dec 25, 2026"
         }
       ]
     },
@@ -489,46 +489,46 @@
       "name": "NVIDIA GeForce RTX 5090",
       "vram": 32,
       "currentPrice": 6800,
-      "sampleCount": 58,
-      "proposedPrice": 6800,
-      "priceLow": 5920,
+      "sampleCount": 57,
+      "proposedPrice": 6750,
+      "priceLow": 6000,
       "priceHigh": 7300,
-      "changePct": 0,
+      "changePct": -0.7,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-06-16",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "58 sold listings (median $6800).",
+      "soldWindowStart": "2026-06-04",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "57 sold listings (median $6750).",
       "recentSamples": [
         {
-          "title": "Unopened ZOTAC ARCTICSTORM AIO RTX 5090 32GB GDDR7 PCI Express 5.0",
-          "price": 7200,
-          "itemId": "336942716409",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "ASUS TUF GeForce RTX 5090 OC 32GB GDDR7 Gaming Edition Graphics Card *NEW SEALEDOpens in a new window or tab",
+          "price": 7188.99,
+          "itemId": "138032278907",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "NVIDIA GeForce RTX 5090 Founders Edition 32GB GDDR7",
-          "price": 6300,
-          "itemId": "168941490420",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "PNY GeForce RTX 5090 EPIC-X RGB OC 32GB GDDR7 Graphics Card | Great ConditionOpens in a new window or tab",
+          "price": 6711,
+          "itemId": "377759726902",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "NVIDIA GeForce RTX 5090 Founders Edition 32GB GDDR7 Graphics Card FE GPU",
-          "price": 6849.99,
-          "itemId": "377746480653",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "ASUS TUF Gaming GeForce RTX 5090 32GB GDDR7 PCIe 5.0Opens in a new window or tab",
+          "price": 6750,
+          "itemId": "920301734348",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "ASUS GeForce RTX 5090 32GB TUF OC GPU Graphics Card - BRAND NEW SEALED",
-          "price": 6500,
-          "itemId": "117577228494",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "Nvidia GeForce RTX 5090 Founder's Edition FE 32GB GDDR7 Graphics Card GPUOpens in a new window or tab",
+          "price": 6899,
+          "itemId": "227680829442",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "NEW!!! ZOTAC GAMING GeForce RTX 5090 AMP Extreme INFINITY 32GB GDDR7 RGB HDMI",
-          "price": 6900,
-          "itemId": "117489310808",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "Asus ROG Astral GeForce RTX 5090 32GB GDDR7 GPU - Black - PCIe 5.0 RGB - UsedOpens in a new window or tab",
+          "price": 6250,
+          "itemId": "920105651636",
+          "soldDate": "Sold  Dec 28, 2026"
         }
       ]
     },
@@ -536,47 +536,47 @@
       "id": "rtx-5080",
       "name": "NVIDIA GeForce RTX 5080",
       "vram": 16,
-      "currentPrice": 1810,
-      "sampleCount": 50,
-      "proposedPrice": 1825,
-      "priceLow": 1700,
-      "priceHigh": 2132,
-      "changePct": 0.8,
+      "currentPrice": 1825,
+      "sampleCount": 55,
+      "proposedPrice": 1760,
+      "priceLow": 1395,
+      "priceHigh": 2000,
+      "changePct": -3.6,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-05-24",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "50 sold listings (median $1825).",
+      "soldWindowStart": "2026-05-12",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "55 sold listings (median $1759.99).",
       "recentSamples": [
         {
-          "title": "MSI GeForce RTX 5080 16GB GDDR7 PCI Express 5.0 x16 ATX Graphics Card RTX 5080",
-          "price": 1729.99,
-          "itemId": "801029780024",
-          "soldDate": "Sold  Dec 16, 2026"
+          "title": "ASUS ROG Astral GeForce RTX 5080 16GB GDDR7 OC Edition Gaming Graphics Card . A2Opens in a new window or tab",
+          "price": 963,
+          "itemId": "920297107939",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "MSI GeForce RTX 5080 16GB Gaming Trio OC White",
-          "price": 2049,
-          "itemId": "138003518161",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "PNY NVIDIA GeForce RTX 5080 Epic-X RGB OC PCIe 5.0 Graphics Card 16GB GDDR7Opens in a new window or tab",
+          "price": 2299.99,
+          "itemId": "137945596193",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "** Nvidia GeForce RTX 5080 16GB GDDR7 Founders Edition Graphics Card **",
-          "price": 1825,
-          "itemId": "820480796817",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "ASUS PRIME RTX 5080 EVO OC 16GB GDDR7 PRIME-RTX5080-O16G-EVO GPU NEW SEALEDOpens in a new window or tab",
+          "price": 1987.46,
+          "itemId": "336927284264",
+          "soldDate": "Sold  Dec 6, 2026"
         },
         {
-          "title": "MSI GeForce RTX 5080 Inspire 3X OC 16GB GDDR7 Graphics Card G5080-16I3C",
-          "price": 1849.99,
-          "itemId": "128240970413",
-          "soldDate": "Sold  Dec 18, 2026"
+          "title": "ASUS TUF Gaming GeForce RTX 5080 BTF OC 16GB GDDR7 - NEW, SEALED, FAST SHIP!Opens in a new window or tab",
+          "price": 2048.47,
+          "itemId": "336932204954",
+          "soldDate": "Sold  Dec 25, 2026"
         },
         {
-          "title": "MSI Nvidia GeForce RTX 5080 Gaming Trio OC 16GB GDDR7 No Reserve",
-          "price": 1745,
-          "itemId": "860237967953",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "NEW ASUS The SFF-Ready Prime GeForce RTX 5080 16GB GDDR7 Graphics CardOpens in a new window or tab",
+          "price": 1339.99,
+          "itemId": "127890778214",
+          "soldDate": "Sold  Jun 5, 2026"
         }
       ]
     },
@@ -584,47 +584,47 @@
       "id": "rtx-5060-ti-16gb",
       "name": "NVIDIA GeForce RTX 5060 Ti 16GB",
       "vram": 16,
-      "currentPrice": 750,
+      "currentPrice": 770,
       "sampleCount": 59,
-      "proposedPrice": 770,
-      "priceLow": 685,
+      "proposedPrice": 750,
+      "priceLow": 605,
       "priceHigh": 850,
-      "changePct": 2.7,
+      "changePct": -2.6,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-11-16",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "59 sold listings (median $769.99).",
+      "soldWindowStart": "2026-05-31",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "59 sold listings (median $750).",
       "recentSamples": [
         {
-          "title": "Zotac Gaming RTX 5060 TI, 16GB, Used, Black, 3 Display Ports, 1 HDMI",
-          "price": 799,
-          "itemId": "128179906629",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "Gigabyte RTX 5060 Ti WindForce OC 16GB GDDR7 Graphics cardOpens in a new window or tab",
+          "price": 679.99,
+          "itemId": "820063381053",
+          "soldDate": "Sold  Sep 2, 2026"
         },
         {
-          "title": "PNY GeForce RTX 5060 Ti OC NVIDIA 16 GB - Perfect Condition - SHIPS TODAY!",
-          "price": 799,
-          "itemId": "840237921755",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "Gigabyte GeForce RTX 5060 Ti Windforce MAX OC 16GB GDDR7 PCIe 5.0Opens in a new window or tab",
+          "price": 629.99,
+          "itemId": "168954284103",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "New MSI GeForce RTX 5060 Ti SHADOW 2X OC 16GB GDDR7 Graphics Card G506T-16S2CP",
-          "price": 799.99,
-          "itemId": "287807213176",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "PNY GeForce RTX 5060 Ti 16GB ARGB OC Triple Fan Gaming Graphics CardOpens in a new window or tab",
+          "price": 930.87,
+          "itemId": "900107018177",
+          "soldDate": "Sold  Nov 27, 2026"
         },
         {
-          "title": "PNY NVIDIA GeForce RTX 5060 Ti 16GB – Dual Fan",
-          "price": 670,
-          "itemId": "900185111674",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "Prime 5060 TI 16GB OC (PRIME-RTX5060TI-O16G)Opens in a new window or tab",
+          "price": 750,
+          "itemId": "168953675357",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "Colorful iGame GeForce RTX 5060 Ti Mini 16GB GDDR7 OC Graphics Card",
-          "price": 1250,
-          "itemId": "820506439960",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "ASUS NVIDIA DUAL RTX 5060Ti 16GB GDDR7 OC Graphics CardOpens in a new window or tab",
+          "price": 749.99,
+          "itemId": "840255544275",
+          "soldDate": "Sold  Dec 28, 2026"
         }
       ]
     },
@@ -632,47 +632,47 @@
       "id": "rtx-pro-6000-blackwell",
       "name": "NVIDIA RTX PRO 6000 Blackwell (96GB)",
       "vram": 96,
-      "currentPrice": 15600,
+      "currentPrice": 15750,
       "sampleCount": 53,
-      "proposedPrice": 15750,
+      "proposedPrice": 15999,
       "priceLow": 14700,
-      "priceHigh": 17000,
-      "changePct": 1,
+      "priceHigh": 17300,
+      "changePct": 1.6,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-05-30",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "53 sold listings (median $15750).",
+      "soldWindowStart": "2026-08-11",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "53 sold listings (median $15999).",
       "recentSamples": [
         {
-          "title": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition 96GB Pure NVIDIA Lightly Used",
-          "price": 15999,
-          "itemId": "880219005093",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "PNY NVIDIA RTX PRO 6000 Blackwell Workstation Graphics Card 96GB GDDR7Opens in a new window or tab",
+          "price": 17000,
+          "itemId": "860271310441",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 Workstation Edition New OEM Packaging",
-          "price": 15750,
-          "itemId": "327516448165",
-          "soldDate": "Sold  Dec 19, 2026"
-        },
-        {
-          "title": "NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 Workstation Edition New Retail",
+          "title": "NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 Workstation Edition New RetailOpens in a new window or tab",
           "price": 16799.95,
           "itemId": "127272130232",
-          "soldDate": "Sold  Dec 18, 2026"
+          "soldDate": "Sold  Dec 27, 2026"
         },
         {
-          "title": "PNY NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 NEW Workstation Edition 600W PCIe 5",
-          "price": 16999,
-          "itemId": "267874650294",
-          "soldDate": "Sold  Dec 18, 2026"
+          "title": "Brand new! NVIDIA RTX PRO 6000 Blackwell Workstation 96GB GDDR7 ECC AI  GPUOpens in a new window or tab",
+          "price": 18000,
+          "itemId": "128196615026",
+          "soldDate": "Sold  Dec 25, 2026"
         },
         {
-          "title": "PNY NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 Workstation GPU - Lightly Used",
-          "price": 14800,
-          "itemId": "860240321457",
-          "soldDate": "Sold  Dec 18, 2026"
+          "title": "NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 Workstation Edition (LIGHTLY USED)Opens in a new window or tab",
+          "price": 15500,
+          "itemId": "377759567013",
+          "soldDate": "Sold  Dec 24, 2026"
+        },
+        {
+          "title": "PNY NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7 Dual Fan OEM Workstation GPUOpens in a new window or tab",
+          "price": 11163,
+          "itemId": "801077048500",
+          "soldDate": "Sold  Dec 24, 2026"
         }
       ]
     },
@@ -681,46 +681,46 @@
       "name": "Intel Arc Pro B60 24GB",
       "vram": 24,
       "currentPrice": 850,
-      "sampleCount": 38,
+      "sampleCount": 41,
       "proposedPrice": 850,
-      "priceLow": 680,
-      "priceHigh": 916,
+      "priceLow": 690,
+      "priceHigh": 900,
       "changePct": 0,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
       "soldWindowStart": "2026-09-30",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "38 sold listings (median $850).",
+      "soldWindowEnd": "2026-12-27",
+      "notes": "41 sold listings (median $850).",
       "recentSamples": [
         {
-          "title": "Sparkle Intel Arc Pro B60 24GB GDDR6 Blower SBP60W-24G PRO Video Graphics Card",
+          "title": "ASRock Creator Intel Arc B60 Pro 24GB GDDR6 PCIe HDMI/DP Multi-MonitorOpens in a new window or tab",
+          "price": 850,
+          "itemId": "820522294918",
+          "soldDate": "Sold  Dec 27, 2026"
+        },
+        {
+          "title": "Sparkle Intel Arc Pro B60 24GB GDDR6 Blower SBP60W-24G Video Graphics CardOpens in a new window or tab",
+          "price": 799.99,
+          "itemId": "128259031189",
+          "soldDate": "Sold  Dec 24, 2026"
+        },
+        {
+          "title": "ASRock B60 Intel Arc Pro B60 CT 24GB 192-bit GDDR6 PCI Express 5.0 x8 Graphics COpens in a new window or tab",
+          "price": 875,
+          "itemId": "138025022039",
+          "soldDate": "Sold  Dec 24, 2026"
+        },
+        {
+          "title": "ASRock B60 Intel Arc Pro B60 24GB GDDR6  PCIe 5.0 x8 Graphics CardOpens in a new window or tab",
+          "price": 898.32,
+          "itemId": "137947920180",
+          "soldDate": "Sold  Dec 24, 2026"
+        },
+        {
+          "title": "Sparkle Intel Arc Pro B60 24GB GDDR6 Blower SBP60W-24G PRO Video Graphics CardOpens in a new window or tab",
           "price": 799.99,
           "itemId": "128259031006",
           "soldDate": "Sold  Dec 21, 2026"
-        },
-        {
-          "title": "SPARKLE Intel Arc Pro B60 24GB GDDR6 Blower Style 192bit 4 Display Port",
-          "price": 625,
-          "itemId": "206781800154",
-          "soldDate": "Sold  Dec 20, 2026"
-        },
-        {
-          "title": "ARKN Intel Arc Pro B60 24GB GDDR6 PCI-E 5.0 Graphics Card Quad DP 8357-00128",
-          "price": 796,
-          "itemId": "138016707308",
-          "soldDate": "Sold  Dec 20, 2026"
-        },
-        {
-          "title": "ASRock Intel Arc Pro B60 Creator 24GB GDDR6 Blower Graphics Card 4x DisplayPort",
-          "price": 822.99,
-          "itemId": "147732633980",
-          "soldDate": "Sold  Dec 17, 2026"
-        },
-        {
-          "title": "ASRock Intel Arc Pro B60 Creator 24GB GDDR6 GPU NEW AI Workstation Blower",
-          "price": 770,
-          "itemId": "227654895631",
-          "soldDate": "Sold  Dec 16, 2026"
         }
       ]
     },
@@ -728,47 +728,47 @@
       "id": "radeon-ai-pro-r9700",
       "name": "AMD Radeon AI PRO R9700 32GB",
       "vram": 32,
-      "currentPrice": 1930,
+      "currentPrice": 1940,
       "sampleCount": 58,
-      "proposedPrice": 1940,
-      "priceLow": 1800,
+      "proposedPrice": 1950,
+      "priceLow": 1789,
       "priceHigh": 2200,
       "changePct": 0.5,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
       "soldWindowStart": "2026-05-25",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "58 sold listings (median $1940.27).",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "58 sold listings (median $1949.86).",
       "recentSamples": [
         {
-          "title": "ASUS Turbo Radeon AI PRO R9700 32GB GDDR6 PCIe 5.0 GPU",
-          "price": 1700,
-          "itemId": "227670648928",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "ASRock AMD Radeon AI PRO R9700 Creator 32GB GDDR6 GPU (R9700 CT) - UsedOpens in a new window or tab",
+          "price": 1800,
+          "itemId": "168952449834",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "Gigabyte AMD Radeon AI PRO R9700 32GB GDDR6 Workstation AI Graphics Card",
-          "price": 1999.99,
-          "itemId": "168916836362",
-          "soldDate": "Sold  Dec 19, 2026"
-        },
-        {
-          "title": "ASRock Creator Radeon AI PRO R9700 32GB GDDR6 PCI Express 5.0 x16 Graphics Card",
-          "price": 1900,
-          "itemId": "820397632590",
-          "soldDate": "Sold  Dec 17, 2026"
-        },
-        {
-          "title": "ASRock Creator Radeon AI PRO R9700 32GB (R9700 CT 32G)",
+          "title": "ASRock Creator Radeon AI PRO R9700 32GB GDDR6 R9700 CT 32G Blower PCIe 5.0 GPUOpens in a new window or tab",
           "price": 1850,
-          "itemId": "407438166308",
-          "soldDate": "Sold  Dec 16, 2026"
+          "itemId": "267873414196",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "XFX Radeon AI Pro R9700 32GB GDDR6 256-bit PCI Express 5.0 x16 Graphics Card, RX",
-          "price": 2198.99,
-          "itemId": "307325317934",
-          "soldDate": "Sold  Dec 16, 2026"
+          "title": "ASRock AMD Radeon AI PRO R9700 Creator 32GB GDDR6Opens in a new window or tab",
+          "price": 1775,
+          "itemId": "920302376276",
+          "soldDate": "Sold  Dec 28, 2026"
+        },
+        {
+          "title": "PowerColor Radeon AI Pro R9700 32GB GDDR4 Graphics Card R9700 32G-BOpens in a new window or tab",
+          "price": 1899.99,
+          "itemId": "820450168530",
+          "soldDate": "Sold  Dec 28, 2026"
+        },
+        {
+          "title": "XFX AMD Radeon AI Pro R9700 32GB GDDR6 RX-97XPROAIY Workstation Graphics CardOpens in a new window or tab",
+          "price": 1599.99,
+          "itemId": "127530887914",
+          "soldDate": "Sold  Jun 16, 2026"
         }
       ]
     },
@@ -777,46 +777,46 @@
       "name": "AMD Ryzen AI Max+ 395 Mini PC (128GB)",
       "vram": 128,
       "currentPrice": 3200,
-      "sampleCount": 44,
+      "sampleCount": 50,
       "proposedPrice": 3200,
-      "priceLow": 2799,
+      "priceLow": 2850,
       "priceHigh": 3500,
       "changePct": 0,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-08-28",
-      "soldWindowEnd": "2026-12-20",
-      "notes": "44 sold listings (median $3200).",
+      "soldWindowStart": "2026-09-30",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "50 sold listings (median $3200).",
       "recentSamples": [
         {
-          "title": "GMKtec EVO-X2 AI Mini PC AMD Ryzen AI Max+ 395 128GB LPDDR5X RAM 2TB SSD 126TOPS",
-          "price": 3876.99,
-          "itemId": "358472814656",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "GMKTEC EVO-X2 MINI PC RYZEN AI MAX+ 395 128GB LPDDR5X 2TB-4TB shipping insuranceOpens in a new window or tab",
+          "price": 3500,
+          "itemId": "900184681121",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "Bosgame M5 Ryzen AI Max+ 395 128GB LPDDR5X 2TB NVMe SSD Mini PC - 1yr Warranty",
-          "price": 3299.95,
-          "itemId": "206780180537",
-          "soldDate": "Sold  Dec 20, 2026"
-        },
-        {
-          "title": "GMKtec EVO-X2 Mini PC 128GB RAM 1TB SSD AMD Ryzen AI Max+ 395 Wi‑Fi 7 Silver",
-          "price": 2999.99,
-          "itemId": "407444334200",
-          "soldDate": "Sold  Dec 19, 2026"
-        },
-        {
-          "title": "MINISFORUM MS-S1 MAX Mini AI PC 128GB RAM 2TB SSD AMD Ryzen AI Max+ 395",
+          "title": "MINISFORUM MS-S1 MAX Mini AI PC 128GB RAM 2TB SSD AMD Ryzen AI Max+ 395Opens in a new window or tab",
           "price": 3464.1,
           "itemId": "377660094236",
-          "soldDate": "Sold  Dec 19, 2026"
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "GMKtec EVO-X2 AI Mini PC AMD Ryzen AI Max+ 395 128GB RAM 2TB SSD",
-          "price": 2900,
-          "itemId": "820490748450",
-          "soldDate": "Sold  Dec 19, 2026"
+          "title": "GMKtec EVO X2 AMD Ryzen Max+ 395 128GB LPDDR5X RAM 2TB SSD 126 TOPS AI Mini PCOpens in a new window or tab",
+          "price": 2850,
+          "itemId": "801090595791",
+          "soldDate": "Sold  Dec 27, 2026"
+        },
+        {
+          "title": "GMKtec EVO-X3 Mini PC AMD Ryzen AI Max+ 395 128GB LPDDR5X RAM 2TB SSD OCuLinkOpens in a new window or tab",
+          "price": 4027.99,
+          "itemId": "820061029264",
+          "soldDate": "Sold  Dec 27, 2026"
+        },
+        {
+          "title": "Bosgame M5 Ryzen AI Max+ 395 128GB 2TB Mini PC | Strix Halo | Tested WorkingOpens in a new window or tab",
+          "price": 3199,
+          "itemId": "298743359001",
+          "soldDate": "Sold  Dec 25, 2026"
         }
       ]
     },
@@ -824,47 +824,47 @@
       "id": "dgx-spark",
       "name": "NVIDIA DGX Spark (128GB system)",
       "vram": 128,
-      "currentPrice": 6299,
-      "sampleCount": 40,
-      "proposedPrice": 6320,
-      "priceLow": 6150,
-      "priceHigh": 6887,
-      "changePct": 0.3,
+      "currentPrice": 6320,
+      "sampleCount": 42,
+      "proposedPrice": 6450,
+      "priceLow": 6200,
+      "priceHigh": 6850,
+      "changePct": 2.1,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
       "soldWindowStart": "2026-11-16",
-      "soldWindowEnd": "2026-12-20",
-      "notes": "40 sold listings (median $6320).",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "42 sold listings (median $6450).",
       "recentSamples": [
         {
-          "title": "NVIDIA DGX Spark Founders Edition GB10 AI Supercomputer 128GB RAM 4TB SSD",
-          "price": 6499.99,
-          "itemId": "407433816282",
-          "soldDate": "Sold  Dec 15, 2026"
+          "title": "NVIDIA DGX Spark 128GB Memory 4TB SSD GB10 - GENTLY USED w/ WARRANTYOpens in a new window or tab",
+          "price": 6500,
+          "itemId": "307326952736",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "NVIDIA DGX Spark Founders Edition GB10 Grace Blackwell 128GB LPDDR5X 4TB SSD",
-          "price": 6300,
-          "itemId": "307316624477",
-          "soldDate": "Sold  Dec 20, 2026"
+          "title": "NVIDIA DGX Spark GB10 Grace Blackwell 128GB 4TB SSD AI WorkstationOpens in a new window or tab",
+          "price": 6650,
+          "itemId": "407460180419",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "NVIDIA DGX Spark Founders GB10 Grace Blackwell 128GB LPDDR5X 4TB - Excellent",
-          "price": 6449,
-          "itemId": "206737458169",
-          "soldDate": "Sold  Dec 19, 2026"
+          "title": "NVIDIA DGX Spark Founders Edition GB10 128GB 4TB Personal AI SupercomputerOpens in a new window or tab",
+          "price": 6550,
+          "itemId": "920286563106",
+          "soldDate": "Sold  Dec 24, 2026"
         },
         {
-          "title": "NVIDIA DGX Spark Founders GB10 Grace Blackwell 128GB LPDDR5X 4TB - Excellent",
-          "price": 6499,
-          "itemId": "206773811913",
-          "soldDate": "Sold  Dec 19, 2026"
+          "title": "NVIDIA DGX Spark GB10 128GB Unified Memory 4TB NVMe SSD AI WorkstationOpens in a new window or tab",
+          "price": 6599,
+          "itemId": "900190731198",
+          "soldDate": "Sold  Dec 24, 2026"
         },
         {
-          "title": "NVIDIA DGX Spark Founders Edition GB10 Grace Blackwell 128GB LPDDR5X 4TB NVMe 34",
-          "price": 6440,
-          "itemId": "900176169795",
-          "soldDate": "Sold  Dec 19, 2026"
+          "title": "NVIDIA DGX Spark GB10 Grace Blackwell Superchip 128GB LPDDR5x NVMe M.2Opens in a new window or tab",
+          "price": 6750,
+          "itemId": "860195325694",
+          "soldDate": "Sold  Dec 24, 2026"
         }
       ]
     },
@@ -872,59 +872,59 @@
       "id": "mac-studio-m3-ultra",
       "name": "Apple Mac Studio M3 Ultra (96GB)",
       "vram": 96,
-      "currentPrice": 4400,
+      "currentPrice": 4350,
       "sampleCount": 58,
-      "proposedPrice": 4350,
-      "priceLow": 3950,
+      "proposedPrice": 4360,
+      "priceLow": 4021,
       "priceHigh": 5000,
-      "changePct": -1.1,
+      "changePct": 0.2,
       "status": "APPROVED",
       "source": "REAL_EBAY_SOLD",
-      "soldWindowStart": "2026-05-28",
-      "soldWindowEnd": "2026-12-21",
-      "notes": "58 sold listings (median $4349.99).",
+      "soldWindowStart": "2026-05-30",
+      "soldWindowEnd": "2026-12-28",
+      "notes": "58 sold listings (median $4360).",
       "recentSamples": [
         {
-          "title": "Apple Mac Studio M3 Ultra 2025 60-Core GPU 96GB RAM 1TB SSD MU973LL/A Near Mint",
-          "price": 4149,
-          "itemId": "257906139835",
-          "soldDate": "Sold  Dec 21, 2026"
+          "title": "Apple Mac Studio | M3 Ultra | 96GB | 1TB | 28 Core CPU | 60 Core GPU | DesktopOpens in a new window or tab",
+          "price": 4360,
+          "itemId": "940053715325",
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "Apple Mac Studio M3 Ultra 2025 60-Core GPU 96GB RAM 1TB SSD MU973LL/A Near Mint",
-          "price": 4149,
-          "itemId": "257898349410",
-          "soldDate": "Sold  Dec 19, 2026"
-        },
-        {
-          "title": "Apple Mac Studio M3 Ultra 28C/60C 96GB 1TB Apple Certified 1 Year Warranty",
-          "price": 5099.95,
-          "itemId": "168416337484",
-          "soldDate": "Sold  Aug 28, 2026"
-        },
-        {
-          "title": "Mac Studio Silver 2025 M3 Ultra 28-Core CPU 60-Core GPU 96GB Ram 1 TB Good",
+          "title": "Mac Studio Silver 2025 M3 Ultra 28-Core CPU 60-Core GPU 96GB Ram 1 TB GoodOpens in a new window or tab",
           "price": 4246,
           "itemId": "227607944220",
-          "soldDate": "Sold  Dec 16, 2026"
+          "soldDate": "Sold  Dec 28, 2026"
         },
         {
-          "title": "Apple Mac Studio | M3 Ultra | 96GB | 1TB | 28 Core CPU | 60 Core GPU | Desktop",
-          "price": 4290,
-          "itemId": "960242790844",
-          "soldDate": "Sold  Dec 15, 2026"
+          "title": "Mac Studio M3 Ultra w/ 28-Core CPU 60-Core GPU 96GB Unified Memory 1TB SSDOpens in a new window or tab",
+          "price": 4599.95,
+          "itemId": "940179259016",
+          "soldDate": "Sold  Dec 27, 2026"
+        },
+        {
+          "title": "Apple Mac Studio 2025 A3389 M3 Ultra 28 Core CPU 96GB RAM 4TB SSD ExcellentOpens in a new window or tab",
+          "price": 4799.95,
+          "itemId": "900194703481",
+          "soldDate": "Sold  Dec 25, 2026"
+        },
+        {
+          "title": "Mac Studio M3 Ultra 32C CPU/80C GPU, 96GB RAM, 1TB SSD, G1CE1LL/A, SealedOpens in a new window or tab",
+          "price": 6499.99,
+          "itemId": "327229655450",
+          "soldDate": "Sold  Jun 26, 2026"
         }
       ]
     }
   ],
-  "appliedAt": "2026-12-22T06:23:23.277Z",
+  "appliedAt": "2026-12-29T02:07:57.474Z",
   "appliedCards": [
     {
       "id": "rtx-3090",
       "name": "NVIDIA GeForce RTX 3090",
-      "oldPrice": 800,
+      "oldPrice": 860,
       "newPrice": 860,
-      "diff": 60,
+      "diff": 0,
       "pricePerGb": 35.83
     },
     {
@@ -938,10 +938,10 @@
     {
       "id": "rx-7900-xtx",
       "name": "AMD Radeon RX 7900 XTX",
-      "oldPrice": 1249,
-      "newPrice": 999,
-      "diff": -250,
-      "pricePerGb": 41.63
+      "oldPrice": 999,
+      "newPrice": 1200,
+      "diff": 201,
+      "pricePerGb": 50
     },
     {
       "id": "rtx-4060-ti-16gb",
@@ -962,74 +962,74 @@
     {
       "id": "tesla-p40",
       "name": "NVIDIA Tesla P40 24GB",
-      "oldPrice": 295,
-      "newPrice": 311,
-      "diff": 16,
-      "pricePerGb": 12.96
+      "oldPrice": 311,
+      "newPrice": 329,
+      "diff": 18,
+      "pricePerGb": 13.71
     },
     {
       "id": "rtx-4080-super",
       "name": "NVIDIA GeForce RTX 4080 Super 16GB",
-      "oldPrice": 1299,
-      "newPrice": 1300,
-      "diff": 1,
-      "pricePerGb": 81.25
+      "oldPrice": 1300,
+      "newPrice": 1250,
+      "diff": -50,
+      "pricePerGb": 78.13
     },
     {
       "id": "rtx-3080-10gb",
       "name": "NVIDIA GeForce RTX 3080 10GB",
-      "oldPrice": 450,
-      "newPrice": 449,
-      "diff": -1,
-      "pricePerGb": 44.9
+      "oldPrice": 449,
+      "newPrice": 460,
+      "diff": 11,
+      "pricePerGb": 46
     },
     {
       "id": "rtx-a5000",
       "name": "NVIDIA RTX A5000 24GB",
       "oldPrice": 2200,
-      "newPrice": 2200,
-      "diff": 0,
-      "pricePerGb": 91.67
+      "newPrice": 2199,
+      "diff": -1,
+      "pricePerGb": 91.63
     },
     {
       "id": "mac-studio-m2-ultra",
       "name": "Apple Mac Studio M2 Ultra (64GB, used)",
-      "oldPrice": 3100,
+      "oldPrice": 3065,
       "newPrice": 3065,
-      "diff": -35,
+      "diff": 0,
       "pricePerGb": 47.89
     },
     {
       "id": "rtx-5090",
       "name": "NVIDIA GeForce RTX 5090",
       "oldPrice": 6800,
-      "newPrice": 6800,
-      "diff": 0,
-      "pricePerGb": 212.5
+      "newPrice": 6750,
+      "diff": -50,
+      "pricePerGb": 210.94
     },
     {
       "id": "rtx-5080",
       "name": "NVIDIA GeForce RTX 5080",
-      "oldPrice": 1810,
-      "newPrice": 1825,
-      "diff": 15,
-      "pricePerGb": 114.06
+      "oldPrice": 1825,
+      "newPrice": 1760,
+      "diff": -65,
+      "pricePerGb": 110
     },
     {
       "id": "rtx-5060-ti-16gb",
       "name": "NVIDIA GeForce RTX 5060 Ti 16GB",
-      "oldPrice": 750,
-      "newPrice": 770,
-      "diff": 20,
-      "pricePerGb": 48.13
+      "oldPrice": 770,
+      "newPrice": 750,
+      "diff": -20,
+      "pricePerGb": 46.88
     },
     {
       "id": "rtx-pro-6000-blackwell",
       "name": "NVIDIA RTX PRO 6000 Blackwell (96GB)",
-      "oldPrice": 15600,
-      "newPrice": 15750,
-      "diff": 150,
-      "pricePerGb": 164.06
+      "oldPrice": 15750,
+      "newPrice": 15999,
+      "diff": 249,
+      "pricePerGb": 166.66
     },
     {
       "id": "arc-pro-b60",
@@ -1042,10 +1042,10 @@
     {
       "id": "radeon-ai-pro-r9700",
       "name": "AMD Radeon AI PRO R9700 32GB",
-      "oldPrice": 1930,
-      "newPrice": 1940,
+      "oldPrice": 1940,
+      "newPrice": 1950,
       "diff": 10,
-      "pricePerGb": 60.63
+      "pricePerGb": 60.94
     },
     {
       "id": "strix-halo-128gb",
@@ -1058,18 +1058,18 @@
     {
       "id": "dgx-spark",
       "name": "NVIDIA DGX Spark (128GB system)",
-      "oldPrice": 6299,
-      "newPrice": 6320,
-      "diff": 21,
-      "pricePerGb": 49.38
+      "oldPrice": 6320,
+      "newPrice": 6450,
+      "diff": 130,
+      "pricePerGb": 50.39
     },
     {
       "id": "mac-studio-m3-ultra",
       "name": "Apple Mac Studio M3 Ultra (96GB)",
-      "oldPrice": 4400,
-      "newPrice": 4350,
-      "diff": -50,
-      "pricePerGb": 45.31
+      "oldPrice": 4350,
+      "newPrice": 4360,
+      "diff": 10,
+      "pricePerGb": 45.42
     }
   ]
 }

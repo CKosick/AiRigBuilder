@@ -57,7 +57,7 @@ describe('GPU Price Badges (/api/badge/:gpuId and /badges)', () => {
     const resQuery = createMockRes();
     handler({ method: 'GET', url: '/api/badge/rtx-5090', query: { gpuId: 'rtx-5090' } }, resQuery);
     assert.equal(resQuery.statusCode, 200);
-    assert.ok(resQuery.body.includes('$6,800'));
+    assert.ok(resQuery.body.includes('$6,750'));
 
     // HEAD request
     const resHead = createMockRes();
