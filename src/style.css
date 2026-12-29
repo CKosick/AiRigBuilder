@@ -3005,18 +3005,24 @@ input[type="range"]::-moz-range-thumb {
     position: static;
   }
 
-  /* Ticker: the two headline items, wrapped instead of scrolled */
+  /* Ticker: single line with ellipsis instead of wrapping */
   .market-ticker {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    white-space: normal;
-    overflow-x: visible;
-    gap: 0.15rem 0.75rem;
-    padding: 4px 1rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 5px 1rem;
     font-size: 0.74rem;
+    line-height: 1.4;
   }
   .ticker-item {
-    flex-wrap: wrap;
+    display: inline;
+  }
+  .ticker-item + .ticker-item {
+    margin-left: 0.75rem;
+  }
+  .ticker-item > span + span {
+    margin-left: 0.3rem;
   }
   .ticker-item:nth-child(n + 3) {
     display: none;
