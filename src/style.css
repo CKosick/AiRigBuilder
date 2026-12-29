@@ -1939,6 +1939,11 @@ input[type="range"]::-moz-range-thumb {
   color: var(--warn-text);
 }
 
+.trend-flat {
+  background: var(--neutral-bg);
+  color: var(--text-muted);
+}
+
 .trend-na {
   background: var(--neutral-bg);
   color: var(--text-dim);
@@ -2506,6 +2511,7 @@ input[type="range"]::-moz-range-thumb {
 .ticker-trend { font-weight: 600; font-family: var(--font-mono); }
 .ticker-trend.is-up { color: var(--warn-text); }
 .ticker-trend.is-down { color: var(--accent-text); }
+.ticker-trend.is-flat { color: var(--text-muted); }
 .ticker-good { color: var(--accent-text); }
 
 /* Footer */
@@ -4560,6 +4566,10 @@ input[type="range"]::-moz-range-thumb {
 .market-snapshot-move.is-down,
 .market-snapshot-unit {
   color: var(--accent-text);
+}
+
+.market-snapshot-move.is-flat {
+  color: var(--text-muted);
 }
 
 @media (max-width: 900px) {

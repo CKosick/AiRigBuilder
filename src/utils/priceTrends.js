@@ -20,12 +20,26 @@ export function priceObservations(auditLog, gpuId) {
   return [...byDay.values()];
 }
 
+/**
+ * True when an audit-log update represents a held or NO_DATA carry-forward rather than a
+ * freshly scraped price. Legacy entries without status/source/sampleCount remain valid.
+ */
+export function isHeldObservation(update) {
+  if (!update) return true;
+  if (update.held === true) return true;
+  if (typeof update.status === 'string' && update.status !== 'APPROVED') return true;
+  if (update.source === 'NO_DATA') return true;
+  if (typeof update.sampleCount === 'number' && update.sampleCount === 0) return true;
+  return false;
+}
+
 function allObservations(auditLog, gpuId) {
   const points = [];
   for (const run of auditLog || []) {
     const at = Date.parse(run.appliedAt);
     if (Number.isNaN(at)) continue;
     for (const u of run.updates || []) {
+      if (isHeldObservation(u)) continue;
       if (u.id === gpuId && typeof u.newPrice === 'number') points.push({ at, price: u.newPrice });
     }
   }
@@ -60,9 +74,12 @@ export function computePriceTrends(auditLog, gpuId, currentPrice) {
 
 /** Trend badge HTML for the tracker and GPU pages; empty when the trend is unavailable. */
 export function trendBadgeHtml(pct) {
-  if (typeof pct !== 'number' || Number.isNaN(pct)) {
+  if (typeof pct !== 'number' || !Number.isFinite(pct)) {
     return '';
   }
-  const down = pct <= 0;
+  if (pct === 0) {
+    return '<span class="trend-badge trend-flat">No change</span>';
+  }
+  const down = pct < 0;
   return `<span class="trend-badge ${down ? 'trend-down' : 'trend-up'}">${down ? '▼' : '▲'} ${Math.abs(pct)}%</span>`;
 }
