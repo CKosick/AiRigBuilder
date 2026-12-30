@@ -10,9 +10,9 @@ import { renderShell } from '../src/components/shell.js';
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('Cmd+K Quick Switcher Index Integrity', () => {
-  it('builds exactly 132 entries across all 7 catalog types', () => {
+  it('builds exactly 134 entries across all 8 catalog types', () => {
     const index = buildSearchIndex();
-    assert.equal(index.length, 132, 'index length must be 70 + 19 + 12 + 18 + 7 + 1 + 5 = 132');
+    assert.equal(index.length, 134, 'index length must be 70 + 19 + 12 + 18 + 7 + 1 + 2 + 5 = 134');
 
     const counts = {
       Model: 0,
@@ -21,6 +21,7 @@ describe('Cmd+K Quick Switcher Index Integrity', () => {
       'Best GPU': 0,
       'VRAM Guide': 0,
       Badge: 0,
+      Info: 0,
       Section: 0
     };
 
@@ -38,6 +39,7 @@ describe('Cmd+K Quick Switcher Index Integrity', () => {
     assert.equal(counts['Best GPU'], 18, '18 best-GPU pages');
     assert.equal(counts['VRAM Guide'], 7, '7 VRAM guide pages');
     assert.equal(counts.Badge, 1, '1 price badges page');
+    assert.equal(counts.Info, 2, '2 site info pages (/about, /privacy)');
     assert.equal(counts.Section, 5, '5 sections');
   });
 
@@ -185,6 +187,13 @@ describe('Cmd+K Matching Known Answers & Ranking', () => {
     const src = fs.readFileSync(path.join(ROOT_DIR, 'src', 'components', 'commandPalette.js'), 'utf-8');
     assert.ok(!src.includes('98 entries'), 'no stale 98 entries comment');
     assert.ok(!src.includes('56 models'), 'no stale 56 models comment');
+  });
+
+  it('surfaces /privacy and /about in search results', () => {
+    const privacyResults = searchEntries('privacy', index);
+    assert.ok(privacyResults.some(r => r.path === '/privacy'), 'privacy query finds /privacy');
+    const aboutResults = searchEntries('about', index);
+    assert.ok(aboutResults.some(r => r.path === '/about'), 'about query finds /about');
   });
 });
 

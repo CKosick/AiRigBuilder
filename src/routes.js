@@ -32,6 +32,7 @@ export { vramPath } from './data/vramBudgets.js';
 export const tabViewFor = (route) => {
   if (route.view === 'gpu' || route.view === 'compare' || route.view === 'badges') return 'tracker';
   if (route.view === 'best-gpu' || route.view === 'vram') return 'builds';
+  if (route.view === 'privacy' || route.view === 'about') return 'guide';
   return route.view;
 };
 
@@ -53,6 +54,10 @@ export function parseRoute(pathname) {
   if (p === '/builds') return { view: 'builds', path: p, index: true };
 
   if (p === '/badges') return { view: 'badges', path: p };
+
+  if (p === '/about') return { view: 'about', path: p };
+
+  if (p === '/privacy') return { view: 'privacy', path: p };
 
   const section = SECTIONS.find(s => s.path === p);
   if (section) return { view: section.view, path: p };
@@ -99,6 +104,8 @@ export function allRoutes() {
     parseRoute('/'),
     ...SECTIONS.map(s => parseRoute(s.path)),
     parseRoute('/badges'),
+    parseRoute('/about'),
+    parseRoute('/privacy'),
     ...GPUS_DATA.map(g => parseRoute(gpuPath(g.id))),
     ...MODELS_DATA.filter(m => BUILDS_DATA[m.id]).map(m => parseRoute(`/builds/${m.id}`)),
     ...COMPARISON_PAIRS.map(([a, b]) => parseRoute(comparePath(a, b))),
@@ -224,6 +231,18 @@ export function pageMeta(route) {
       description: `Embed live SVG used GPU price badges for all ${GPUS_DATA.length} tracked cards in READMEs and websites, linking to real-time price history.`
     };
     crumbs.push({ name: 'GPU Price Tracker', path: '/tracker' }, { name: 'Price Badges', path: '/badges' });
+  } else if (route.view === 'about') {
+    meta = {
+      title: formatPageTitle('About AiRigBuilder & Price Methodology'),
+      description: 'Who runs AiRigBuilder, how weekly used GPU prices are collected from sold eBay listings, how to report a wrong price, and how to reach us.'
+    };
+    crumbs.push({ name: 'About', path: '/about' });
+  } else if (route.view === 'privacy') {
+    meta = {
+      title: formatPageTitle('Privacy Policy & Affiliate Disclosure'),
+      description: 'How AiRigBuilder handles price-alert emails, anonymous click counters, Upstash, Resend, Vercel, unsubscribes, data deletion, and affiliate links.'
+    };
+    crumbs.push({ name: 'Privacy Policy', path: '/privacy' });
   }
 
   return {

@@ -193,6 +193,7 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
               </button>
             </div>
           </form>
+          <p class="alert-privacy-note">We only use your email to confirm and send this one-time alert. Read our <a href="/privacy">Privacy Policy</a>.</p>
           <div class="alert-status-msg" id="alert-status-msg" role="status" aria-live="polite" hidden></div>
         </div>
       </div>
@@ -231,6 +232,7 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
               <div>
                 <strong class="modal-alert-title">${icon('bell')}Price Drop Notification</strong>
                 <span class="modal-alert-desc" id="modal-alert-desc">Alert me when this GPU drops below target price</span>
+                <a href="/privacy" class="modal-privacy-link">Privacy Policy</a>
               </div>
               <div class="modal-alert-controls">
                 <div class="modal-price-field">
@@ -420,6 +422,13 @@ export function createPriceTracker(container) {
           btnSaveAlert.disabled = false;
           btnSaveAlert.textContent = 'Set Alert';
         }
+      });
+    }
+
+    const modalPrivacyLink = container.querySelector('.modal-privacy-link');
+    if (modalPrivacyLink) {
+      modalPrivacyLink.addEventListener('click', () => {
+        closeHistoryModal();
       });
     }
   }
