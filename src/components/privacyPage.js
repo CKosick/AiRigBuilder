@@ -71,7 +71,7 @@ export function renderPrivacyPageHtml() {
           <ul class="info-list">
             <li><strong>Amazon Associates:</strong> As an Amazon Associate, AiRigBuilder earns from qualifying purchases.</li>
             <li><strong>eBay Partner Network:</strong> Outbound eBay links use eBay Partner Network attribution to help fund weekly hardware tracking.</li>
-            <li><strong>Other referral partners:</strong> Links to B&amp;H Photo, RunPod, and Vast.ai may also carry referral attribution.</li>
+            <li><strong>Other referral partners:</strong> Links to RunPod and Vast.ai may also carry referral attribution.</li>
           </ul>
           <p>
             Affiliate relationships do not change how we calculate tracked GPU prices or hardware fit math. See <a href="/about">About AiRigBuilder</a> for our pricing methodology.
