@@ -21,6 +21,8 @@ import { createCommandPalette } from './components/commandPalette.js';
 import { renderHomeFaqHtml } from './components/homeFaq.js';
 import { renderHomeHeroHtml } from './components/homeHero.js';
 import { renderHomeMarketSnapshotHtml } from './components/homeMarketSnapshot.js';
+import { renderAboutPageHtml } from './components/aboutPage.js';
+import { renderPrivacyPageHtml } from './components/privacyPage.js';
 import { parseRoute, legacyHashRoute, pageMeta, tabViewFor, buildPath, SECTIONS, DEFAULT_MODEL_ID } from './routes.js';
 import { initOutboundClickTracking } from './utils/clickTracker.js';
 import { syncEbayLinksInRoot } from './config/affiliates.js';
@@ -59,6 +61,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const bestGpuRoot = document.getElementById('best-gpu-root');
   const vramRoot = document.getElementById('vram-root');
   const badgesRoot = document.getElementById('badges-root');
+  const guideRoot = document.getElementById('guide-root');
+  const aboutRoot = document.getElementById('about-root');
+  const privacyRoot = document.getElementById('privacy-root');
 
   // Initialize Subcomponents
   let breakEvenController = null;
@@ -123,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     route.view === 'calculator' ? calcInitialFromSearch(window.location.search) : {}
   );
   createPriceTracker(trackerRoot);
-  createHardwareGuide(viewGuide);
+  createHardwareGuide(guideRoot || viewGuide);
   createRigPlayground(viewPlayground);
   createBuildsIndex(buildsIndexRoot);
   const gpuDetailController = createGpuDetail(gpuDetailRoot);
@@ -187,10 +192,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const isBadges = next.view === 'badges';
     const isBestGpu = next.view === 'best-gpu';
     const isVram = next.view === 'vram';
+    const isAbout = next.view === 'about';
+    const isPrivacy = next.view === 'privacy';
     trackerRoot.hidden = isGpu || isCompare || isBadges;
     gpuDetailRoot.hidden = !isGpu;
     compareRoot.hidden = !isCompare;
     if (badgesRoot) badgesRoot.hidden = !isBadges;
+    if (guideRoot) guideRoot.hidden = isAbout || isPrivacy;
+    if (aboutRoot) {
+      if (isAbout && !aboutRoot.firstElementChild) aboutRoot.innerHTML = renderAboutPageHtml();
+      aboutRoot.hidden = !isAbout;
+    }
+    if (privacyRoot) {
+      if (isPrivacy && !privacyRoot.firstElementChild) privacyRoot.innerHTML = renderPrivacyPageHtml();
+      privacyRoot.hidden = !isPrivacy;
+    }
     if (isGpu) gpuDetailController.show(next.gpuId);
     else gpuDetailController.hide();
     if (isCompare) compareController.show(next.gpuIdA, next.gpuIdB);

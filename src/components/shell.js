@@ -51,6 +51,8 @@ export function renderShell(route, panels = {}) {
   const isBadges = route.view === 'badges';
   const isBestGpu = route.view === 'best-gpu';
   const isVram = route.view === 'vram';
+  const isAbout = route.view === 'about';
+  const isPrivacy = route.view === 'privacy';
   const isBuildsIndex = Boolean(route.index);
 
   const tabs = SECTIONS.map(s => {
@@ -144,7 +146,7 @@ export function renderShell(route, panels = {}) {
       ${panel('playground', panels.playground || '')}
       ${panel('calculator', panels.calculator || '')}
       ${panel('tracker', `<div id="tracker-root"${isGpu || isCompare || isBadges ? ' hidden' : ''}>${panels.tracker || ''}</div><div id="gpu-detail-root"${isGpu ? '' : ' hidden'}>${panels.gpu || ''}</div><div id="compare-root"${isCompare ? '' : ' hidden'}>${panels.compare || ''}</div><div id="badges-root"${isBadges ? '' : ' hidden'}>${panels.badges || ''}</div>`)}
-      ${panel('guide', panels.guide || '')}
+      ${panel('guide', `<div id="guide-root"${isAbout || isPrivacy ? ' hidden' : ''}>${panels.guide || ''}</div><div id="about-root"${isAbout ? '' : ' hidden'}>${panels.about || ''}</div><div id="privacy-root"${isPrivacy ? '' : ' hidden'}>${panels.privacy || ''}</div>`)}
     </main>
 
     <!-- Footer -->
@@ -163,6 +165,8 @@ export function renderShell(route, panels = {}) {
           <a href="/tracker" class="footer-link">GPU Tracker</a>
           <a href="/badges" class="footer-link">Price Badges</a>
           <a href="/guide" class="footer-link">Hardware Gotchas</a>
+          <a href="/about" class="footer-link">About</a>
+          <a href="/privacy" class="footer-link">Privacy</a>
         </nav>
       </div>
       <details class="footer-directory">

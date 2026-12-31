@@ -15,6 +15,8 @@ import { renderGpuComparisonHtml } from '../src/components/gpuComparison.js';
 import { renderBestGpuHtml, evaluateBestGpu } from '../src/components/bestGpu.js';
 import { renderVramGuideHtml } from '../src/components/vramGuide.js';
 import { renderPriceBadgesHtml } from '../src/components/priceBadges.js';
+import { renderPrivacyPageHtml } from '../src/components/privacyPage.js';
+import { renderAboutPageHtml } from '../src/components/aboutPage.js';
 import { GPUS_DATA, GPUS_UPDATED_AT } from '../src/data/gpus.js';
 import { MODELS_DATA } from '../src/data/models.js';
 import { homeFaq, gpuSummary } from '../src/utils/siteFacts.js';
@@ -41,6 +43,8 @@ function panelsFor(route) {
     case 'best-gpu': return { bestGpu: renderBestGpuHtml(route.modelId) };
     case 'vram': return { vram: renderVramGuideHtml(route.vramGb) };
     case 'badges': return { badges: renderPriceBadgesHtml() };
+    case 'about': return { about: renderAboutPageHtml() };
+    case 'privacy': return { privacy: renderPrivacyPageHtml() };
     default: return {};
   }
 }
@@ -261,7 +265,7 @@ export function renderNotFound(template) {
   </div>`, '<div id="app"></div>');
 }
 
-const SITEMAP_HINTS = { home: ['daily', '1.0'], tracker: ['daily', '0.9'], gpu: ['weekly', '0.8'], builds: ['weekly', '0.9'], playground: ['weekly', '0.9'], calculator: ['weekly', '0.9'], guide: ['monthly', '0.8'], buildSheet: ['weekly', '0.7'], compare: ['weekly', '0.8'], 'best-gpu': ['weekly', '0.8'], vram: ['weekly', '0.8'], badges: ['weekly', '0.7'] };
+const SITEMAP_HINTS = { home: ['daily', '1.0'], tracker: ['daily', '0.9'], gpu: ['weekly', '0.8'], builds: ['weekly', '0.9'], playground: ['weekly', '0.9'], calculator: ['weekly', '0.9'], guide: ['monthly', '0.8'], buildSheet: ['weekly', '0.7'], compare: ['weekly', '0.8'], 'best-gpu': ['weekly', '0.8'], vram: ['weekly', '0.8'], badges: ['weekly', '0.7'], about: ['monthly', '0.6'], privacy: ['monthly', '0.5'] };
 
 /** sitemap.xml listing every canonical URL; lastmod is the last weekly price update. */
 export function renderSitemap(routes = allRoutes().filter(isCanonical)) {

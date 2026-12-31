@@ -94,7 +94,23 @@ export function buildSearchIndex() {
     type: 'Badge'
   });
 
-  // 7. Sections
+  // 7. Site Info (About / Privacy)
+  entries.push({
+    id: 'about',
+    name: 'About AiRigBuilder',
+    fullName: 'About AiRigBuilder, Price Methodology & Contact (/about)',
+    path: '/about',
+    type: 'Info'
+  });
+  entries.push({
+    id: 'privacy',
+    name: 'Privacy Policy & Affiliate Disclosure',
+    fullName: 'Privacy Policy, Data Deletion & Affiliate Disclosure (/privacy)',
+    path: '/privacy',
+    type: 'Info'
+  });
+
+  // 8. Sections
   for (const section of SECTIONS) {
     entries.push({
       id: section.view,
