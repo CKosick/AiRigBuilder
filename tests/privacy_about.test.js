@@ -23,6 +23,7 @@ describe('/privacy and /about pages', () => {
       'target price',
       'merchant name and GPU or product identifier only',
       'IP address',
+      'Visitor IP addresses are processed temporarily in Upstash to prevent alert sign-up abuse and are not stored in the click counters.',
       'user agent',
       'Upstash',
       'Resend',

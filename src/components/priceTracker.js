@@ -16,6 +16,12 @@ import { icon } from './icons.js';
 
 export const MAX_ALERT_TARGET_PRICE = 25000;
 
+export function suggestedAlertTargetPrice(gpuOrPrice) {
+  const price = typeof gpuOrPrice === 'number' ? gpuOrPrice : Number(gpuOrPrice?.usedStreetPrice);
+  if (!Number.isFinite(price) || price <= 0) return 100;
+  return Math.max(10, Math.round((price * 0.9) / 10) * 10);
+}
+
 function sortGpus(sortBy, sortAsc) {
   return [...GPUS_DATA].sort((a, b) => {
     let valA, valB;
@@ -180,7 +186,7 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
               <label for="alert-price-input">Target Price ($)</label>
               <div class="input-prefix-wrapper">
                 <span class="currency-prefix">$</span>
-                <input type="number" id="alert-price-input" min="50" max="${MAX_ALERT_TARGET_PRICE}" step="10" value="650" required placeholder="650" class="alert-input">
+                <input type="number" id="alert-price-input" min="50" max="${MAX_ALERT_TARGET_PRICE}" step="10" value="${suggestedAlertTargetPrice(GPUS_DATA.find(g => g.id === 'rtx-3090') || GPUS_DATA[0])}" required placeholder="${suggestedAlertTargetPrice(GPUS_DATA.find(g => g.id === 'rtx-3090') || GPUS_DATA[0])}" class="alert-input">
               </div>
             </div>
             <div class="alert-input-group alert-email-group">
@@ -327,8 +333,20 @@ export function createPriceTracker(container) {
 
     // Tracker Alert Form Submission
     const alertForm = container.querySelector('#tracker-alert-form');
+    const alertGpuSelect = container.querySelector('#alert-gpu-select');
+    const alertPriceInput = container.querySelector('#alert-price-input');
     const alertStatus = container.querySelector('#alert-status-msg');
     const submitBtn = container.querySelector('#btn-submit-tracker-alert');
+
+    if (alertGpuSelect && alertPriceInput) {
+      alertGpuSelect.addEventListener('change', () => {
+        const selectedGpu = GPUS_DATA.find(g => g.id === alertGpuSelect.value);
+        if (!selectedGpu) return;
+        const suggested = String(suggestedAlertTargetPrice(selectedGpu));
+        alertPriceInput.value = suggested;
+        alertPriceInput.placeholder = suggested;
+      });
+    }
 
     if (alertForm) {
       alertForm.addEventListener('submit', async (e) => {

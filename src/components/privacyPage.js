@@ -35,7 +35,7 @@ export function renderPrivacyPageHtml() {
             When you click an outbound merchant button on the site, we record an aggregate click count containing the <strong>merchant name and GPU or product identifier only</strong>.
           </p>
           <p>
-            We do not store your IP address, user agent, browser fingerprint, or advertising cookies in these click counters, and we do not track you across other websites.
+            We do not store your IP address, user agent, browser fingerprint, or advertising cookies in these click counters, and we do not track you across other websites. Visitor IP addresses are processed temporarily in Upstash to prevent alert sign-up abuse and are not stored in the click counters.
           </p>
         </section>
 

@@ -2,6 +2,19 @@
 // Vercel Serverless Function: Registers a price drop alert (Double Opt-in)
 import { registerAlert } from '../../src/services/alertService.js';
 
+export function extractClientIp(req) {
+  const forwarded = req?.headers?.['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim() || null;
+  }
+  const realIp = req?.headers?.['x-real-ip'];
+  if (typeof realIp === 'string' && realIp.trim()) {
+    return realIp.trim();
+  }
+  const remote = req?.socket?.remoteAddress;
+  return typeof remote === 'string' && remote.trim() ? remote.trim() : null;
+}
+
 export default async function handler(req, res) {
   // Set CORS headers
   res.setHeader('Access-Control-Allow-Credentials', true);
@@ -30,11 +43,15 @@ export default async function handler(req, res) {
     }
 
     const { email, gpuId, targetPrice } = body || {};
+    const clientIp = extractClientIp(req);
 
     // Email links use APP_URL (see alertService), never the request's Host header
-    const result = await registerAlert({ email, gpuId, targetPrice });
+    const result = await registerAlert({ email, gpuId, targetPrice, clientIp });
 
     if (!result.success) {
+      if (result.rateLimited) {
+        return res.status(429).json({ success: false, error: result.error });
+      }
       if (result.emailFailed) {
         // Upstream email failure, not bad input: log the real reason, show the user a retry message
         console.error('Confirmation email failed for /api/alerts/subscribe:', result.emailError);

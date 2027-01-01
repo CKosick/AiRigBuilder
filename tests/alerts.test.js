@@ -10,17 +10,28 @@ import {
   isValidEmail,
   validateAlertInput,
   MAX_ALERT_TARGET_PRICE,
+  MAX_EMAIL_SENDS_PER_24H,
+  MAX_IP_ATTEMPTS_PER_24H,
+  PENDING_ALERT_TTL_MS,
+  RATE_LIMIT_WINDOW_SEC,
   registerAlert,
   confirmAlert,
   unsubscribeAlert,
+  expirePendingAlerts,
   evaluateAndTriggerAlerts,
   loadAlerts
 } from '../src/services/alertService.js';
 import { GPUS_DATA } from '../src/data/gpus.js';
 import { getAlertStore, FileAlertStore, RedisAlertStore } from '../src/services/alertStore.js';
-import { renderPriceTrackerHtml, MAX_ALERT_TARGET_PRICE as TRACKER_MAX_TARGET_PRICE } from '../src/components/priceTracker.js';
-import subscribeHandler from '../api/alerts/subscribe.js';
+import {
+  renderPriceTrackerHtml,
+  createPriceTracker,
+  suggestedAlertTargetPrice,
+  MAX_ALERT_TARGET_PRICE as TRACKER_MAX_TARGET_PRICE
+} from '../src/components/priceTracker.js';
+import subscribeHandler, { extractClientIp } from '../api/alerts/subscribe.js';
 import confirmHandler from '../api/alerts/confirm.js';
+import unsubscribeHandler from '../api/alerts/unsubscribe.js';
 
 // Lifecycle tests use the mock email sender; the "Resend Delivery" tests switch to production mode
 process.env.NODE_ENV = 'test';
@@ -58,14 +69,30 @@ async function withProductionEnv(env, fetchImpl, fn) {
   }
 }
 
-// In-memory stand-in for the Upstash Redis REST API (HGETALL / HSET only)
+// In-memory stand-in for the Upstash Redis REST API
 function mockRedisFetch() {
   const hash = new Map();
+  const strings = new Map();
+  const ttls = new Map();
   return async (_url, init) => {
-    const [cmd, , field, value] = JSON.parse(init.body);
+    const [cmd, key, field, value] = JSON.parse(init.body);
     let result;
     if (cmd === 'HSET') { hash.set(field, value); result = 1; }
     else if (cmd === 'HGETALL') { result = [...hash.entries()].flat(); }
+    else if (cmd === 'HDEL') { result = hash.delete(field) ? 1 : 0; }
+    else if (cmd === 'INCR') {
+      const next = (strings.get(key) || 0) + 1;
+      strings.set(key, next);
+      result = next;
+    }
+    else if (cmd === 'EXPIRE') {
+      ttls.set(key, Number(field));
+      result = 1;
+    }
+    else if (cmd === 'DEL') {
+      const existed = strings.delete(key) || ttls.delete(key);
+      result = existed ? 1 : 0;
+    }
     else throw new Error(`unexpected command ${cmd}`);
     return { ok: true, status: 200, json: async () => ({ result }) };
   };
@@ -81,6 +108,13 @@ function mockRes() {
     send(b) { this.body = b; return this; },
     end() { return this; }
   };
+}
+
+// Helper to invoke subscribeHandler with body + optional headers
+async function subscribeHandlerAndBody(body, headers = {}) {
+  const res = mockRes();
+  await subscribeHandler({ method: 'POST', headers, body }, res);
+  return res;
 }
 
 const __filename = fileURLToPath(import.meta.url);
@@ -227,22 +261,25 @@ describe('Price-Drop Alerts System', () => {
       assert.match(res.error, /Invalid or expired/);
     });
 
-    it('does not reactivate an unsubscribed alert when its confirmation token is used', async () => {
+    it('deletes an unsubscribed alert record so its confirmation token cannot be reused', async () => {
       const reg = await registerAlert({
         email: 'gone@domain.com',
         gpuId: 'rtx-3090',
         targetPrice: 650,
         filePath: TEST_ALERTS_FILE
       });
-      await unsubscribeAlert(reg.alert.unsubscribeToken, TEST_ALERTS_FILE);
+      const unsubRes = await unsubscribeAlert(reg.alert.unsubscribeToken, TEST_ALERTS_FILE);
+      assert.equal(unsubRes.success, true);
+      assert.equal(unsubRes.deleted, true);
+      assert.equal(unsubRes.alert.gpuName, reg.alert.gpuName);
+      assert.equal(unsubRes.alert.email, 'gone@domain.com');
+
+      const stored = await loadAlerts(TEST_ALERTS_FILE);
+      assert.equal(stored.length, 0, 'unsubscribed alert must be deleted from the store');
 
       const res = await confirmAlert(reg.alert.confirmToken, TEST_ALERTS_FILE);
       assert.equal(res.success, false);
-      assert.match(res.error, /unsubscribed/i);
-      assert.match(res.error, /new alert/i);
-
-      const stored = await loadAlerts(TEST_ALERTS_FILE);
-      assert.equal(stored[0].status, 'UNSUBSCRIBED');
+      assert.match(res.error, /Invalid or expired/i);
     });
 
     it('reports alreadyFired when confirming an alert that has already sent its price-drop email', async () => {
@@ -332,7 +369,7 @@ describe('Price-Drop Alerts System', () => {
   });
 
   describe('Unsubscribe Lifecycle', () => {
-    it('deactivates alert upon unsubscribe and prevents firing', async () => {
+    it('deletes the alert record upon unsubscribe, returns details for confirmation page, and prevents firing', async () => {
       const reg = await registerAlert({
         email: 'unsub@domain.com',
         gpuId: 'rtx-3060-12gb',
@@ -344,7 +381,10 @@ describe('Price-Drop Alerts System', () => {
       // Unsubscribe via unsubscribeToken
       const unsubRes = await unsubscribeAlert(reg.alert.unsubscribeToken, TEST_ALERTS_FILE);
       assert.equal(unsubRes.success, true);
-      assert.equal(unsubRes.alert.status, 'UNSUBSCRIBED');
+      assert.equal(unsubRes.deleted, true);
+      assert.equal(unsubRes.alert.email, 'unsub@domain.com');
+      assert.equal(unsubRes.alert.gpuName, reg.alert.gpuName);
+      assert.deepEqual(await loadAlerts(TEST_ALERTS_FILE), []);
 
       // Attempt to evaluate when price is lower
       const mockGpus = GPUS_DATA.map(g => {
@@ -354,6 +394,218 @@ describe('Price-Drop Alerts System', () => {
 
       const evalRes = await evaluateAndTriggerAlerts(mockGpus, { filePath: TEST_ALERTS_FILE });
       assert.equal(evalRes.firedCount, 0, 'Unsubscribed alerts must never fire');
+    });
+
+    it('escapes HTML in the unsubscribe confirmation page after deleting the record', async () => {
+      const originalFetch = globalThis.fetch;
+      const saved = { url: process.env.KV_REST_API_URL, token: process.env.KV_REST_API_TOKEN };
+      globalThis.fetch = mockRedisFetch();
+      process.env.KV_REST_API_URL = 'https://r.upstash.io';
+      process.env.KV_REST_API_TOKEN = 't';
+      try {
+        const store = getAlertStore({});
+        await store.put({
+          id: 'alt_unsub_xss',
+          email: 'user"><script>alert(1)</script>@example.com',
+          gpuId: 'rtx-3090',
+          gpuName: 'NVIDIA RTX 3090 <24GB>',
+          targetPrice: 700,
+          status: 'ACTIVE',
+          confirmToken: 'tok-c',
+          unsubscribeToken: 'tok-u',
+          createdAt: '2026-12-01T00:00:00.000Z',
+          fired: false
+        });
+
+        const res = mockRes();
+        await unsubscribeHandler({ query: { token: 'tok-u' } }, res);
+        assert.equal(res.statusCode, 200);
+        assert.doesNotMatch(res.body, /<script>alert\(1\)<\/script>/);
+        assert.match(res.body, /NVIDIA RTX 3090 &lt;24GB&gt;/);
+        assert.match(res.body, /user&quot;&gt;&lt;script&gt;alert\(1\)&lt;\/script&gt;@example\.com/);
+        assert.deepEqual(await store.all(), []);
+      } finally {
+        globalThis.fetch = originalFetch;
+        if (saved.url === undefined) delete process.env.KV_REST_API_URL; else process.env.KV_REST_API_URL = saved.url;
+        if (saved.token === undefined) delete process.env.KV_REST_API_TOKEN; else process.env.KV_REST_API_TOKEN = saved.token;
+      }
+    });
+  });
+
+  describe('Sign-up Rate Limits & Pending Expiry', () => {
+    it('caps confirmation emails per email address at 3 in 24 hours (including pending re-sends) and resets after 24 hours', async () => {
+      assert.equal(MAX_EMAIL_SENDS_PER_24H, 3);
+      const t0 = Date.parse('2026-12-30T12:00:00.000Z');
+      const net = mockNetwork();
+
+      await withProductionEnv({ RESEND_API_KEY: 're_test_key' }, net.fetchImpl, async () => {
+        const send1 = await subscribeHandlerAndBody({ email: 'cap@example.com', gpuId: 'rtx-3090', targetPrice: 700 });
+        const send2 = await subscribeHandlerAndBody({ email: 'cap@example.com', gpuId: 'rtx-3090', targetPrice: 700 }); // re-send #1
+        const send3 = await subscribeHandlerAndBody({ email: 'cap@example.com', gpuId: 'rtx-4090', targetPrice: 1500 }); // new GPU #3
+        const send4 = await subscribeHandlerAndBody({ email: 'cap@example.com', gpuId: 'rtx-3090', targetPrice: 700 }); // capped re-send
+        const send5 = await subscribeHandlerAndBody({ email: 'cap@example.com', gpuId: 'rtx-3060-12gb', targetPrice: 200 }); // capped new
+
+        assert.equal(send1.statusCode, 200);
+        assert.equal(send2.statusCode, 200);
+        assert.equal(send3.statusCode, 200);
+        assert.equal(send4.statusCode, 200);
+        assert.equal(send4.body.success, true);
+        assert.match(send4.body.message, /re-sent/i);
+        assert.equal(send5.statusCode, 200);
+        assert.equal(send5.body.success, true);
+        assert.match(send5.body.message, /Confirmation email sent/i);
+        assert.equal(net.calls.length, 3, 'no confirmation email sent past the 3/24h cap');
+
+        const stored = await getAlertStore({}).all();
+        assert.equal(stored.length, 2, 'capped new alert must not be stored');
+      });
+
+      // Verify 24h reset using FileAlertStore deterministic clock
+      const r1 = await registerAlert({ email: 'reset@example.com', gpuId: 'rtx-3090', targetPrice: 700, filePath: TEST_ALERTS_FILE, now: t0 });
+      const r2 = await registerAlert({ email: 'reset@example.com', gpuId: 'rtx-3090', targetPrice: 700, filePath: TEST_ALERTS_FILE, now: t0 + 1000 });
+      const r3 = await registerAlert({ email: 'reset@example.com', gpuId: 'rtx-3090', targetPrice: 700, filePath: TEST_ALERTS_FILE, now: t0 + 2000 });
+      const r4 = await registerAlert({ email: 'reset@example.com', gpuId: 'rtx-3090', targetPrice: 700, filePath: TEST_ALERTS_FILE, now: t0 + 3000 });
+      const r5 = await registerAlert({ email: 'reset@example.com', gpuId: 'rtx-3090', targetPrice: 700, filePath: TEST_ALERTS_FILE, now: t0 + RATE_LIMIT_WINDOW_SEC * 1000 + 1 });
+
+      assert.equal(r1.rateLimited, undefined);
+      assert.equal(r2.rateLimited, undefined);
+      assert.equal(r3.rateLimited, undefined);
+      assert.equal(r4.rateLimited, true);
+      assert.equal(r4.success, true);
+      assert.equal(r5.rateLimited, undefined, 'cap resets after 24 hours');
+    });
+
+    it('caps subscribe attempts per visitor IP at 20 in 24 hours (HTTP 429) without blocking other IPs', async () => {
+      assert.equal(MAX_IP_ATTEMPTS_PER_24H, 20);
+      assert.equal(extractClientIp({ headers: { 'x-forwarded-for': '203.0.113.5, 10.0.0.1' } }), '203.0.113.5');
+      assert.equal(extractClientIp({ headers: { 'x-real-ip': '198.51.100.7' } }), '198.51.100.7');
+
+      const net = mockNetwork();
+      await withProductionEnv({ RESEND_API_KEY: 're_test_key' }, net.fetchImpl, async () => {
+        for (let i = 1; i <= 20; i++) {
+          const res = await subscribeHandlerAndBody(
+            { email: `user${i}@example.com`, gpuId: 'rtx-3090', targetPrice: 700 },
+            { 'x-forwarded-for': '203.0.113.10, 10.0.0.1' }
+          );
+          assert.equal(res.statusCode, 200, `attempt ${i} should succeed`);
+        }
+
+        const blocked = await subscribeHandlerAndBody(
+          { email: 'user21@example.com', gpuId: 'rtx-3090', targetPrice: 700 },
+          { 'x-forwarded-for': '203.0.113.10' }
+        );
+        assert.equal(blocked.statusCode, 429);
+        assert.equal(blocked.body.success, false);
+        assert.match(blocked.body.error, /Too many alert requests/i);
+
+        const otherIp = await subscribeHandlerAndBody(
+          { email: 'other@example.com', gpuId: 'rtx-3090', targetPrice: 700 },
+          { 'x-forwarded-for': '198.51.100.42' }
+        );
+        assert.equal(otherIp.statusCode, 200);
+      });
+
+      // Verify 24h reset using deterministic clock
+      const t0 = Date.parse('2026-12-30T00:00:00.000Z');
+      for (let i = 1; i <= 20; i++) {
+        await registerAlert({ email: `ip${i}@example.com`, gpuId: 'rtx-3090', targetPrice: 700, clientIp: '192.0.2.1', filePath: TEST_ALERTS_FILE, now: t0 + i });
+      }
+      const blockedFile = await registerAlert({ email: 'ip21@example.com', gpuId: 'rtx-3090', targetPrice: 700, clientIp: '192.0.2.1', filePath: TEST_ALERTS_FILE, now: t0 + 100 });
+      assert.equal(blockedFile.success, false);
+      assert.equal(blockedFile.rateLimited, true);
+
+      const afterWindow = await registerAlert({ email: 'ip22@example.com', gpuId: 'rtx-3090', targetPrice: 700, clientIp: '192.0.2.1', filePath: TEST_ALERTS_FILE, now: t0 + RATE_LIMIT_WINDOW_SEC * 1000 + 1 });
+      assert.equal(afterWindow.success, true);
+    });
+
+    it('expires PENDING_CONFIRMATION alerts after 7 days in cron, on lazy subscribe cleanup, and on confirm, without touching ACTIVE alerts', async () => {
+      const t0 = Date.parse('2026-12-01T00:00:00.000Z');
+      const oldPending = await registerAlert({ email: 'old@example.com', gpuId: 'rtx-3090', targetPrice: 700, filePath: TEST_ALERTS_FILE, now: t0 });
+      const freshPending = await registerAlert({ email: 'fresh@example.com', gpuId: 'rtx-4090', targetPrice: 1500, filePath: TEST_ALERTS_FILE, now: t0 + 3 * 86400 * 1000 });
+      const activeReg = await registerAlert({ email: 'active@example.com', gpuId: 'rtx-3060-12gb', targetPrice: 200, filePath: TEST_ALERTS_FILE, now: t0 });
+      await confirmAlert(activeReg.alert.confirmToken, TEST_ALERTS_FILE, { now: t0 + 1000 });
+
+      const tAfter7Days = t0 + PENDING_ALERT_TTL_MS + 1000;
+
+      // 1. Confirm rejects and deletes expired pending alert
+      const confExpired = await confirmAlert(oldPending.alert.confirmToken, TEST_ALERTS_FILE, { now: tAfter7Days });
+      assert.equal(confExpired.success, false);
+      assert.equal(confExpired.expired, true);
+      assert.equal((await loadAlerts(TEST_ALERTS_FILE)).some(a => a.id === oldPending.alert.id), false);
+
+      // 2. Cron deletes expired pending alerts while leaving fresh pending and active alerts
+      const oldPending2 = await registerAlert({ email: 'cron-old@example.com', gpuId: 'rtx-3090', targetPrice: 700, filePath: TEST_ALERTS_FILE, now: t0 });
+      const evalRes = await evaluateAndTriggerAlerts(GPUS_DATA, { filePath: TEST_ALERTS_FILE, now: tAfter7Days });
+      assert.equal(evalRes.expiredPendingCount, 1);
+      const remaining = await loadAlerts(TEST_ALERTS_FILE);
+      assert.equal(remaining.some(a => a.id === oldPending2.alert.id), false);
+      assert.equal(remaining.some(a => a.id === freshPending.alert.id), true);
+      assert.equal(remaining.some(a => a.id === activeReg.alert.id), true);
+
+      // 3. Lazy cleanup on subscribe deletes expired pending alert so re-subscribing creates a new alert with a fresh token
+      const oldPending3 = await registerAlert({ email: 'lazy@example.com', gpuId: 'rtx-3090', targetPrice: 700, filePath: TEST_ALERTS_FILE, now: t0 });
+      const resub = await registerAlert({ email: 'lazy@example.com', gpuId: 'rtx-3090', targetPrice: 700, filePath: TEST_ALERTS_FILE, now: tAfter7Days });
+      assert.equal(resub.success, true);
+      assert.notEqual(resub.alert.id, oldPending3.alert.id);
+      assert.notEqual(resub.alert.confirmToken, oldPending3.alert.confirmToken);
+      assert.equal((await loadAlerts(TEST_ALERTS_FILE)).some(a => a.id === oldPending3.alert.id), false);
+      assert.equal(await expirePendingAlerts({ filePath: TEST_ALERTS_FILE, now: tAfter7Days }), 0);
+    });
+  });
+
+  describe('Suggested Alert Target Price', () => {
+    it('computes 10% below tracked price rounded to the nearest $10', () => {
+      assert.equal(suggestedAlertTargetPrice(860), 770);
+      assert.equal(suggestedAlertTargetPrice(1000), 900);
+      assert.equal(suggestedAlertTargetPrice(499), 450);
+      assert.equal(suggestedAlertTargetPrice({ usedStreetPrice: 1200 }), 1080);
+      assert.equal(suggestedAlertTargetPrice(0), 100);
+      assert.equal(suggestedAlertTargetPrice(5), 10);
+    });
+
+    it('defaults the tracker alert input from the selected GPU instead of hardcoded $650 and updates on GPU change', () => {
+      const rtx3090 = GPUS_DATA.find(g => g.id === 'rtx-3090');
+      const rtx4090 = GPUS_DATA.find(g => g.id === 'rtx-4090');
+      const expected3090 = String(suggestedAlertTargetPrice(rtx3090));
+      const expected4090 = String(suggestedAlertTargetPrice(rtx4090));
+
+      const html = renderPriceTrackerHtml();
+      const inputMatch = html.match(/<input[^>]*id="alert-price-input"[^>]*>/);
+      assert.ok(inputMatch, 'alert-price-input must exist');
+      assert.ok(inputMatch[0].includes(`value="${expected3090}"`), `expected default value="${expected3090}", got ${inputMatch[0]}`);
+      assert.ok(inputMatch[0].includes(`placeholder="${expected3090}"`), `expected placeholder="${expected3090}", got ${inputMatch[0]}`);
+      assert.ok(!inputMatch[0].includes('value="650"'), 'must not hardcode value="650"');
+      assert.ok(!inputMatch[0].includes('placeholder="650"'), 'must not hardcode placeholder="650"');
+
+      // Exercise the GPU-select change handler via createPriceTracker with a minimal DOM stub
+      const listeners = new Map();
+      const selectEl = {
+        value: 'rtx-3090',
+        addEventListener(type, fn) { listeners.set(type, fn); }
+      };
+      const priceInputEl = { value: expected3090, placeholder: expected3090 };
+      const container = {
+        innerHTML: '',
+        querySelector(sel) {
+          if (sel === '#alert-gpu-select') return selectEl;
+          if (sel === '#alert-price-input') return priceInputEl;
+          return null;
+        },
+        querySelectorAll() { return []; },
+        contains() { return false; }
+      };
+      const prevDoc = globalThis.document;
+      globalThis.document = { activeElement: null };
+      try {
+        createPriceTracker(container);
+        assert.ok(listeners.has('change'), 'must attach change listener on #alert-gpu-select');
+        selectEl.value = 'rtx-4090';
+        listeners.get('change')();
+        assert.equal(priceInputEl.value, expected4090);
+        assert.equal(priceInputEl.placeholder, expected4090);
+      } finally {
+        globalThis.document = prevDoc;
+      }
     });
   });
 
@@ -427,6 +679,9 @@ describe('Price-Drop Alerts System', () => {
         const all = await store.all();
         assert.deepEqual(all.map(a => a.id), ['a1', 'a2']);
         assert.equal(all[0].status, 'ACTIVE');
+        assert.equal(await store.delete('a1'), true);
+        assert.equal(await store.delete('missing'), false);
+        assert.deepEqual((await store.all()).map(a => a.id), ['a2']);
       } finally {
         globalThis.fetch = originalFetch;
       }
@@ -473,7 +728,7 @@ describe('Price-Drop Alerts System', () => {
           status: 'PENDING_CONFIRMATION',
           confirmToken: 'tok-xss',
           unsubscribeToken: 'unsub-xss',
-          createdAt: '2026-11-10T00:00:00.000Z',
+          createdAt: new Date().toISOString(),
           fired: false
         });
 

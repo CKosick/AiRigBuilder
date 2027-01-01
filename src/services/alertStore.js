@@ -21,26 +21,64 @@ export class FileAlertStore {
     this.kind = `file (${filePath})`;
   }
 
-  async all() {
+  _readRaw() {
     try {
-      if (!fs.existsSync(this.filePath)) return [];
+      if (!fs.existsSync(this.filePath)) return { alerts: [], rateLimits: {} };
       const data = JSON.parse(fs.readFileSync(this.filePath, 'utf-8'));
-      return Array.isArray(data.alerts) ? data.alerts : [];
+      return {
+        alerts: Array.isArray(data.alerts) ? data.alerts : [],
+        rateLimits: data.rateLimits && typeof data.rateLimits === 'object' ? data.rateLimits : {}
+      };
     } catch (err) {
       console.error(`Error loading alerts from ${this.filePath}:`, err.message);
-      return [];
+      return { alerts: [], rateLimits: {} };
     }
   }
 
+  _writeRaw(data) {
+    const dir = path.dirname(this.filePath);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(this.filePath, JSON.stringify(data, null, 2), 'utf-8');
+  }
+
+  async all() {
+    return this._readRaw().alerts;
+  }
+
   async put(alert) {
-    const alerts = await this.all();
+    const raw = this._readRaw();
+    const alerts = [...raw.alerts];
     const idx = alerts.findIndex(a => a.id === alert.id);
     if (idx >= 0) alerts[idx] = alert;
     else alerts.push(alert);
 
-    const dir = path.dirname(this.filePath);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(this.filePath, JSON.stringify({ alerts }, null, 2), 'utf-8');
+    this._writeRaw({ alerts, rateLimits: raw.rateLimits });
+  }
+
+  async delete(id) {
+    const raw = this._readRaw();
+    const alerts = raw.alerts.filter(a => a.id !== id);
+    if (alerts.length === raw.alerts.length) return false;
+
+    this._writeRaw({ alerts, rateLimits: raw.rateLimits });
+    return true;
+  }
+
+  async incrementCounter(key, windowSec, nowMs = Date.now()) {
+    const raw = this._readRaw();
+    const rateLimits = { ...raw.rateLimits };
+    for (const [k, entry] of Object.entries(rateLimits)) {
+      if (!entry || typeof entry.expiresAt !== 'number' || entry.expiresAt <= nowMs) {
+        delete rateLimits[k];
+      }
+    }
+    const existing = rateLimits[key];
+    const next = existing
+      ? { count: existing.count + 1, expiresAt: existing.expiresAt }
+      : { count: 1, expiresAt: nowMs + windowSec * 1000 };
+    rateLimits[key] = next;
+    this._writeRaw({ alerts: raw.alerts, rateLimits });
+    return next.count;
   }
 }
 
@@ -83,6 +121,19 @@ export class RedisAlertStore {
 
   async put(alert) {
     await this.command(['HSET', REDIS_HASH_KEY, alert.id, JSON.stringify(alert)]);
+  }
+
+  async delete(id) {
+    const removed = await this.command(['HDEL', REDIS_HASH_KEY, id]);
+    return Number(removed) > 0;
+  }
+
+  async incrementCounter(key, windowSec) {
+    const count = Number(await this.command(['INCR', key]));
+    if (count === 1) {
+      await this.command(['EXPIRE', key, String(windowSec)]);
+    }
+    return count;
   }
 }
 
