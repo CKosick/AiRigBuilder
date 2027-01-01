@@ -276,7 +276,7 @@ describe('Affiliate Configuration & Attribution System', () => {
       );
       assert.ok(shellHtml.includes('Amazon Associates'), 'Footer mentions Amazon Associates');
       assert.ok(shellHtml.includes('eBay Partner Network'), 'Footer mentions eBay Partner Network');
-      assert.ok(shellHtml.includes('B&H Photo'), 'Footer mentions B&H Photo');
+      assert.equal(shellHtml.includes('B&H Photo'), false, 'Footer does not list B&H Photo as a referral partner');
       assert.ok(shellHtml.includes('RunPod'), 'Footer mentions RunPod');
       assert.ok(shellHtml.includes('Vast.ai'), 'Footer mentions Vast.ai');
     });

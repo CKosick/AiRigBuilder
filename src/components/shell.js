@@ -156,7 +156,7 @@ export function renderShell(route, panels = {}) {
           <strong class="footer-title">
             airigbuilder.com — Independent Local AI Hardware Intelligence
           </strong>
-          Used GPU prices are medians of sold eBay listings from the weekly price run. When you buy components or rent cloud GPUs through our merchant and referral links (Amazon Associates, B&H Photo, eBay Partner Network, RunPod, Vast.ai), we may earn a small referral commission or credit at no additional cost to you. As an Amazon Associate, AiRigBuilder earns from qualifying purchases. True electricity costs assume continuous model evaluation cycles.
+          Used GPU prices are medians of sold eBay listings from the weekly price run. When you buy components or rent cloud GPUs through our merchant and referral links (Amazon Associates, eBay Partner Network, RunPod, Vast.ai), we may earn a small referral commission or credit at no additional cost to you. As an Amazon Associate, AiRigBuilder earns from qualifying purchases. True electricity costs assume continuous model evaluation cycles.
         </div>
         <nav aria-label="Footer" class="footer-nav">
           <a href="/builds" class="footer-link">Build Sheets</a>
