@@ -26,9 +26,18 @@ export default async function handler(req, res) {
     res,
     200,
     'Unsubscribed Successfully',
-    `You will no longer receive price-drop notifications for <strong>${alert.gpuName}</strong> at ${alert.email}.`,
+    `You will no longer receive price-drop notifications for <strong>${escapeHtml(alert.gpuName)}</strong> at ${escapeHtml(alert.email)}.`,
     true
   );
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function sendHtmlResponse(res, statusCode, title, message, isSuccess) {

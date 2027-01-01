@@ -88,6 +88,37 @@ export async function sendEmail({ to, subject, html, text }) {
 const SEND_FAILED_MESSAGE = "We couldn't send your confirmation email right now. Please try again in a few minutes.";
 
 export const MAX_ALERT_TARGET_PRICE = 25000;
+export const MAX_EMAIL_SENDS_PER_24H = 3;
+export const MAX_IP_ATTEMPTS_PER_24H = 20;
+export const RATE_LIMIT_WINDOW_SEC = 86400;
+export const PENDING_ALERT_TTL_MS = 7 * 86400 * 1000;
+
+function hashKey(value) {
+  return crypto.createHash('sha256').update(String(value)).digest('hex').slice(0, 32);
+}
+
+function isPendingAlertExpired(alert, nowMs) {
+  if (!alert || alert.status !== 'PENDING_CONFIRMATION') return false;
+  const createdMs = Date.parse(alert.createdAt);
+  if (Number.isNaN(createdMs)) return false;
+  return nowMs - createdMs >= PENDING_ALERT_TTL_MS;
+}
+
+/**
+ * Deletes PENDING_CONFIRMATION alerts that have gone unconfirmed for at least 7 days.
+ */
+export async function expirePendingAlerts({ filePath, now = Date.now() } = {}) {
+  const store = storeFor(filePath);
+  const alerts = await store.all();
+  let expiredCount = 0;
+  for (const alert of alerts) {
+    if (isPendingAlertExpired(alert, now)) {
+      await store.delete(alert.id);
+      expiredCount++;
+    }
+  }
+  return expiredCount;
+}
 
 /**
  * Validate alert input parameters
@@ -113,51 +144,94 @@ export function validateAlertInput({ email, gpuId, targetPrice }) {
 /**
  * Register a new alert (Double Opt-in: PENDING_CONFIRMATION)
  */
-export async function registerAlert({ email, gpuId, targetPrice, filePath, appUrl = APP_URL }) {
+export async function registerAlert({ email, gpuId, targetPrice, filePath, appUrl = APP_URL, clientIp = null, now = Date.now() }) {
+  const store = storeFor(filePath);
+
+  if (clientIp && typeof clientIp === 'string' && clientIp.trim()) {
+    const ipKey = `airigbuilder:alerts:rl:ip:${hashKey(clientIp.trim())}`;
+    const ipCount = await store.incrementCounter(ipKey, RATE_LIMIT_WINDOW_SEC, now);
+    if (ipCount > MAX_IP_ATTEMPTS_PER_24H) {
+      return {
+        success: false,
+        rateLimited: true,
+        error: 'Too many alert requests from this network. Please try again tomorrow.'
+      };
+    }
+  }
+
   const validation = validateAlertInput({ email, gpuId, targetPrice });
   if (!validation.valid) {
     return { success: false, error: validation.error };
   }
 
   const normalizedEmail = email.trim().toLowerCase();
-  const store = storeFor(filePath);
   const alerts = await store.all();
 
+  // Lazy cleanup: remove expired PENDING_CONFIRMATION alerts before checking duplicates
+  const activeAlerts = [];
+  for (const alert of alerts) {
+    if (isPendingAlertExpired(alert, now)) {
+      await store.delete(alert.id);
+    } else {
+      activeAlerts.push(alert);
+    }
+  }
+
   // Check if an identical active or pending alert already exists
-  const existing = alerts.find(a => 
-    a.email.toLowerCase() === normalizedEmail && 
-    a.gpuId === gpuId && 
+  const existing = activeAlerts.find(a =>
+    a.email.toLowerCase() === normalizedEmail &&
+    a.gpuId === gpuId &&
     a.targetPrice === validation.price &&
     a.status !== 'UNSUBSCRIBED' &&
     !a.fired
   );
 
+  const emailKey = `airigbuilder:alerts:rl:email:${hashKey(normalizedEmail)}`;
+
   if (existing) {
     if (existing.status === 'ACTIVE') {
-      return { 
-        success: true, 
-        message: `You are already subscribed to alerts for ${validation.gpu.name} at $${validation.price}!`, 
-        alert: existing 
+      return {
+        success: true,
+        message: `You are already subscribed to alerts for ${validation.gpu.name} at $${validation.price}!`,
+        alert: existing
       };
     } else if (existing.status === 'PENDING_CONFIRMATION') {
+      const emailSends = await store.incrementCounter(emailKey, RATE_LIMIT_WINDOW_SEC, now);
+      if (emailSends > MAX_EMAIL_SENDS_PER_24H) {
+        return {
+          success: true,
+          rateLimited: true,
+          message: 'A confirmation link has been re-sent to your email. Please check your inbox.',
+          alert: existing
+        };
+      }
       // Re-send confirmation email
       const resend = await sendConfirmationEmail(existing, appUrl);
       if (!resend.success) {
         return { success: false, emailFailed: true, error: SEND_FAILED_MESSAGE, emailError: resend.error };
       }
       return {
-        success: true, 
-        message: 'A confirmation link has been re-sent to your email. Please check your inbox.', 
-        alert: existing 
+        success: true,
+        message: 'A confirmation link has been re-sent to your email. Please check your inbox.',
+        alert: existing
       };
     }
+  }
+
+  const emailSends = await store.incrementCounter(emailKey, RATE_LIMIT_WINDOW_SEC, now);
+  if (emailSends > MAX_EMAIL_SENDS_PER_24H) {
+    return {
+      success: true,
+      rateLimited: true,
+      message: `Confirmation email sent to ${normalizedEmail}! Please click the link in your email to activate your alert.`
+    };
   }
 
   const confirmToken = crypto.randomUUID();
   const unsubscribeToken = crypto.randomUUID();
 
   const newAlert = {
-    id: `alt_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`,
+    id: `alt_${now}_${crypto.randomBytes(4).toString('hex')}`,
     email: normalizedEmail,
     gpuId,
     gpuName: validation.gpu.name,
@@ -166,7 +240,7 @@ export async function registerAlert({ email, gpuId, targetPrice, filePath, appUr
     status: 'PENDING_CONFIRMATION',
     confirmToken,
     unsubscribeToken,
-    createdAt: new Date().toISOString(),
+    createdAt: new Date(now).toISOString(),
     confirmedAt: null,
     fired: false,
     firedAt: null,
@@ -247,7 +321,7 @@ export async function sendConfirmationEmail(alert, appUrl = APP_URL) {
 /**
  * Confirm alert by token (Sets status to ACTIVE)
  */
-export async function confirmAlert(token, filePath) {
+export async function confirmAlert(token, filePath, { now = Date.now() } = {}) {
   if (!token) return { success: false, error: 'Missing confirmation token.' };
 
   const store = storeFor(filePath);
@@ -256,6 +330,11 @@ export async function confirmAlert(token, filePath) {
 
   if (!alert) {
     return { success: false, error: 'Invalid or expired confirmation token.' };
+  }
+
+  if (isPendingAlertExpired(alert, now)) {
+    await store.delete(alert.id);
+    return { success: false, expired: true, error: 'Invalid or expired confirmation token.' };
   }
 
   if (alert.status === 'UNSUBSCRIBED') {
@@ -274,14 +353,14 @@ export async function confirmAlert(token, filePath) {
   }
 
   alert.status = 'ACTIVE';
-  alert.confirmedAt = new Date().toISOString();
+  alert.confirmedAt = new Date(now).toISOString();
   await store.put(alert);
 
   return { success: true, alert };
 }
 
 /**
- * Unsubscribe alert by token (Sets status to UNSUBSCRIBED)
+ * Unsubscribe alert by token (Deletes the alert record from the store)
  */
 export async function unsubscribeAlert(token, filePath) {
   if (!token) return { success: false, error: 'Missing unsubscribe token.' };
@@ -294,11 +373,10 @@ export async function unsubscribeAlert(token, filePath) {
     return { success: false, error: 'Invalid unsubscribe token.' };
   }
 
-  alert.status = 'UNSUBSCRIBED';
-  alert.unsubscribedAt = new Date().toISOString();
-  await store.put(alert);
+  const removed = { ...alert };
+  await store.delete(alert.id);
 
-  return { success: true, alert };
+  return { success: true, deleted: true, alert: removed };
 }
 
 /**
@@ -378,6 +456,8 @@ export async function sendPriceDropNotificationEmail(alert, currentGpu, appUrl =
  */
 export async function evaluateAndTriggerAlerts(gpus = GPUS_DATA, options = {}) {
   const appUrl = options.appUrl || APP_URL;
+  const now = options.now ?? Date.now();
+  const expiredPendingCount = await expirePendingAlerts({ filePath: options.filePath, now });
   const store = storeFor(options.filePath);
   const alerts = await store.all();
 
@@ -432,6 +512,7 @@ export async function evaluateAndTriggerAlerts(gpus = GPUS_DATA, options = {}) {
     store: store.kind,
     totalAlerts: alerts.length,
     activeAlerts: alerts.filter(a => a.status === 'ACTIVE' && !a.fired).length,
+    expiredPendingCount,
     firedCount,
     firedAlerts,
     failedAlerts
