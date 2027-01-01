@@ -249,13 +249,14 @@ export function renderModelPickerHtml(state = {}) {
   const isQuantExpanded = expandedSet.has('quant-table');
   const isContextExpanded = expandedSet.has('context-kv');
   const isVramBarExpanded = expandedSet.has('vram-bar');
+  const isPickerExpanded = expandedSet.has('model-picker');
   const vramBarLabel = currentTierFit
     ? (currentTierFit.status === 'none'
       ? `VRAM allocation (${currentTierFit.needsGb.toFixed(1)} GB needed vs ${currentTierFit.capacityGb.toFixed(1)} GB)`
       : `VRAM allocation (${currentTierFit.needsGb.toFixed(1)} / ${currentTierFit.capacityGb.toFixed(1)} GB)`)
     : 'VRAM allocation';
 
-  return `
+  const modelSelectorBarHtml = `
     <!-- Model chooser: VRAM and use filters, search, then the matching models by full name -->
     <div class="model-selector-bar">
       <div class="selector-label">
@@ -292,7 +293,33 @@ export function renderModelPickerHtml(state = {}) {
       ` : `
       <div class="model-options-empty">No models match these filters. <button class="btn-secondary" id="btn-reset-model-filter">Reset filters</button></div>
       `}
+    </div>`;
+
+  const pickerSectionHtml = isHome ? modelSelectorBarHtml : `
+    <div class="mobile-build-lead">
+      <div class="mobile-build-lead-info">
+        <div class="mobile-build-lead-text">
+          <div class="mobile-build-lead-name">${currentModel.name}</div>
+          <div class="mobile-build-lead-tier">${currentTier.name}</div>
+        </div>
+        <div class="mobile-build-lead-cost">
+          <div class="mobile-build-lead-price">$${partsSubtotal.toLocaleString()}</div>
+          <div class="mobile-build-lead-cost-label">Build total</div>
+        </div>
+      </div>
+      <div class="mobile-build-lead-actions">
+        <a href="#parts-list" class="btn-primary mobile-build-see-parts">See parts</a>
+        <button type="button" class="btn-secondary mobile-picker-toggle" id="toggle-model-picker" data-collapse-target="model-picker" aria-expanded="${isPickerExpanded}" aria-controls="collapsible-model-picker">${isPickerExpanded ? 'Hide models' : 'Change model'}</button>
+      </div>
     </div>
+    <div class="mobile-picker-collapsible${isPickerExpanded ? ' is-expanded' : ''}" data-collapsible="model-picker">
+      <div class="mobile-picker-body" id="collapsible-model-picker">
+        ${modelSelectorBarHtml}
+      </div>
+    </div>`;
+
+  return `
+    ${pickerSectionHtml}
 
     <!-- Model Spec & VRAM Requirements Banner -->
     <div class="model-spec-panel">
@@ -668,6 +695,8 @@ export function createModelPicker(
     const c = computeCosts(tier);
     const activeTierPrice = container.querySelector('.tier-tab-card.active .tier-price-big');
     if (activeTierPrice) activeTierPrice.textContent = c.partsSubtotal.toLocaleString();
+    const mobileLeadPrice = container.querySelector('.mobile-build-lead-price');
+    if (mobileLeadPrice) mobileLeadPrice.textContent = `$${c.partsSubtotal.toLocaleString()}`;
     container.querySelector('#tax-label').textContent = `${salesTaxRate}% ($${c.taxAmount})`;
     container.querySelector('#hours-label').textContent = `${dailyUsageHours} hrs / day`;
     container.querySelector('#kwh-label').textContent = `$${kwhRate.toFixed(2)} / kWh`;
@@ -705,6 +734,23 @@ export function createModelPicker(
   }
 
   function attachEvents() {
+    // Mobile-only collapsible model picker toggle on build pages
+    const pickerToggle = container.querySelector('#toggle-model-picker');
+    if (pickerToggle) {
+      pickerToggle.addEventListener('click', () => {
+        const wrapper = container.querySelector('.mobile-picker-collapsible');
+        const nextExpanded = !expandedMobileSections.has('model-picker');
+        if (nextExpanded) {
+          expandedMobileSections.add('model-picker');
+        } else {
+          expandedMobileSections.delete('model-picker');
+        }
+        pickerToggle.setAttribute('aria-expanded', String(nextExpanded));
+        pickerToggle.textContent = nextExpanded ? 'Hide models' : 'Change model';
+        if (wrapper) wrapper.classList.toggle('is-expanded', nextExpanded);
+      });
+    }
+
     // Mobile-only collapsible toggles (hidden on desktop)
     container.querySelectorAll('.mobile-collapse-toggle').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -805,6 +851,7 @@ export function createModelPicker(
         activeModelId = btn.getAttribute('data-model-id');
         activeTierId = null;
         ownedParts = [];
+        expandedMobileSections.delete('model-picker');
         render();
         if (onModelChange) onModelChange(activeModelId, currentSearchString());
       });

@@ -5016,3 +5016,93 @@ input[type="range"]::-moz-range-thumb {
   text-align: center;
 }
 /* === END feat/ebay-payback-region === */
+
+/* ==========================================================================
+   Build Page Phone Lead & Collapsible Model Picker (feat/build-page-phone)
+   ========================================================================== */
+.mobile-build-lead {
+  display: none;
+}
+
+.mobile-picker-body {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .mobile-build-lead {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 0.95rem 1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .mobile-build-lead-info {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .mobile-build-lead-text {
+    min-width: 0;
+  }
+
+  .mobile-build-lead-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-highlight);
+    line-height: 1.25;
+  }
+
+  .mobile-build-lead-tier {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 0.15rem;
+  }
+
+  .mobile-build-lead-cost {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .mobile-build-lead-price {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--accent-text);
+    line-height: 1.1;
+  }
+
+  .mobile-build-lead-cost-label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 0.1rem;
+  }
+
+  .mobile-build-lead-actions {
+    display: flex;
+    gap: 0.55rem;
+  }
+
+  .mobile-build-lead-actions .mobile-build-see-parts,
+  .mobile-build-lead-actions .mobile-picker-toggle {
+    flex: 1;
+    justify-content: center;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .mobile-picker-collapsible:not(.is-expanded) > .mobile-picker-body {
+    display: none;
+  }
+
+  .mobile-picker-collapsible.is-expanded > .mobile-picker-body {
+    margin-bottom: 1rem;
+  }
+}
+/* === END feat/build-page-phone === */
