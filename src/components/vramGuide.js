@@ -232,7 +232,7 @@ export function renderVramGuideHtml(vramGb) {
 
       ${suggestedCards.length > 0 ? `
       <section class="vram-suggested-section" aria-labelledby="vram-suggested-title">
-        <h2 id="vram-suggested-title" class="section-title">Tracked ${spec.vramGb}GB ${spec.cardCount > 1 ? 'Dual-Card ' : ''}Cards</h2>
+        <h2 id="vram-suggested-title" class="section-title">Tracked ${spec.vramGb}GB ${spec.cardCount > 1 ? 'Dual-Card ' : ''}options</h2>
         <div class="vram-suggested-grid">
           ${suggestedCards.map(item => `
           <div class="vram-suggested-card" data-gpu-id="${escapeHtml(item.gpu.id)}">

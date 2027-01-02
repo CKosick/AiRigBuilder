@@ -19,14 +19,14 @@ function formatSpeedAdvantage(ratio) {
   return `${Math.round((ratio - 1) * 100)}%`;
 }
 
-function formatSpeedClauseForDefaultPick(otherOverPickSpeed) {
+function formatSpeedClauseForDefaultPick(otherOverPickSpeed, otherName) {
   if (1 / otherOverPickSpeed >= 1.03) {
     return `while running about ${formatSpeedAdvantage(1 / otherOverPickSpeed)} faster on shared models`;
   }
   if (otherOverPickSpeed < 1.01) {
     return 'at roughly the same estimated speed on shared models';
   }
-  return `while giving up about ${Math.round((otherOverPickSpeed - 1) * 100)}% in estimated speed on shared models`;
+  return `while ${otherName} estimates about ${formatSpeedAdvantage(otherOverPickSpeed)} faster on shared models`;
 }
 
 function qualifiesAsDefaultPick(pick, other, otherOverPickSpeed) {
@@ -116,7 +116,7 @@ export function buildComparisonVerdict(gpuA, gpuB, models = MODELS_DATA) {
     const fitClause = pick.fits === other.fits
       ? `runs the same ${pick.fits} of ${totalModels} tracked models`
       : `runs ${pick.fits} of ${totalModels} tracked models (vs ${other.fits} on ${other.name})`;
-    const speedClause = formatSpeedClauseForDefaultPick(otherOverPickSpeed);
+    const speedClause = formatSpeedClauseForDefaultPick(otherOverPickSpeed, other.name);
 
     return {
       verdict: `Default pick: ${pick.name} (${formatPrice(pick.price)} vs ${formatPrice(other.price)}) — it ${fitClause}, costs ${formatPrice(priceDiff)} (${savingsPct}%) less, ${speedClause}.`,
