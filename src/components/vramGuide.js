@@ -3,10 +3,75 @@
 import { GPUS_DATA } from '../data/gpus.js';
 import { MODELS_DATA } from '../data/models.js';
 import { VRAM_BUDGETS, getVramBudgetSpec, vramPath } from '../data/vramBudgets.js';
+import { INTEGRATED_SYSTEM_IDS } from './rigPlayground.js';
 import { tierFit, RUNTIME_OVERHEAD_GB, MIN_CONTEXT_K } from '../utils/tierFit.js';
 import { estimateSpeedToks } from '../utils/speedEstimate.js';
+import { formatAffiliateUrl, AFFILIATE_LINK_REL, toActiveEbayUrl, syncEbayLinksInRoot } from '../config/affiliates.js';
+import { getActiveEbayLocale } from '../utils/ebayLocale.js';
 import { buildPath, gpuPath, shortGpuName } from '../routes.js';
 import { icon } from './icons.js';
+
+/**
+ * Returns up to `maxCards` tracked cards (or dual-card pairs for multi-card tiers)
+ * matching the VRAM tier, sorted cheapest first.
+ *
+ * @param {number} vramGb
+ * @param {number} [maxCards=3]
+ */
+export function getSuggestedCardsForVramTier(vramGb, maxCards = 3) {
+  const spec = getVramBudgetSpec(vramGb);
+  if (!spec) return [];
+
+  if (spec.cardCount === 1) {
+    return GPUS_DATA
+      .filter(g => g.vram === spec.vramGb)
+      .sort((a, b) => (
+        a.usedStreetPrice - b.usedStreetPrice ||
+        b.bandwidth - a.bandwidth ||
+        a.name.localeCompare(b.name)
+      ))
+      .slice(0, maxCards)
+      .map(gpu => ({
+        gpu,
+        cardCount: 1,
+        label: gpu.name,
+        totalPrice: gpu.usedStreetPrice
+      }));
+  }
+
+  return GPUS_DATA
+    .filter(g => !INTEGRATED_SYSTEM_IDS.includes(g.id) && g.vram * spec.cardCount === spec.vramGb)
+    .sort((a, b) => (
+      (a.usedStreetPrice * spec.cardCount) - (b.usedStreetPrice * spec.cardCount) ||
+      b.bandwidth - a.bandwidth ||
+      a.name.localeCompare(b.name)
+    ))
+    .slice(0, maxCards)
+    .map(gpu => ({
+      gpu,
+      cardCount: spec.cardCount,
+      label: `${spec.cardCount}x ${gpu.name}`,
+      totalPrice: gpu.usedStreetPrice * spec.cardCount
+    }));
+}
+
+function renderSuggestedCardBuyActions(gpu) {
+  if (!gpu) return '';
+  const activeUrl = gpu.ebaySoldUrl ? toActiveEbayUrl(gpu.ebaySoldUrl) : null;
+  return `
+      <div class="vram-suggested-actions">
+        ${activeUrl ? `
+        <a href="${formatAffiliateUrl(activeUrl, 'eBay', `gpu-${gpu.id}`)}" data-ebay-base-url="${activeUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay" data-click-id="gpu:${gpu.id}:ebay-active" data-gpu-id="${gpu.id}" data-link-kind="ebay-active">
+          ${icon('cart')}Buy used on eBay →
+        </a>` : ''}
+        ${gpu.amazonSearchUrl ? `
+        <a href="${formatAffiliateUrl(gpu.amazonSearchUrl, 'Amazon', `gpu-${gpu.id}`)}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-secondary" data-click-merchant="Amazon" data-click-id="gpu:${gpu.id}:amazon" data-gpu-id="${gpu.id}" data-link-kind="amazon">
+          ${icon('cart')}Buy on Amazon →
+        </a>` : ''}
+        ${gpu.ebaySoldUrl ? `
+        <a href="${formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`)}" data-ebay-base-url="${gpu.ebaySoldUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="ebay-sold-sublink" data-click-merchant="eBay Sold" data-click-id="gpu:${gpu.id}:ebay-sold" data-gpu-id="${gpu.id}" data-link-kind="ebay-sold">See recent sold prices</a>` : ''}
+      </div>`;
+}
 
 function statusBadge(fit) {
   if (!fit || fit.status === 'none') {
@@ -89,6 +154,7 @@ export function evaluateVramBudget(vramGb) {
     vramGb: spec.vramGb,
     spec,
     gpu,
+    suggestedCards: getSuggestedCardsForVramTier(spec.vramGb, 3),
     referenceLabel,
     shortReferenceLabel,
     referencePrice,
@@ -108,6 +174,7 @@ export function renderVramGuideHtml(vramGb) {
   const {
     spec,
     gpu,
+    suggestedCards,
     referenceLabel,
     shortReferenceLabel,
     referencePrice,
@@ -162,6 +229,20 @@ export function renderVramGuideHtml(vramGb) {
           ${escapeHtml(spec.honestyNote)}
         </div>
       </aside>` : ''}
+
+      ${suggestedCards.length > 0 ? `
+      <section class="vram-suggested-section" aria-labelledby="vram-suggested-title">
+        <h2 id="vram-suggested-title" class="section-title">Tracked ${spec.vramGb}GB ${spec.cardCount > 1 ? 'Dual-Card ' : ''}Cards</h2>
+        <div class="vram-suggested-grid">
+          ${suggestedCards.map(item => `
+          <div class="vram-suggested-card" data-gpu-id="${escapeHtml(item.gpu.id)}">
+            <h3 class="vram-suggested-name"><a href="${gpuPath(item.gpu.id)}">${escapeHtml(item.label)}</a></h3>
+            <div class="vram-suggested-price">$${item.totalPrice.toLocaleString('en-US')}${item.cardCount > 1 ? `<span class="vram-suggested-unit"> ($${item.gpu.usedStreetPrice.toLocaleString('en-US')} each)</span>` : ''}</div>
+            <div class="vram-suggested-meta">${item.gpu.vram * item.cardCount} GB ${escapeHtml(item.gpu.vramType)} · ${item.gpu.bandwidth.toLocaleString('en-US')} GB/s</div>
+            ${renderSuggestedCardBuyActions(item.gpu)}
+          </div>`).join('')}
+        </div>
+      </section>` : ''}
 
       <aside class="vram-basis-note" aria-label="Speed estimation basis">
         ${icon('bulb')}
@@ -240,6 +321,7 @@ export function createVramGuide(container) {
       if (!container) return;
       if (shownVramGb !== vramGb) {
         container.innerHTML = renderVramGuideHtml(vramGb);
+        syncEbayLinksInRoot(container, getActiveEbayLocale());
         shownVramGb = vramGb;
       }
     }

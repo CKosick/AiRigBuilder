@@ -416,7 +416,7 @@ export async function sendPriceDropNotificationEmail(alert, currentGpu, appUrl =
             </tr>
             <tr>
               <td style="padding: 6px 0; color: #94a3b8;">Recent Price Range:</td>
-              <td style="padding: 6px 0; text-align: right;">$${currentGpu.usedPriceLow} - $${currentGpu.usedPriceHigh}</td>
+              <td style="padding: 6px 0; text-align: right;">$${currentGpu.usedPriceLow.toLocaleString('en-US')} - $${currentGpu.usedPriceHigh.toLocaleString('en-US')}</td>
             </tr>
           </table>
         </div>
