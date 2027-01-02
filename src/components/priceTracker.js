@@ -130,7 +130,7 @@ export function renderPriceTrackerHtml({ sortBy = 'pricePerGb', sortAsc = true }
                   </td>
                   <td data-label="Used price">
                     <div class="price-main">$${gpu.usedStreetPrice.toLocaleString()}</div>
-                    <div class="price-range-sub">Range: $${gpu.usedPriceLow} - $${gpu.usedPriceHigh}</div>
+                    <div class="price-range-sub">Range: $${gpu.usedPriceLow.toLocaleString('en-US')} - $${gpu.usedPriceHigh.toLocaleString('en-US')}</div>
                   </td>
                   <td data-label="Price / GB">
                     <div class="price-per-gb-badge">
@@ -496,7 +496,7 @@ export function createPriceTracker(container) {
     container.querySelector('#modal-gpu-title').textContent = `${gpu.name} (${gpu.vram}GB)`;
     container.querySelector('#modal-gpu-subtitle').textContent = `Tracked median: $${gpu.usedStreetPrice} ($${gpu.pricePerGb.toFixed(2)} / GB VRAM)`;
     container.querySelector('#modal-gpu-summary').textContent = gpuSummary(gpu);
-    container.querySelector('#modal-alert-desc').textContent = `Alert me when ${gpu.name} drops below $${gpu.usedPriceLow}`;
+    container.querySelector('#modal-alert-desc').textContent = `Alert me when ${gpu.name} drops below $${gpu.usedPriceLow.toLocaleString('en-US')}`;
     const targetInput = container.querySelector('#modal-target-price-input');
     if (targetInput) targetInput.value = gpu.usedPriceLow;
 

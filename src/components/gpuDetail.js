@@ -179,7 +179,7 @@ export function renderGpuDetailHtml(gpu) {
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Typical Range</div>
-          <div class="kpi-value kpi-value-md">$${gpu.usedPriceLow}–$${gpu.usedPriceHigh}</div>
+          <div class="kpi-value kpi-value-md">$${gpu.usedPriceLow.toLocaleString('en-US')}–$${gpu.usedPriceHigh.toLocaleString('en-US')}</div>
           <div class="kpi-sub">${gpu.newPrice ? `New: $${gpu.newPrice.toLocaleString('en-US')}` : (gpu.soldNew ? 'Sold new; new price not tracked' : 'No longer sold new')}</div>
         </div>
         <div class="kpi-card">

@@ -280,7 +280,7 @@ describe('Generated page content without JavaScript', () => {
       const text = visibleAppText(html);
       assert.ok(text.includes(`${g.name} Used Price`), `${g.id} heading`);
       assert.ok(text.includes(`$${g.usedStreetPrice.toLocaleString('en-US')}`), `${g.id} price`);
-      assert.ok(text.includes(`$${g.usedPriceLow}–$${g.usedPriceHigh}`), `${g.id} range`);
+      assert.ok(text.includes(`$${g.usedPriceLow.toLocaleString('en-US')}–$${g.usedPriceHigh.toLocaleString('en-US')}`), `${g.id} range`);
       assert.ok(text.includes(`$${g.pricePerGb.toFixed(2)}`), `${g.id} $/GB`);
       for (const p of [...g.pros, ...g.cons]) assert.ok(text.includes(decode(p)), `${g.id}: ${p}`);
       for (const h of g.history) assert.ok(text.includes(h.date), `${g.id} history ${h.date}`);

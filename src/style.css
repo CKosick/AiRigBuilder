@@ -5106,3 +5106,120 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 /* === END feat/build-page-phone === */
+
+/* ==========================================================================
+   Buy-Path Fixes: Best-GPU Actions, VRAM Suggested Cards, Comparison Verdict
+   (feat/buy-path-fixes)
+   ========================================================================== */
+.pick-action .btn-primary {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.84rem;
+}
+
+.pick-action .ebay-sold-sublink {
+  text-align: center;
+}
+
+.vram-suggested-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.vram-suggested-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .vram-suggested-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+.vram-suggested-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.vram-suggested-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-highlight);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.vram-suggested-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.vram-suggested-name a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.vram-suggested-price {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.vram-suggested-unit {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.vram-suggested-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.vram-suggested-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vram-suggested-actions .btn-primary,
+.vram-suggested-actions .btn-secondary {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.84rem;
+}
+
+.vram-suggested-actions .ebay-sold-sublink {
+  text-align: center;
+}
+
+.compare-verdict-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 0.95rem 1.2rem;
+}
+
+.compare-verdict-banner.has-default-pick {
+  border-left: 3px solid var(--border-accent-bright);
+}
+
+.compare-verdict-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+/* === END feat/buy-path-fixes === */

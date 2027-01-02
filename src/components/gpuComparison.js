@@ -4,7 +4,9 @@ import { GPUS_DATA } from '../data/gpus.js';
 import { MODELS_DATA } from '../data/models.js';
 import { tierFit } from '../utils/tierFit.js';
 import { estimateSpeedToks } from '../utils/speedEstimate.js';
-import { formatAffiliateUrl, AFFILIATE_LINK_REL, toActiveEbayUrl } from '../config/affiliates.js';
+import { formatAffiliateUrl, AFFILIATE_LINK_REL, toActiveEbayUrl, syncEbayLinksInRoot } from '../config/affiliates.js';
+import { getActiveEbayLocale } from '../utils/ebayLocale.js';
+import { buildComparisonVerdict } from '../utils/comparisonVerdict.js';
 import { preserveFocus } from '../utils/focus.js';
 import { gpuPath, buildPath, shortGpuName } from '../routes.js';
 import { icon } from './icons.js';
@@ -97,6 +99,7 @@ export function renderGpuComparisonHtml(gpuIdA, gpuIdB, { cardCount = 1, differe
   });
 
   const visibleRows = differencesOnly ? modelRows.filter(r => r.hasAnyDiff) : modelRows;
+  const { verdict, defaultPickId } = buildComparisonVerdict(gpuA, gpuB, MODELS_DATA);
 
   return `
     <article class="compare-detail" aria-labelledby="compare-detail-title">
@@ -122,6 +125,10 @@ export function renderGpuComparisonHtml(gpuIdA, gpuIdB, { cardCount = 1, differe
           </a>
         </div>
       </div>
+
+      <aside class="compare-verdict-banner${defaultPickId ? ' has-default-pick' : ''}" aria-label="Comparison verdict">
+        <p class="compare-verdict-text">${verdict}</p>
+      </aside>
 
       <!-- Spec Comparison Table -->
       <section class="compare-card" aria-labelledby="compare-specs-title">
@@ -158,8 +165,8 @@ export function renderGpuComparisonHtml(gpuIdA, gpuIdB, { cardCount = 1, differe
               </tr>
               <tr>
                 <td class="stack-head"><strong>Used Price Range (eBay)</strong></td>
-                <td class="part-price-cell" data-label="${nameA}">$${gpuA.usedPriceLow}–$${gpuA.usedPriceHigh}</td>
-                <td class="part-price-cell" data-label="${nameB}">$${gpuB.usedPriceLow}–$${gpuB.usedPriceHigh}</td>
+                <td class="part-price-cell" data-label="${nameA}">$${gpuA.usedPriceLow.toLocaleString('en-US')}–$${gpuA.usedPriceHigh.toLocaleString('en-US')}</td>
+                <td class="part-price-cell" data-label="${nameB}">$${gpuB.usedPriceLow.toLocaleString('en-US')}–$${gpuB.usedPriceHigh.toLocaleString('en-US')}</td>
               </tr>
               <tr>
                 <td class="stack-head"><strong>Price per GB VRAM</strong></td>
@@ -267,6 +274,7 @@ export function createGpuComparison(container) {
     if (!activeGpuIdA || !activeGpuIdB) return;
     const restoreFocus = preserveFocus(container);
     container.innerHTML = renderGpuComparisonHtml(activeGpuIdA, activeGpuIdB, { cardCount, differencesOnly });
+    syncEbayLinksInRoot(container, getActiveEbayLocale());
     attachEvents();
     restoreFocus();
   }

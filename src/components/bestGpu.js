@@ -6,9 +6,22 @@ import { TIER_MAC_M5_ULTRA_256, TIER_MAC_M5_ULTRA_512 } from '../data/builds.js'
 import { INTEGRATED_SYSTEM_IDS } from './rigPlayground.js';
 import { tierFit } from '../utils/tierFit.js';
 import { estimateSpeedToks } from '../utils/speedEstimate.js';
-import { formatAffiliateUrl, AFFILIATE_LINK_REL } from '../config/affiliates.js';
+import { formatAffiliateUrl, AFFILIATE_LINK_REL, toActiveEbayUrl, syncEbayLinksInRoot } from '../config/affiliates.js';
+import { getActiveEbayLocale } from '../utils/ebayLocale.js';
 import { buildPath, gpuPath, shortGpuName } from '../routes.js';
 import { icon } from './icons.js';
+
+function renderPickBuyActions(gpu) {
+  if (!gpu) return '';
+  const activeUrl = gpu.ebaySoldUrl ? toActiveEbayUrl(gpu.ebaySoldUrl) : null;
+  return `
+                ${activeUrl ? `
+                <a href="${formatAffiliateUrl(activeUrl, 'eBay', `gpu-${gpu.id}`)}" data-ebay-base-url="${activeUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-primary" data-click-merchant="eBay" data-click-id="gpu:${gpu.id}:ebay-active" data-gpu-id="${gpu.id}" data-link-kind="ebay-active">${icon('cart')}Buy used on eBay →</a>` : ''}
+                ${gpu.amazonSearchUrl ? `
+                <a href="${formatAffiliateUrl(gpu.amazonSearchUrl, 'Amazon', `gpu-${gpu.id}`)}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-secondary" data-click-merchant="Amazon" data-click-id="gpu:${gpu.id}:amazon" data-gpu-id="${gpu.id}" data-link-kind="amazon">${icon('cart')}Buy on Amazon →</a>` : ''}
+                ${gpu.ebaySoldUrl ? `
+                <a href="${formatAffiliateUrl(gpu.ebaySoldUrl, 'eBay Sold', `gpu-${gpu.id}`)}" data-ebay-base-url="${gpu.ebaySoldUrl}" data-ebay-custom-id="gpu-${gpu.id}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="ebay-sold-sublink" data-click-merchant="eBay Sold" data-click-id="gpu:${gpu.id}:ebay-sold" data-gpu-id="${gpu.id}" data-link-kind="ebay-sold">See recent sold prices</a>` : ''}`;
+}
 
 const UNIFIED_BUILD_TIERS = [TIER_MAC_M5_ULTRA_256, TIER_MAC_M5_ULTRA_512];
 
@@ -86,6 +99,7 @@ export function evaluateBestGpu(modelId) {
   const unifiedCandidates = [
     ...runningSystems.map(g => ({
       id: g.id,
+      gpu: g,
       name: g.name,
       fullName: g.name,
       memoryGb: g.vram,
@@ -94,6 +108,7 @@ export function evaluateBestGpu(modelId) {
     })),
     ...UNIFIED_BUILD_TIERS.map(tier => ({
       id: tier.id,
+      gpu: null,
       name: tier.name,
       fullName: tier.name,
       memoryGb: tier.memoryGb,
@@ -325,11 +340,11 @@ export function renderBestGpuHtml(modelId) {
               </div>
               <div class="pick-action">
                 ${card.isUnified ? `
+                ${card.config.gpu?.ebaySoldUrl ? renderPickBuyActions(card.config.gpu) : ''}
                 <a href="${buildPath(model.id)}" class="btn-secondary">View ${model.name} Build Sheet →</a>
                 ` : `
+                ${renderPickBuyActions(card.config.gpu)}
                 <a href="${gpuPath(card.config.gpu.id)}" class="btn-secondary">View ${shortGpuName(card.config.gpu)} Details →</a>
-                ${card.config.gpu.amazonSearchUrl ? `
-                <a href="${formatAffiliateUrl(card.config.gpu.amazonSearchUrl, 'Amazon', `gpu-${card.config.gpu.id}`)}" target="_blank" rel="${AFFILIATE_LINK_REL}" class="btn-secondary" data-click-merchant="Amazon" data-click-id="gpu:${card.config.gpu.id}:amazon" data-gpu-id="${card.config.gpu.id}" data-link-kind="amazon">${icon('cart')}Buy on Amazon →</a>` : ''}
                 `}
               </div>
             ` : `
@@ -396,6 +411,7 @@ export function createBestGpu(container) {
     show(modelId) {
       if (shownModelId !== modelId) {
         container.innerHTML = renderBestGpuHtml(modelId);
+        syncEbayLinksInRoot(container, getActiveEbayLocale());
         shownModelId = modelId;
       }
     }
